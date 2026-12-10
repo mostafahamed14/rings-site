@@ -9,7 +9,30 @@ import andalusHero from './photos/andalus-hero.jpg';
 
 const WA = '201559403203';
 
-const OCCASIONS = ['فرح', 'خطوبة', 'كتب كتاب', 'حنة', 'عيد ميلاد', 'سبوع', 'عقيقة', 'تخرج', 'مناسبات'];
+type Icon = 'link' | 'pencil' | 'grid' | 'count' | 'pin' | 'note' | 'reply' | 'photo';
+
+const FEATURES: { icon: Icon; title: string; body: string; soon?: boolean }[] = [
+    { icon: 'link', title: 'لينك واحد على واتساب', body: 'الضيف يفتحه من غير تحميل ولا تطبيق.' },
+    { icon: 'pencil', title: 'تعدّل براحتك', body: 'تغيّر أي حاجة قبل ما تبعت، واللينك يتبني من جديد.' },
+    { icon: 'grid', title: 'تسع تصاميم وتسع مناسبات', body: 'من الستوري للظرف بالشمع، ومن الفرح للسبوع.' },
+    { icon: 'count', title: 'عداد للفرح', body: 'فاضل كام يوم، بيتحدّث لوحده كل يوم.' },
+    { icon: 'pin', title: 'المكان على الخريطة', body: 'الضيف يدوس على المكان ويفتحه على الخريطة.' },
+    { icon: 'note', title: 'لحن على الدعوة', body: 'زفة أو عود أو صندوق موسيقى، بيشتغل لما يدوس.' },
+    { icon: 'reply', title: 'رد الضيوف على واتساب', body: 'الرد يرجعلك على واتساب بضغطة منه.' },
+    { icon: 'photo', title: 'صوركم على الدعوة', body: 'ترفع صورة العروسين تبقى جوه الدعوة.', soon: true },
+];
+
+function FeatureIcon({ id }: { id: Icon }) {
+    const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+    if (id === 'link') return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.5 1.5" /><path {...common} d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.5-1.5" /></svg>;
+    if (id === 'pencil') return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M4 20h4L19 9a2.5 2.5 0 0 0-3.5-3.5L4 16v4Z" /><path {...common} d="M14 7l3.5 3.5" /></svg>;
+    if (id === 'grid') return <svg viewBox="0 0 24 24" aria-hidden="true"><rect {...common} x="4" y="4" width="6.5" height="6.5" rx="1" /><rect {...common} x="13.5" y="4" width="6.5" height="6.5" rx="1" /><rect {...common} x="4" y="13.5" width="6.5" height="6.5" rx="1" /><rect {...common} x="13.5" y="13.5" width="6.5" height="6.5" rx="1" /></svg>;
+    if (id === 'count') return <svg viewBox="0 0 24 24" aria-hidden="true"><rect {...common} x="4" y="6" width="16" height="14" rx="2" /><path {...common} d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4" /></svg>;
+    if (id === 'pin') return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10Z" /><circle {...common} cx="12" cy="11" r="2.2" /></svg>;
+    if (id === 'note') return <svg viewBox="0 0 24 24" aria-hidden="true"><circle {...common} cx="8.5" cy="17" r="2.5" /><circle {...common} cx="17" cy="15" r="2.5" /><path {...common} d="M11 17V7l8.5-1.5V15" /></svg>;
+    if (id === 'reply') return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M20 12.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.1-2.9-.4L5 20l1-3.2A6.6 6.6 0 0 1 4 12.5C4 8.9 7.6 6 12 6s8 2.9 8 6.5Z" /><path {...common} d="M9 12.5h6" /></svg>;
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><rect {...common} x="3.5" y="5" width="17" height="14" rx="2" /><circle {...common} cx="8.5" cy="10" r="1.6" /><path {...common} d="M4.5 17.5l4.8-4.6 3.4 3.2 2.6-2.3 4.2 3.7" /></svg>;
+}
 
 const STEPS = [
     { n: '01', title: 'اختار التصميم', body: 'تسع دعوات جاهزة، من الستوري للظرف بالشمع.' },
@@ -111,13 +134,6 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
                 </ul>
             </section>
 
-            <section className="rg-band" aria-label="المناسبات">
-                <div className="rg-band-track">
-                    {OCCASIONS.map((name) => <span key={name}>{name}<i>·</i></span>)}
-                    {OCCASIONS.map((name) => <span key={name + '2'} aria-hidden="true">{name}<i>·</i></span>)}
-                </div>
-            </section>
-
             <section className="rg-sec" id="work">
                 <header className="rg-head" data-in>
                     <p className="rg-kicker">التصاميم</p>
@@ -129,6 +145,20 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
                         <span className="rg-tile-name"><i>{String(index + 1).padStart(2, '0')}</i>{style.name}</span>
                     </button>)}
                 </div>
+            </section>
+
+            <section className="rg-sec" id="inside">
+                <header className="rg-head" data-in>
+                    <p className="rg-kicker">جوه الدعوة</p>
+                    <h2 className="rg-h2">إيه اللي بيوصله الضيف</h2>
+                </header>
+                <ul className="rg-feats">
+                    {FEATURES.map((item) => <li key={item.title} data-in className={item.soon ? 'is-soon' : undefined}>
+                        <span className="rg-feat-ico"><FeatureIcon id={item.icon} /></span>
+                        <h3>{item.title}{item.soon ? <em>قريب</em> : null}</h3>
+                        <p>{item.body}</p>
+                    </li>)}
+                </ul>
             </section>
 
             <section className="rg-sec rg-sec-line">
