@@ -107,15 +107,22 @@ function shouldIntro() {
 
 function Envelope() {
     const ref = React.useRef<HTMLDivElement>(null);
-    const [open, setOpen] = React.useState(false);
     React.useEffect(() => {
         const el = ref.current;
-        if (!el || typeof IntersectionObserver === 'undefined') { setOpen(true); return; }
+        if (!el) return;
+        if (typeof IntersectionObserver === 'undefined') { el.classList.add('is-open'); return; }
         const io = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) { setOpen(true); io.disconnect(); }
+                if (entry.isIntersecting) {
+                    el.classList.remove('is-reset');
+                    void el.offsetWidth;
+                    el.classList.add('is-open');
+                } else {
+                    el.classList.add('is-reset');
+                    el.classList.remove('is-open');
+                }
             });
-        }, { threshold: 0.4 });
+        }, { threshold: 0.5 });
         io.observe(el);
         return () => io.disconnect();
     }, []);
@@ -128,7 +135,8 @@ function Envelope() {
             <img src={markSrc} alt="" />
             <span><b>شوبك انفيتيشن</b><i>بعتها على واتساب · ٩:٤١ <em>✓✓</em></i></span>
         </div>
-        <div className={'rg-open-env' + (open ? ' is-open' : '')} ref={ref}>
+        <div className="rg-open-env" ref={ref}>
+            <div className="rg-open-mouth" aria-hidden="true" />
             <div className="rg-open-card">
                 <img src={markSrc} alt="" />
                 <b>أحمد <em>و</em> سارة</b>
