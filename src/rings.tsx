@@ -277,11 +277,6 @@ export function RingsLanding() {
                             </div>
                             <div className="rg-wa2-msg is-them">وصلت، جايين بإذن الله 🤍<span className="rg-wa2-time">٩:٤٣</span></div>
                         </div>
-                        <div className="rg-wa2-composer" aria-hidden="true">
-                            <span className="rg-wa2-plus">+</span>
-                            <span className="rg-wa2-field">اكتب رسالة…</span>
-                            <span className="rg-wa2-send"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 7 6 7z" fill="currentColor" /></svg></span>
-                        </div>
                     </div>
                     <div className="rg-ticket" aria-hidden="true">
                         <span className="rg-ticket-lbl">اللينك اللي وصل</span>
