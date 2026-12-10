@@ -119,25 +119,25 @@ function Envelope() {
         io.observe(el);
         return () => io.disconnect();
     }, []);
-    return <div className="rg-env-scene" data-in>
-        <span className="rg-env-glow" aria-hidden="true" />
-        <span className="rg-env-spark is-a" aria-hidden="true" />
-        <span className="rg-env-spark is-b" aria-hidden="true" />
-        <span className="rg-env-spark is-c" aria-hidden="true" />
-        <div className="rg-env-wa">
+    return <div className="rg-open" data-in>
+        <span className="rg-open-glow" aria-hidden="true" />
+        <span className="rg-open-spark is-a" aria-hidden="true" />
+        <span className="rg-open-spark is-b" aria-hidden="true" />
+        <span className="rg-open-spark is-c" aria-hidden="true" />
+        <div className="rg-open-wa">
             <img src={markSrc} alt="" />
             <span><b>شوبك انفيتيشن</b><i>بعتها على واتساب · ٩:٤١ <em>✓✓</em></i></span>
         </div>
-        <div className={'rg-env' + (open ? ' is-open' : '')} ref={ref}>
-            <div className="rg-env-card">
+        <div className={'rg-open-env' + (open ? ' is-open' : '')} ref={ref}>
+            <div className="rg-open-card">
                 <img src={markSrc} alt="" />
                 <b>أحمد <em>و</em> سارة</b>
                 <i>١٢ فبراير ٢٠٢٧ · قاعة الماسة</i>
-                <span className="rg-env-cta">افتح الدعوة</span>
+                <span className="rg-open-cta">افتح الدعوة</span>
             </div>
-            <div className="rg-env-pocket" aria-hidden="true" />
-            <div className="rg-env-flap" aria-hidden="true" />
-            <div className="rg-env-seal" aria-hidden="true"><img src={markSrc} alt="" /></div>
+            <div className="rg-open-pocket" aria-hidden="true" />
+            <div className="rg-open-flap" aria-hidden="true" />
+            <div className="rg-open-seal" aria-hidden="true"><img src={markSrc} alt="" /></div>
         </div>
     </div>;
 }
