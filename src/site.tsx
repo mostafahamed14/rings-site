@@ -13,6 +13,8 @@ export type SiteTheme = {
     name: string;
     /** Picks the layout family in site.css, so designs differ in structure. */
     variant: string;
+    /** Which cover the guest meets first. Shared envelope unless a design says otherwise. */
+    cover?: 'plain' | 'envelope';
     hero: string;
     hall: string;
     closing?: string;
@@ -41,7 +43,10 @@ function previewMode() {
     try { return new URLSearchParams(window.location.search).get('pv') === '1'; } catch { return false; }
 }
 
-export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'plain' }: { data: GuestData; soundSrc?: string; theme: SiteTheme; onCustomize?: () => void; gate?: 'plain' | 'envelope' }) {
+export function InvitationSite({ data, soundSrc, theme, onCustomize, gate }: { data: GuestData; soundSrc?: string; theme: SiteTheme; onCustomize?: () => void; gate?: 'plain' | 'envelope' }) {
+    // One shared cover for every design unless the theme names its own, so a
+    // design can grow a different opening later without touching this page.
+    const cover: 'plain' | 'envelope' = gate || theme.cover || 'envelope';
     const [tick, setTick] = useState(() => partsLeft(data.date, data.time));
     const [playing, setPlaying] = useState(false);
     const [entered, setEntered] = useState(() => previewMode());
@@ -172,7 +177,7 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'pla
                     {playing ? null : <line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />}
                 </svg>
             </button> : null}
-            {!coverGone ? (gate === 'envelope'
+            {!coverGone ? (cover === 'envelope'
                 ? <EnvelopeGate data={data} music={Boolean(soundSrc)} onStart={startCover} onDone={() => setCoverGone(true)} />
                 : <div className="site-gate">
                     <span className="site-gate-ring" aria-hidden="true">{monogram}</span>

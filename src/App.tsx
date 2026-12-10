@@ -23,6 +23,7 @@ import { GuestInvitation, decodeGuest, encodeGuest } from './guest';
 import { RingsLanding } from './rings';
 import { InvitationSite } from './site';
 import { Preview } from './preview';
+import { Studio } from './studio';
 import { SITE_THEMES } from './themes';
 import zaffaSrc from './sounds/zaffa.mp3';
 import oudSrc from './sounds/oud.mp3';
@@ -210,127 +211,5 @@ export function App() {
 
     if (view === 'landing') return <RingsLanding />;
 
-    return <FileCard lang="ar" dir="rtl">
-        <Header
-            title="دعوة فرح على ذوقك"
-            fact="٥ ستايلات · ٣ ألحان · واتساب"
-            intro="اكتب الاسمين والميعاد والمكان، وشوف الدعوة بتتغير وانت بتكتب. اختار النمط واللحن، وبعدين ابعت الدعوة على واتساب."
-        />
-        <Ornament />
-        <Group label="الدعوة" heading>
-            <div className="inv-layout">
-                <div className="inv-preview">
-                    <div className="inv-showcase">
-                        <div className="inv-stage" data-open={opened ? 'true' : 'false'}>
-                            <div className="inv-reveal" aria-hidden={opened ? undefined : true}>
-                                <InvitationCard invitation={invitation} style={style} />
-                            </div>
-                            <button
-                                type="button"
-                                className="inv-envelope"
-                                onClick={() => setOpened(true)}
-                                aria-expanded={opened}
-                                aria-hidden={opened ? true : undefined}
-                                tabIndex={opened ? -1 : 0}
-                            >
-                                <span className="inv-env-flap" aria-hidden="true" />
-                                <span className="inv-env-body" aria-hidden="true" />
-                                <span className="inv-env-seal" aria-hidden="true"><i /></span>
-                                <span className="inv-env-names">{invitation.groom} <em>و</em> {invitation.bride}</span>
-                                <span className="inv-env-occasion">{occasionOf(invitation.occasion).name}</span>
-                                <span className="inv-env-hint">دوس على الظرف</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div className="inv-under">
-                        {opened
-                            ? <button type="button" className="inv-replay" onClick={() => setOpened(false)}>اقفل الدعوة تاني</button>
-                            : null}
-                        <Countdown date={invitation.date} time={invitation.time} />
-                        <TextLink href={mapUrl(invitation.venue)}>المكان على الخريطة</TextLink>
-                    </div>
-                    <div className="inv-styles">
-                        {STYLES.map((item) => <button
-                            key={item.id}
-                            type="button"
-                            className="inv-tile"
-                            data-active={item.id === style ? 'true' : 'false'}
-                            aria-pressed={item.id === style}
-                            aria-label={item.name}
-                            onClick={() => setStyle(item.id)}
-                        >
-                            <span className="inv-tile-thumb" aria-hidden="true">
-                                <span className="inv-tile-scale">
-                                    <InvitationCard invitation={invitation} style={item.id} compact />
-                                </span>
-                            </span>
-                            <span className="inv-tile-name">{item.name}</span>
-                        </button>)}
-                    </div>
-                    <p className="inv-style-note">{styleInfo.note}</p>
-                </div>
-                <div className="inv-form">
-                    <Heading sub="أي حاجة تكتبها بتظهر في الدعوة على طول">بيانات الدعوة</Heading>
-                    <TextField label="اسم العريس" value={invitation.groom} onChange={update('groom')} />
-                    <TextField label="اسم العروسة" value={invitation.bride} onChange={update('bride')} />
-                    <ChoiceRow
-                        label="المناسبة"
-                        options={OCCASIONS.map((item) => ({ value: item.id, label: item.name }))}
-                        value={invitation.occasion}
-                        onChange={(value) => update('occasion')(value as OccasionId)}
-                    />
-                    <div className="inv-pair">
-                        <label className="inv-field">
-                            <span className="inv-field-label">تاريخ الفرح</span>
-                            <input type="date" value={invitation.date} onChange={(event) => update('date')(event.target.value)} />
-                        </label>
-                        <label className="inv-field">
-                            <span className="inv-field-label">الساعة</span>
-                            <input type="time" value={invitation.time} onChange={(event) => update('time')(event.target.value)} />
-                        </label>
-                    </div>
-                    <TextField label="المكان" value={invitation.venue} onChange={update('venue')} />
-                    <TextField label="سطر أهل العروسين" value={invitation.host} onChange={update('host')} />
-                    <TextField label="الجملة الأخيرة" value={invitation.line} onChange={update('line')} />
-                    <TextField label="البرنامج (افصل بينهم بـ ·)" value={program} onChange={(value) => setProgram(asValue(value))} />
-                    <TextField label="رقم واتساب للرد على الضيوف" value={phone} onChange={(value) => setPhone(asValue(value))} />
-                    <Caption>{formatTime(invitation.time) ? 'الساعة بتتكتب في الدعوة بالأرقام العربية: ' + formatTime(invitation.time) : 'اختار الساعة تظهر في الدعوة.'}</Caption>
-                </div>
-            </div>
-        </Group>
-        <Group label="الموسيقى" heading>
-            <ChoiceRow
-                label="اللحن"
-                options={SOUNDS.map((item) => ({ value: item.id, label: item.name }))}
-                value={sound}
-                onChange={pickSound}
-            />
-            <div className="inv-sound-foot">
-                <FileButton variant="secondary" onClick={toggleSound}>
-                    {playing ? 'اقفل الصوت' : loading ? 'بيحمّل اللحن…' : 'شغّل اللحن'}
-                </FileButton>
-                <Caption>{playing ? 'اللحن شغال دلوقتي.' : loading ? 'بنحمّل اللحن، ثانية واحدة.' : 'مفيش صوت بيشتغل لوحده.'}</Caption>
-            </div>
-            <Caption>زفة: طبلة ومزمار · عود: مقام حجاز هادي · صندوق موسيقى: نغمة رقيقة</Caption>
-            {mounted
-                ? <audio
-                    ref={audio}
-                    loop
-                    preload="auto"
-                    onCanPlay={() => {
-                        if (wantPlay.current) startPlayback();
-                    }}
-                />
-                : null}
-        </Group>
-        <Group label="ابعت الدعوة" heading>
-            <Paragraph>لينك واحد للضيوف: يفتحوه ويلاقوا الاسمين والميعاد والمكان والبرنامج، ويقدروا يردوا عليك على واتساب. اللينك بيتبني من اللي كتبته فوق، وبيتغير كل ما تعدّل حاجة.</Paragraph>
-            <div className="inv-share">
-                <ButtonLink href={guestShare}>ابعت لينك الدعوة على واتساب</ButtonLink>
-                <CopyButton text={guestLink} label="انسخ لينك الضيوف" />
-                <CopyButton text={text} label="انسخ النص لوحده" />
-            </div>
-        </Group>
-        <Closing>الدعوة بتتظبط على الموبايل الأول. مفيش حاجة بتتبعت من الصفحة دي لوحدها.</Closing>
-    </FileCard>;
+    return <Studio />;
 }

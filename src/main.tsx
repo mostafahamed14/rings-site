@@ -6,6 +6,7 @@ import './style.css';
 import './rings.css';
 import './envelope.css';
 import './preview.css';
+import './studio.css';
 import './site.css';
 import './directions.css';
 import './models.css';
