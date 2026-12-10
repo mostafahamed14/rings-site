@@ -32,13 +32,13 @@ export function SiteCover({ kind, data, hero, onStart, onDone, music }: {
     const date = formatDate(data.date, data.time);
     const names = <span className="cv-names"><b>{data.groom}</b><em>و</em><b>{data.bride}</b></span>;
 
-    return <div className={'cv cv-' + kind + (open ? ' is-open' : '')} lang="ar" dir="rtl">
+    return <div className={'cv-shell cv-' + kind + (open ? ' is-open' : '')} lang="ar" dir="rtl">
         <span className="cv-glow" aria-hidden="true" />
         <p className="cv-kicker">دعوة فرح</p>
 
         <button type="button" className="cv-tap" onClick={go}
             aria-label={'افتح دعوة ' + data.groom + ' و' + data.bride}>
-            {kind === 'seal' ? <span className="cv-seal" aria-hidden="true">
+            {kind === 'seal' ? <span className="cv-seal-art" aria-hidden="true">
                 <span className="cv-seal-wax"><b>{monogram}</b></span>
                 <span className="cv-seal-ring" />
             </span> : null}

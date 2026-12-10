@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ButtonLink, Caption, FileCard } from './ui';
 import { asDate, daysLeft, formatTime, mapUrl, occasionOf } from './data';
 import type { GuestData } from './guest';
@@ -178,18 +179,22 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate }: { d
                     {playing ? null : <line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />}
                 </svg>
             </button> : null}
-            {!coverGone ? (cover === 'envelope'
-                ? <EnvelopeGate data={data} music={Boolean(soundSrc)} onStart={startCover} onDone={() => setCoverGone(true)} />
-                : cover === 'plain' ? <div className="site-gate">
-                    <span className="site-gate-ring" aria-hidden="true">{monogram}</span>
-                    <p className="site-gate-bism">بسم الله الرحمن الرحيم</p>
-                    <p className="site-gate-names"><span>{data.groom}</span><em aria-hidden="true">❦</em><span>{data.bride}</span></p>
-                    <p className="site-gate-hint">{occasion.name} · {dayName} {day}</p>
-                    <button type="button" className="site-gate-btn" onClick={enter}>افتح الدعوة</button>
-                    <p className="site-gate-note">{soundSrc && !muted ? 'الموسيقى هتبدأ مع الدعوة' : 'الدعوة من غير موسيقى'}</p>
-                </div>
-                : <SiteCover kind={cover} data={data} hero={theme.hero} music={Boolean(soundSrc) && !muted}
-                    onStart={startCover} onDone={() => setCoverGone(true)} />) : null}
+            {!coverGone && typeof document !== 'undefined' ? createPortal(
+                <div className={'site site-' + theme.id + ' is-' + theme.variant} style={{ display: 'contents' }}>
+                    {cover === 'envelope'
+                        ? <EnvelopeGate data={data} music={Boolean(soundSrc)} onStart={startCover} onDone={() => setCoverGone(true)} />
+                        : cover === 'plain'
+                            ? <div className="site-gate">
+                                <span className="site-gate-ring" aria-hidden="true">{monogram}</span>
+                                <p className="site-gate-bism">بسم الله الرحمن الرحيم</p>
+                                <p className="site-gate-names"><span>{data.groom}</span><em aria-hidden="true">❦</em><span>{data.bride}</span></p>
+                                <p className="site-gate-hint">{occasion.name} · {dayName} {day}</p>
+                                <button type="button" className="site-gate-btn" onClick={enter}>افتح الدعوة</button>
+                                <p className="site-gate-note">{soundSrc && !muted ? 'الموسيقى هتبدأ مع الدعوة' : 'الدعوة من غير موسيقى'}</p>
+                            </div>
+                            : <SiteCover kind={cover} data={data} hero={theme.hero} music={Boolean(soundSrc) && !muted}
+                                onStart={startCover} onDone={() => setCoverGone(true)} />}
+                </div>, document.body) : null}
 
             <section className="site-hero">
                 <img className="site-hero-img" src={theme.hero} alt="" loading="eager" decoding="async" />
