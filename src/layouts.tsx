@@ -1,0 +1,501 @@
+import React from 'react';
+import type { DesignSpec } from './designs';
+import { INV, ar, useCountdown, type Tick } from './content';
+
+const Map = ({ cls = '' }: { cls?: string }) => <a className={'map ' + cls} href={INV.mapUrl}
+    target="_blank" rel="noreferrer">افتح الخريطة<span aria-hidden="true"> ↗</span></a>;
+
+const QA = ({ cls }: { cls: string }) => <>
+    {INV.questions.map(([q, a]) => <details className={cls} key={q}>
+        <summary>{q}<i aria-hidden="true" /></summary>
+        <p>{a}</p>
+    </details>)}
+</>;
+
+const Program = ({ cls }: { cls: string }) => <>
+    {INV.program.map(([t, what]) => <div className={cls} key={t}><span>{t}</span><b>{what}</b></div>)}
+</>;
+
+const Art = ({ spec, cls = '' }: { spec: DesignSpec; cls?: string }) =>
+    <img className={'art ' + cls} src={spec.art} alt="" loading="eager" decoding="async" />;
+
+const RSVP = ({ cls, onRsvp }: { cls: string; onRsvp?: () => void }) =>
+    <a className={'rsvp ' + cls} href="#d/" onClick={(e) => { e.preventDefault(); onRsvp?.(); }}>{INV.rsvp}</a>;
+
+type P = { spec: DesignSpec; onRsvp?: () => void };
+
+/* 1 · جنينة بيضا — one long paper panel. Everything in a single narrow column,
+   open fields separated by hairlines, the countdown read as one line of text. */
+export function LongPanel({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lw">
+        <figure className="ph lw-photo">
+            <Art spec={spec} />
+        </figure>
+        <div className="lw-col">
+            <p className="lw-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lw-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lw-date sq d145">{INV.dateLine} · {INV.time}</p>
+            <div className="lw-rule" />
+            <section className="lw-field">
+                <h2>فاضل على الفرح</h2>
+                <p className="lw-clock">
+                    <b>{ar(t.d)}</b> يوم · <b>{ar(t.h)}</b> ساعة · <b>{ar(t.m)}</b> دقيقة · <b>{ar(t.s)}</b> ثانية
+                </p>
+            </section>
+            <section className="lw-field">
+                <h2>المكان</h2>
+                <p className="lw-place">{INV.venue}<br />{INV.area}</p>
+                <p className="lw-note">{INV.mapNote}</p>
+                <Map />
+            </section>
+            <section className="lw-field">
+                <h2>البرنامج</h2>
+                <ol className="lw-time">{INV.program.map(([h, w]) => <li key={h}><span>{h}</span>{w}</li>)}</ol>
+            </section>
+            <section className="lw-field">
+                <h2>حكايتنا</h2>
+                {INV.story.map((s) => <p key={s} className="lw-story">{s}</p>)}
+            </section>
+            <section className="lw-field">
+                <h2>أسئلة</h2>
+                <QA cls="lw-q" />
+            </section>
+            <div className="lw-end">
+                <RSVP cls="lw-rsvp" onRsvp={onRsvp} />
+                <p className="lw-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+/* 2 · ورد محفور — split page. The artwork holds a sticky column of its own while
+   the invitation scrolls beside it, the date set vertically on the seam. */
+export function SplitRail({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L ls">
+        <aside className="ph ls-photo">
+            <Art spec={spec} />
+            <span className="ls-rail">{INV.weekday} · {INV.day} · {INV.month}</span>
+        </aside>
+        <div className="ls-col">
+            <header className="ls-head">
+                <p className="ls-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+                <h1 className="ls-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            </header>
+            <div className="ls-block">
+                <div className="ls-date"><b>{INV.day}</b><span>{INV.month} {INV.year}</span><span>{INV.time}</span></div>
+                <div className="ls-clock">
+                    {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                        <div key={u}><b>{v}</b><span>{u}</span></div>)}
+                </div>
+            </div>
+            <section className="ls-sec">
+                <h2>المكان</h2>
+                <p>{INV.venue}<br />{INV.area}</p>
+                <Map cls="ls-map" />
+            </section>
+            <section className="ls-sec">
+                <h2>البرنامج</h2>
+                <div className="ls-prog"><Program cls="ls-prog-row" /></div>
+            </section>
+            <section className="ls-sec">
+                <h2>حكايتنا</h2>
+                {INV.story.map((s) => <p key={s}>{s}</p>)}
+            </section>
+            <section className="ls-sec">
+                <h2>أسئلة</h2>
+                <QA cls="ls-q" />
+            </section>
+            <RSVP cls="ls-rsvp" onRsvp={onRsvp} />
+            <p className="ls-by">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 3 · نفس الطفل — a deck of cards floating on a tinted ground. The artwork is a
+   tilted print, the names ride its corner, every block is its own card. */
+export function CardsDeck({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lc">
+        <div className="lc-ground" aria-hidden="true" />
+        <div className="ph lc-print">
+            <Art spec={spec} />
+        </div>
+        <div className="lc-deck">
+            <div className="lc-card lc-namecard sq d115">
+                <p className="lc-kicker">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+                <h1 className="lc-names"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+                <p className="lc-date">{INV.dateLine}</p>
+            </div>
+            <div className="lc-card lc-pill">
+                <div><b>{ar(t.d)}</b><span>يوم</span></div>
+                <em />
+                <div><b>{ar(t.h)}</b><span>ساعة</span></div>
+                <em />
+                <div><b>{ar(t.m)}</b><span>دقيقة</span></div>
+                <em />
+                <div><b>{ar(t.s)}</b><span>ثانية</span></div>
+            </div>
+            <div className="lc-card">
+                <h2>المكان</h2>
+                <p>{INV.venue} · {INV.area}</p>
+                <p className="lc-time">{INV.weekday} {INV.day} {INV.month}، {INV.time}</p>
+                <Map cls="lc-map" />
+            </div>
+            <div className="lc-card">
+                <h2>البرنامج</h2>
+                <div className="lc-chips">
+                    {INV.program.map(([h, w]) => <span key={h}><b>{h}</b>{w}</span>)}
+                </div>
+            </div>
+            <div className="lc-card">
+                <h2>حكايتنا</h2>
+                {INV.story.map((s) => <p key={s}>{s}</p>)}
+            </div>
+            <div className="lc-card">
+                <h2>أسئلة</h2>
+                <QA cls="lc-q" />
+            </div>
+            <div className="lc-card lc-rsvpcard">
+                <RSVP cls="lc-rsvp" onRsvp={onRsvp} />
+                <p className="lc-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+/* 4 · كالا — ceremonial and centred. The artwork runs full bleed with the names
+   over it, then one centred column held between ornament rules, the program
+   reading as a list with its times on the side rail. */
+export function Ceremonial({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    const top = (k: string) => ({ top: ((spec.tops[k] ?? 0.5) * 100).toFixed(2) + '%' });
+    return <article className="L lm">
+        <div className="ph lm-photo" style={{ aspectRatio: `${spec.w} / ${spec.h}` }}>
+            <Art spec={spec} />
+            <div className="lm-over">
+                <p className="lm-kicker sq d95" style={top('kicker')}>{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+                <h1 className="lm-names sq d115" style={top('name1')}><span>{INV.groom}</span></h1>
+                <p className="lm-join sq d128" style={top('join')}>و</p>
+                <h1 className="lm-names sq d115" style={top('name2')}><span>{INV.bride}</span></h1>
+                <p className="lm-date sq d145" style={top('date')}>{INV.dateLine}</p>
+            </div>
+        </div>
+        <div className="lm-col">
+            <p className="lm-where">{INV.time} · {INV.venue} · {INV.area}</p>
+            <div className="lm-orn" aria-hidden="true">❖</div>
+            <section className="lm-sec">
+                <h2>فاضل على الفرح</h2>
+                <div className="lm-clock">
+                    {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u], i) =>
+                        <React.Fragment key={u}>
+                            {i > 0 && <em aria-hidden="true" />}
+                            <div><b>{v}</b><span>{u}</span></div>
+                        </React.Fragment>)}
+                </div>
+            </section>
+            <div className="lm-orn" aria-hidden="true">❖</div>
+            <section className="lm-sec">
+                <h2>المكان</h2>
+                <p>{INV.venue}<br />{INV.area}</p>
+                <Map cls="lm-map" />
+            </section>
+            <div className="lm-orn" aria-hidden="true">❖</div>
+            <section className="lm-sec">
+                <h2>البرنامج</h2>
+                <ul className="lm-prog">
+                    {INV.program.map(([h, w]) => <li key={h}><span>{w}</span><b>{h}</b></li>)}
+                </ul>
+            </section>
+            <div className="lm-orn" aria-hidden="true">❖</div>
+            <section className="lm-sec">
+                <h2>حكايتنا</h2>
+                {INV.story.map((s) => <p key={s}>{s}</p>)}
+            </section>
+            <div className="lm-orn" aria-hidden="true">❖</div>
+            <section className="lm-sec">
+                <h2>أسئلة</h2>
+                <QA cls="lm-q" />
+            </section>
+            <div className="lm-end">
+                <RSVP cls="lm-rsvp" onRsvp={onRsvp} />
+                <p>{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+/* 5 · لؤلؤ — magazine. A tall artwork strip pinned down one side, the date set as
+   a large numeral block, the countdown as thin bars and the program as a table. */
+export function Magazine({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    const max = Math.max(1, t.d);
+    const bars: [string, string, number][] = [
+        [ar(t.d), 'يوم', 1], [ar(t.h), 'ساعة', t.h / 24], [ar(t.m), 'دقيقة', t.m / 60], [ar(t.s), 'ثانية', t.s / 60],
+    ];
+    return <article className="L lg">
+        <header className="lg-head">
+            <p className="lg-kicker sq d95">{INV.kicker[0]} {INV.kicker[1]}</p>
+            <h1 className="lg-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+        </header>
+        <div className="lg-grid">
+            <div className="ph lg-strip">
+                <Art spec={spec} />
+            </div>
+            <div className="lg-dateblock">
+                <span className="lg-wd">{INV.weekday}</span>
+                <b>{INV.day}</b>
+                <span className="lg-mon">{INV.month} {INV.year}</span>
+                <span className="lg-hr">{INV.time}</span>
+            </div>
+        </div>
+        <section className="lg-sec lg-clock">
+            <h2>فاضل على الفرح</h2>
+            {bars.map(([v, u, p]) => <div className="lg-bar" key={u}>
+                <span>{u}</span>
+                <i><b style={{ width: Math.round(Math.min(1, p) * 100) + '%' }} /></i>
+                <em>{v}</em>
+            </div>)}
+        </section>
+        <section className="lg-sec">
+            <h2>المكان</h2>
+            <p>{INV.venue}، {INV.area}</p>
+            <p className="lg-note">{INV.mapNote}</p>
+            <Map cls="lg-map" />
+        </section>
+        <section className="lg-sec">
+            <h2>البرنامج</h2>
+            <table className="lg-table"><tbody>
+                {INV.program.map(([h, w]) => <tr key={h}><td>{h}</td><td>{w}</td></tr>)}
+            </tbody></table>
+        </section>
+        <section className="lg-sec">
+            <h2>حكايتنا</h2>
+            {INV.story.map((s) => <p key={s}>{s}</p>)}
+        </section>
+        <section className="lg-sec">
+            <h2>أسئلة</h2>
+            <QA cls="lg-q" />
+        </section>
+        <div className="lg-end">
+            <RSVP cls="lg-rsvp" onRsvp={onRsvp} />
+            <p>{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 6 · ورد أبيض — arch. The artwork is cropped into an arch, the names drop to the
+   lower right of it, and every field hangs off a vertical rule on the right. */
+export function Arch({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L la">
+        <div className="ph la-arch">
+            <Art spec={spec} />
+        </div>
+        <header className="la-head">
+            <p className="la-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="la-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="la-date sq d145">{INV.dateLine}</p>
+        </header>
+        <div className="la-fields">
+            <section className="la-sec">
+                <h2>فاضل على الفرح</h2>
+                <p className="la-row">
+                    {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                        <span key={u}><b>{v}</b>{u}</span>)}
+                </p>
+            </section>
+            <section className="la-sec">
+                <h2>المكان</h2>
+                <p>{INV.venue}<br />{INV.area}<br />{INV.time}</p>
+                <Map cls="la-map" />
+            </section>
+            <section className="la-sec">
+                <h2>البرنامج</h2>
+                {INV.program.map(([h, w]) => <p className="la-line" key={h}><span>{w}</span><b>{h}</b></p>)}
+            </section>
+            <section className="la-sec">
+                <h2>حكايتنا</h2>
+                {INV.story.map((s) => <p key={s}>{s}</p>)}
+            </section>
+            <section className="la-sec">
+                <h2>أسئلة</h2>
+                <QA cls="la-q" />
+            </section>
+        </div>
+        <div className="la-end">
+            <RSVP cls="la-rsvp" onRsvp={onRsvp} />
+            <p>{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 7 · كتان البرّ — bands. Each part of the invitation is its own full band with
+   its own tint, split by an ornament rule; the countdown is set large and open. */
+export function Bands({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lb">
+        <section className="ph lb-hero">
+            <Art spec={spec} />
+            <div className="lb-herotype">
+                <p className="lb-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+                <h1 className="lb-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+                <p className="lb-date sq d145">{INV.dateLine}</p>
+            </div>
+        </section>
+        <div className="lb-band lb-band-a">
+            <h2>فاضل على الفرح</h2>
+            <div className="lb-clock">
+                {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                    <div key={u}><b>{v}</b><span>{u}</span></div>)}
+            </div>
+        </div>
+        <div className="lb-split" aria-hidden="true"><i />❖<i /></div>
+        <div className="lb-band">
+            <h2>المكان</h2>
+            <p className="lb-big">{INV.venue}</p>
+            <p>{INV.area} · {INV.time}</p>
+            <Map cls="lb-map" />
+        </div>
+        <div className="lb-split" aria-hidden="true"><i />❖<i /></div>
+        <div className="lb-band lb-band-b">
+            <h2>البرنامج</h2>
+            <div className="lb-prog">
+                {INV.program.map(([h, w]) => <div key={h}><b>{h}</b><span>{w}</span></div>)}
+            </div>
+        </div>
+        <div className="lb-split" aria-hidden="true"><i />❖<i /></div>
+        <div className="lb-band">
+            <h2>حكايتنا</h2>
+            {INV.story.map((s) => <p key={s}>{s}</p>)}
+        </div>
+        <div className="lb-split" aria-hidden="true"><i />❖<i /></div>
+        <div className="lb-band lb-band-a">
+            <h2>أسئلة</h2>
+            <QA cls="lb-q" />
+        </div>
+        <div className="lb-band lb-band-rsvp">
+            <p className="lb-inv">{INV.kicker[0]} {INV.kicker[1]}</p>
+            <RSVP cls="lb-rsvp" onRsvp={onRsvp} />
+            <p>{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 8 · ورد بيتمايل — collage. Two prints of the artwork, one taped and turned,
+   the names across them, the countdown as a ring and the program as a strip. */
+export function Collage({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    const pct = Math.max(0, Math.min(1, t.d / 365));
+    const R = 30, C = 2 * Math.PI * R;
+    return <article className="L lh">
+        <div className="lh-collage">
+            <div className="ph lh-print lh-print-a">
+                <Art spec={spec} />
+            </div>
+            <div className="lh-print lh-print-b" aria-hidden="true">
+                <Art spec={spec} />
+                <span className="lh-tape" />
+            </div>
+        </div>
+        <header className="lh-head">
+            <h1 className="lh-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lh-date sq d145">{INV.dateLine} · {INV.time}</p>
+        </header>
+        <div className="lh-ring">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+                <circle cx="36" cy="36" r={R} className="lh-track" />
+                <circle cx="36" cy="36" r={R} className="lh-arc" strokeDasharray={`${C * pct} ${C}`} />
+            </svg>
+            <div className="lh-ringnum"><b>{ar(t.d)}</b><span>يوم</span></div>
+            <div className="lh-hms">
+                {[[ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                    <span key={u}><b>{v}</b>{u}</span>)}
+            </div>
+        </div>
+        <section className="lh-sec">
+            <h2>المكان</h2>
+            <p>{INV.venue}<br />{INV.area}</p>
+            <Map cls="lh-map" />
+        </section>
+        <section className="lh-sec">
+            <h2>البرنامج</h2>
+            <div className="lh-strip">
+                {INV.program.map(([h, w]) => <div key={h}><b>{h}</b><span>{w}</span></div>)}
+            </div>
+        </section>
+        <section className="lh-sec">
+            <h2>حكايتنا</h2>
+            {INV.story.map((s) => <p key={s}>{s}</p>)}
+        </section>
+        <section className="lh-sec">
+            <h2>أسئلة</h2>
+            <QA cls="lh-q" />
+        </section>
+        <div className="lh-end">
+            <RSVP cls="lh-rsvp" onRsvp={onRsvp} />
+            <p>{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 9 · أنثوريوم — poster. The artwork fills the screen and stays pinned while a
+   single narrow paper column carries the invitation down over it. */
+export function Poster({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L li">
+        <div className="li-stage">
+            <div className="ph li-bg">
+                <Art spec={spec} />
+            </div>
+        </div>
+        <div className="li-col">
+            <p className="li-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="li-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <div className="li-date sq d145">
+                <b>{INV.day}</b>
+                <div><span>{INV.weekday}</span><span>{INV.month} {INV.year}</span><span>{INV.time}</span></div>
+            </div>
+            <section className="li-sec">
+                <h2>فاضل على الفرح</h2>
+                <ul className="li-list">
+                    {([['يوم', t.d], ['ساعة', t.h], ['دقيقة', t.m], ['ثانية', t.s]] as [string, number][])
+                        .map(([u, v]) => <li key={u}><span>{u}</span><b>{ar(v)}</b></li>)}
+                </ul>
+            </section>
+            <section className="li-sec">
+                <h2>المكان</h2>
+                <p className="li-strong">{INV.venue}</p>
+                <p>{INV.area}</p>
+                <p className="li-note">{INV.mapNote}</p>
+                <Map cls="li-map" />
+            </section>
+            <section className="li-sec">
+                <h2>البرنامج</h2>
+                {INV.program.map(([h, w], i) => <p className="li-prog" key={h}>
+                    <b>{ar(i + 1)}</b><span>{w}</span><em>{h}</em>
+                </p>)}
+            </section>
+            <section className="li-sec">
+                <h2>حكايتنا</h2>
+                {INV.story.map((s) => <p key={s}>{s}</p>)}
+            </section>
+            <section className="li-sec">
+                <h2>أسئلة</h2>
+                <QA cls="li-q" />
+            </section>
+            <div className="li-end">
+                <RSVP cls="li-rsvp" onRsvp={onRsvp} />
+                <p className="li-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
+    long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster,
+};
+
+export type { Tick };

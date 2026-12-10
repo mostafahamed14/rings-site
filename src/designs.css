@@ -1,3 +1,10 @@
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("./fonts/scheherazade-arabic.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("./fonts/scheherazade-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+
 /* One page per design: his own tall artwork with our Arabic type sitting where
    his type sat, then the working invitation under it in the same paper. */
 .dsg { background: var(--paper); color: var(--ink); padding-bottom: 30px; }
@@ -10,16 +17,51 @@
     animation: dsgIn 1.1s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 @keyframes dsgIn { from { opacity: 0; transform: translateY(calc(-50% + 10px)); } to { opacity: 1; transform: translateY(-50%); } }
 .dsg-kicker { font-family: var(--dsg-body); font-size: 3.25cqw; line-height: 1.85; letter-spacing: 0;
-    color: color-mix(in srgb, var(--ink) 74%, transparent); animation-delay: 0.1s; }
-.dsg-name { font-family: var(--dsg-display); font-size: var(--dsg-name, 16cqw); white-space: nowrap; color: var(--ink); animation-delay: 0.25s; }
-.dsg-join { font-family: var(--dsg-display); font-size: 8.4cqw; color: var(--accent); animation-delay: 0.35s; }
+    color: color-mix(in srgb, var(--ink) 74%, transparent); animation-delay: 0.95s; }
+.dsg-name { font-family: var(--dsg-name-face); font-size: var(--dsg-name, 16cqw); white-space: nowrap; color: var(--ink); animation-delay: 1.15s; }
+.dsg-join { font-family: var(--dsg-name-face); font-size: 8.4cqw; color: var(--accent); animation-delay: 1.28s; }
 .dsg-names { display: flex; align-items: center; justify-content: center; gap: 2.2cqw; white-space: nowrap;
-    font-family: var(--dsg-display); font-size: 12.6cqw; color: var(--ink); animation-delay: 0.25s; }
+    font-family: var(--dsg-name-face); font-size: 12.6cqw; color: var(--ink); animation-delay: 1.15s; }
 .dsg-names i { font-style: normal; font-size: 6cqw; color: var(--accent); }
-.dsg-date { font-family: var(--dsg-body); font-size: 3.5cqw; color: var(--ink); animation-delay: 0.45s; }
+.dsg-date { font-family: var(--dsg-body); font-size: 3.5cqw; color: var(--ink); animation-delay: 1.45s; }
 .dsg-venue { font-family: var(--dsg-body); font-size: 2.95cqw; line-height: 2.15;
-    color: color-mix(in srgb, var(--ink) 80%, transparent); animation-delay: 0.55s; }
+    color: color-mix(in srgb, var(--ink) 80%, transparent); animation-delay: 1.6s; }
 
+
+/* The opening: the page arrives like a curtain, a congratulation line settles in
+   its own beat, then the names and date land. Short, and skipped entirely when
+   the reader asks for less motion. */
+.dsg-open { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.dsg-curtain { position: absolute; top: 0; bottom: 0; width: 50.4%; display: block;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 92%, #000) 0%, var(--paper) 26%,
+        color-mix(in srgb, var(--paper) 97%, #fff) 54%, var(--paper) 78%, color-mix(in srgb, var(--paper) 94%, #000) 100%);
+    animation: dsgPart 0.95s cubic-bezier(0.62, 0.02, 0.3, 1) 0.12s both; }
+.dsg-curtain-l { left: 0; transform-origin: left center;
+    box-shadow: 1px 0 0 color-mix(in srgb, var(--accent) 40%, transparent), 14px 0 26px rgba(20, 18, 12, 0.10); }
+.dsg-curtain-r { right: 0; transform-origin: right center;
+    box-shadow: -1px 0 0 color-mix(in srgb, var(--accent) 40%, transparent), -14px 0 26px rgba(20, 18, 12, 0.10); }
+@keyframes dsgPart { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-101%); opacity: 1; } }
+.dsg-curtain-r { animation-name: dsgPartR; }
+@keyframes dsgPartR { from { transform: translateX(0); opacity: 1; } to { transform: translateX(101%); opacity: 1; } }
+.dsg-seal { position: absolute; left: 50%; top: 50%; width: 13cqw; height: 13cqw; margin: 0;
+    transform: translate(-50%, -50%) rotate(45deg); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    animation: dsgSeal 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; }
+.dsg-seal::after { content: ""; position: absolute; inset: 22%; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+@keyframes dsgSeal {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(0.86); }
+    30% { opacity: 1; transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(1.12); }
+}
+.dsg-congrats { position: absolute; left: 0; right: 0; top: 47%; margin: 0; text-align: center;
+    font-family: var(--dsg-name-face); font-size: 7.4cqw; line-height: 1.55; color: var(--ink);
+    transform: translateY(-50%); opacity: 0;
+    animation: dsgCongrats 1.75s cubic-bezier(0.2, 0.7, 0.25, 1) 0.62s both; }
+@keyframes dsgCongrats {
+    0% { opacity: 0; transform: translateY(calc(-50% + 12px)) scale(1.03); filter: blur(3px); }
+    22% { opacity: 1; transform: translateY(-50%) scale(1); filter: blur(0); }
+    70% { opacity: 1; transform: translateY(-50%) scale(1); filter: blur(0); }
+    100% { opacity: 0; transform: translateY(calc(-50% - 10px)) scale(0.995); filter: blur(1.5px); }
+}
 .dsg-body { padding: 34px 24px 0; text-align: center; display: grid; gap: 12px; justify-items: center; }
 .dsg-eyebrow { margin: 12px 0 0; font-family: var(--dsg-display); font-size: 15px; color: var(--accent); }
 .dsg-clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 330px; }
@@ -37,4 +79,5 @@
 .dsg-note { margin: 4px 0 0; font-size: 11px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
 @media (prefers-reduced-motion: reduce) {
     .dsg-art, .dsg-type > * { animation: none !important; }
+    .dsg-open { display: none; }
 }
