@@ -100,12 +100,12 @@
 
 /* envelope tile */
 .rg-art-env { background: radial-gradient(120% 90% at 50% 8%, #3A2A1C, #1B130C); display: grid; place-items: center; }
-.rg-env { position: relative; width: 76%; aspect-ratio: 3 / 2; background: linear-gradient(160deg, #F7EFE0, #E3D3B8); border-radius: 2px; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45); }
-.rg-env-card { position: absolute; left: 7%; right: 7%; top: 5%; height: 78%; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 1px;
-    background: linear-gradient(180deg, #FFFDF8, #F2E4CB); border-radius: 2px; color: #5B4023; font-family: "Aref Ruqaa", serif; font-size: 14px;
-    box-shadow: 0 -8px 16px rgba(0, 0, 0, 0.2); opacity: 0; transform: translateY(34%); }
-.rg-env-card b { font-weight: 400; font-size: 15px; line-height: 1.3; }
-.rg-env-card i { font-style: normal; font-size: 9px; color: var(--gold); }
+.rg-env { position: relative; width: 82%; aspect-ratio: 3 / 2; background: linear-gradient(160deg, #F7EFE0, #E3D3B8); border-radius: 2px; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45); }
+.rg-env-card { position: absolute; left: 6%; right: 6%; top: 4%; height: 74%; z-index: 5; display: grid; align-content: start; justify-items: center; gap: 4px; padding-top: 8%;
+    background: linear-gradient(180deg, #FFFDF8, #F2E4CB); border-radius: 2px; color: #5B4023;
+    box-shadow: 0 -8px 16px rgba(0, 0, 0, 0.2); opacity: 0; transform: translateY(30%); }
+.rg-env-card b { font-family: "Aref Ruqaa", serif; font-weight: 400; font-size: 12px; line-height: 1.2; white-space: nowrap; }
+.rg-env-line { display: block; width: 22px; height: 1px; background: rgba(190, 139, 69, 0.8); }
 .rg-env-pocket { position: absolute; inset: 0; z-index: 6; border-radius: 2px;
     background: linear-gradient(180deg, #EFE0C6, #E5D3B4); clip-path: polygon(0 40%, 50% 58%, 100% 40%, 100% 100%, 0 100%); }
 .rg-env-flap { position: absolute; inset: 0 0 auto; height: 58%; z-index: 3; background: #EBDCC2; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; }
@@ -115,7 +115,7 @@
 .rg-tile.is-in .rg-env-card { animation: rgCard 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 .rg-tile.is-in .rg-env-seal { animation: rgSeal 7.5s ease infinite; }
 @keyframes rgFlap { 0%, 14% { transform: rotateX(0); } 32%, 80% { transform: rotateX(-168deg); } 96%, 100% { transform: rotateX(0); } }
-@keyframes rgCard { 0%, 18% { opacity: 0; transform: translateY(34%); } 42%, 78% { opacity: 1; transform: translateY(-14%); } 92%, 100% { opacity: 0; transform: translateY(34%); } }
+@keyframes rgCard { 0%, 18% { opacity: 0; transform: translateY(30%); } 42%, 78% { opacity: 1; transform: translateY(-16%); } 92%, 100% { opacity: 0; transform: translateY(30%); } }
 @keyframes rgSeal { 0%, 14% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 24%, 88% { opacity: 0; transform: translate(-50%, -50%) scale(0.82); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 
 /* lettering tile */

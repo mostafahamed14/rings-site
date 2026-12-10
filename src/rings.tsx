@@ -28,7 +28,7 @@ function Rings({ size }: { size?: number }) {
 function Art({ id }: { id: StyleId }) {
     if (id === 'film') return <span className="rg-art rg-art-film"><b>أحمد</b><i /><b>سارة</b></span>;
     if (id === 'envelope') return <span className="rg-art rg-art-env"><span className="rg-env">
-        <span className="rg-env-card"><b>أحمد</b><i>و</i><b>سارة</b></span>
+        <span className="rg-env-card"><b>أحمد · سارة</b><span className="rg-env-line" /></span>
         <span className="rg-env-pocket" />
         <span className="rg-env-flap" />
         <span className="rg-env-seal">أ·س</span>
