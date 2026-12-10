@@ -3,6 +3,7 @@ import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } 
 import { InvitationCard } from './invitation';
 import { SITE_THEMES } from './themes';
 import markSrc from './brand/mark.png';
+import { RING_LEFT, RING_RIGHT } from './brand/mark-paths';
 import lockupDark from './brand/lockup-dark-a.png';
 import farhaHero from './photos/farha-hero.jpg';
 import burgundyHero from './photos/burgundy-hero.jpg';
@@ -43,11 +44,19 @@ const STEPS = [
     { n: '03', title: 'ابعت اللينك', body: 'لينك واحد على واتساب، والرد يرجعلك في لحظة.' },
 ];
 
-function Rings({ size }: { size?: number }) {
-    const width = size || 132;
-    return <span className="rg-rings" style={{ width, height: width }} aria-hidden="true">
-        <img className="rg-half is-l" src={markSrc} alt="" />
-        <img className="rg-half is-r" src={markSrc} alt="" />
+function RingsMark({ size = 118 }: { size?: number }) {
+    return <span className="rg-mark" style={{ width: size, height: size }} aria-hidden="true">
+        <svg viewBox="0 0 360 360" focusable="false">
+            <defs>
+                <linearGradient id="rg-gold" x1="0.1" y1="0" x2="0.9" y2="1">
+                    <stop offset="0" stopColor="#E9CB8E" />
+                    <stop offset="0.5" stopColor="#C99A55" />
+                    <stop offset="1" stopColor="#A9743A" />
+                </linearGradient>
+            </defs>
+            <path className="rg-ring is-l" d={RING_LEFT} pathLength={100} />
+            <path className="rg-ring is-r" d={RING_RIGHT} pathLength={100} />
+        </svg>
     </span>;
 }
 
@@ -127,7 +136,7 @@ export function RingsLanding() {
         <main id="top">
             <section className="rg-hero">
                 <div className="rg-lockup">
-                    <Rings size={118} />
+                    <RingsMark size={118} />
                     <p className="rg-word"><b>شوبك</b><em>انفيتيشن</em></p>
                 </div>
                 <span className="rg-orn" aria-hidden="true"><i /><s /><i /></span>
