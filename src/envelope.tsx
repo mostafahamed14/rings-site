@@ -27,7 +27,7 @@ export function EnvelopeGate({ data, onStart, onDone, music }: {
         if (opening) return;
         setOpening(true);
         onStart();
-        timers.current.push(window.setTimeout(onDone, 2150));
+        timers.current.push(window.setTimeout(onDone, 1900));
     };
 
     return <div className={'env-gate' + (opening ? ' is-open' : '')} lang="ar" dir="rtl">

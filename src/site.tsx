@@ -48,6 +48,7 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'pla
     const [state, setState] = useState('yes');
     const [count, setCount] = useState('1');
     const [note, setNote] = useState('');
+    const [answers, setAnswers] = useState<Record<string, string>>({});
     const audio = useRef<HTMLAudioElement | null>(null);
     const { dayName, day } = useMemo(() => whenParts(data.date, data.time), [data.date, data.time]);
     const at = formatTime(data.time);
@@ -135,12 +136,20 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'pla
     };
 
     const stateLine = state === 'yes' ? 'سأحضر بكل سرور' : state === 'no' ? 'أعتذر عن الحضور' : 'غير متأكد بعد';
+    const extra = (data.questions || [])
+        .map((item) => ({ label: item.label, value: (answers[item.label] || '').trim() }))
+        .filter((item) => item.value)
+        .map((item) => item.label + ': ' + item.value);
+    const story = data.story || [];
+    const faq = data.faq || [];
+    const questions = data.questions || [];
     const replyText = [
         name.trim() ? name.trim() : 'ضيف',
         stateLine,
         Number(count) > 0 ? 'وعدد المرافقين: ' + count : '',
         guestPhone.trim() ? 'رقم الهاتف: ' + guestPhone.trim() : '',
         note.trim() ? 'كلمة للعروسين: ' + note.trim() : '',
+        ...extra,
         '🤍 ' + data.groom + ' و' + data.bride,
     ].filter(Boolean).join('\n');
     const replyHref = phone ? 'https://wa.me/' + phone + '?text=' + encodeURIComponent(replyText) : 'https://wa.me/?text=' + encodeURIComponent(replyText);
@@ -237,6 +246,29 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'pla
                 </ul>
             </section> : null}
 
+            {story.length > 0 ? <section className="site-story">
+                <p className="site-kicker">حكايتنا</p>
+                <ol className="site-story-list">
+                    {story.map((beat) => <li key={beat.title}>
+                        <span className="site-story-dot" aria-hidden="true" />
+                        <span className="site-story-body">
+                            <span className="site-story-title">{beat.title}</span>
+                            <span className="site-story-text">{beat.text}</span>
+                        </span>
+                    </li>)}
+                </ol>
+            </section> : null}
+
+            {faq.length > 0 ? <section className="site-faq">
+                <p className="site-kicker">أسئلة الضيوف</p>
+                <div className="site-faq-list">
+                    {faq.map((item) => <details className="site-faq-item" key={item.q}>
+                        <summary>{item.q}</summary>
+                        <p>{item.a}</p>
+                    </details>)}
+                </div>
+            </section> : null}
+
             <section className="site-rsvp">
                 <p className="site-kicker">تأكيد الحضور</p>
                 <h2 className="site-rsvp-title">هتنوّرونا؟</h2>
@@ -260,6 +292,10 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'pla
                         {['0', '1', '2', '3', '4', '5'].map((value) => <option key={value} value={value}>{ar(value)}</option>)}
                     </select>
                 </label>
+                {questions.map((item) => <label className="site-field" key={item.label}><span>{item.label}</span>
+                    <input value={answers[item.label] || ''} placeholder={item.placeholder || ''} inputMode="text"
+                        onChange={(event) => setAnswers((current) => ({ ...current, [item.label]: event.target.value }))} />
+                </label>)}
                 <label className="site-field"><span>كلمة للعروسين</span>
                     <input value={note} onChange={(event) => setNote(event.target.value)} placeholder="اختياري" inputMode="text" />
                 </label>

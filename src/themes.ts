@@ -13,6 +13,7 @@ import farhaFloral from './photos/farha-floral.jpg';
  */
 export const SITE_THEMES: Record<string, SiteTheme> = {
     andalus: { id: 'andalus', name: 'باب أندلسي', variant: 'lattice', hero: andalusHero, hall: andalusHall },
+    floral: { id: 'floral', name: 'ورد', variant: 'floral', hero: blushHero, hall: farhaHall, closing: farhaFloral },
     gold: { id: 'gold', name: 'ذهبي كلاسيك', variant: 'framed', hero: goldHero, hall: farhaHall, closing: farhaFloral },
     emerald: { id: 'emerald', name: 'عنّابي مخملي', variant: 'fullbleed', hero: burgundyHero, hall: andalusHall },
     blush: { id: 'blush', name: 'وردي حديث', variant: 'airy', hero: blushHero, hall: farhaHall, closing: farhaFloral },

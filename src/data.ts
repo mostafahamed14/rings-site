@@ -1,6 +1,10 @@
-export type StyleId = 'farha' | 'andalus' | 'gold' | 'emerald' | 'blush' | 'lettering' | 'cinema' | 'manuscript' | 'light' | 'story' | 'film' | 'envelope';
+export type StyleId = 'farha' | 'andalus' | 'gold' | 'emerald' | 'blush' | 'lettering' | 'cinema' | 'manuscript' | 'light' | 'story' | 'film' | 'envelope' | 'floral';
 export type OccasionId = 'katb' | 'farah' | 'henna' | 'khutba';
 export type SoundId = 'zaffa' | 'oud' | 'musicbox';
+
+export type StoryBeat = { title: string; text: string };
+export type FaqItem = { q: string; a: string };
+export type GuestQuestion = { label: string; placeholder?: string };
 
 export type Invitation = {
     groom: string;
@@ -11,6 +15,10 @@ export type Invitation = {
     line: string;
     host: string;
     occasion: OccasionId;
+    /** Optional blocks: the page hides each one when it is empty. */
+    story?: StoryBeat[];
+    faq?: FaqItem[];
+    questions?: GuestQuestion[];
 };
 
 export const STYLES: { id: StyleId; name: string; note: string }[] = [
@@ -23,6 +31,7 @@ export const STYLES: { id: StyleId; name: string; note: string }[] = [
     { id: 'emerald', name: 'عنّابي مخملي', note: 'نبيتي غامق وذهبي، صفحة كاملة' },
     { id: 'blush', name: 'وردي حديث', note: 'وردي هادي وخطوط رفيعة ومساحة فاضية' },
     { id: 'lettering', name: 'الأسماء بس', note: 'أسماء كبيرة من غير زخرفة' },
+    { id: 'floral', name: 'ورد', note: 'قوس ورد، ورق وردي هادي، وحكاية بخطوات' },
 ];
 
 export const OCCASIONS: { id: OccasionId; name: string; lead: string; line: string }[] = [
