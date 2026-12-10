@@ -249,6 +249,7 @@ export function RingsLanding() {
                 </header>
                 <div className="rg-share" data-in>
                     <span className="rg-share-glow" aria-hidden="true" />
+                    <div className="rg-stage">
                     <div className="rg-wa2">
                         <div className="rg-wa2-bar">
                             <img src={markSrc} alt="" />
@@ -282,6 +283,7 @@ export function RingsLanding() {
                         <span className="rg-ticket-lbl">اللينك اللي وصل</span>
                         <span className="rg-ticket-link">shopk.inv/ahmed-sara</span>
                         <span className="rg-ticket-meta"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 7 6 7z" fill="currentColor" /></svg>اتفتح من غير تحميل</span>
+                    </div>
                     </div>
                 </div>
                 <div className="rg-share-note">
