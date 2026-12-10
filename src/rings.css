@@ -192,7 +192,10 @@
 .rg-demo-btn { width: auto; padding-inline: 22px; }
 
 /* whatsapp piece */
-.rg-wa2 { border-radius: 26px; overflow: hidden; background: #FFFDF8;
+.rg-share { position: relative; padding-bottom: 34px; }
+.rg-share-glow { position: absolute; inset: -18px -10px 30px; z-index: 0; pointer-events: none;
+    background: radial-gradient(60% 46% at 50% 34%, rgba(217, 179, 106, 0.3), transparent 72%); }
+.rg-wa2 { position: relative; z-index: 1; border-radius: 26px; overflow: hidden; background: #FFFDF8;
     box-shadow: 0 24px 40px -26px rgba(43, 31, 20, 0.6), inset 0 0 0 1px rgba(190, 139, 69, 0.34); }
 .rg-wa2-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #2B1F14; color: var(--cream); font-size: 12.5px; }
 .rg-wa2-bar img { width: 22px; height: 22px; object-fit: contain; }
@@ -209,7 +212,10 @@
 .rg-wa2-who i { font-style: normal; font-size: 9.5px; color: #8A7358; direction: ltr; text-align: right; }
 .rg-wa2-chev { width: 15px; height: 15px; margin-inline-start: auto; color: var(--gold); }
 
-.rg-wa2-body { display: grid; gap: 10px; padding: 16px 13px 14px; background: #F3E9D7; }
+.rg-wa2-body { display: grid; gap: 10px; padding: 14px 13px 16px; background: #F3E9D7;
+    background-image: radial-gradient(rgba(190, 139, 69, 0.16) 1px, transparent 1px); background-size: 16px 16px; }
+.rg-wa2-day { justify-self: center; font-family: "Alexandria", sans-serif; font-size: 9px; color: #7E6A4E;
+    background: rgba(255, 253, 248, 0.85); border-radius: 20px; padding: 3px 10px; box-shadow: 0 1px 3px rgba(43, 31, 20, 0.08); }
 .rg-wa2-msg { justify-self: start; max-width: 86%; display: grid; gap: 4px; padding: 9px 10px 7px; border-radius: 16px 16px 16px 4px;
     background: #FFFDF7; box-shadow: 0 3px 8px rgba(43, 31, 20, 0.1); }
 .rg-wa2-msg.is-them { justify-self: end; border-radius: 16px 16px 4px 16px; background: #F7E7CD; color: var(--brown-2);
@@ -233,7 +239,25 @@
 .rg-wa2-send { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #2B1F14;
     background: linear-gradient(160deg, #F0D8A6, #D0A465); }
 .rg-wa2-send svg { width: 14px; height: 14px; display: block; margin-inline-start: -1px; }
-.rg-note { margin-top: 13px; font-size: 12px; line-height: 1.8; color: var(--brown-2); text-align: center; }
+.rg-ticket { position: absolute; z-index: 2; bottom: -22px; left: 24px; display: grid; gap: 3px; padding: 11px 14px 12px;
+    border-radius: 16px; transform: rotate(-3deg); text-align: start;
+    background: linear-gradient(160deg, #3A2A1A, #221810); color: var(--cream);
+    box-shadow: 0 16px 26px -14px rgba(43, 31, 20, 0.7), inset 0 0 0 1px rgba(217, 179, 106, 0.42); }
+.rg-ticket::before, .rg-ticket::after { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+    background: var(--ivory); }
+.rg-ticket::before { left: -6px; }
+.rg-ticket::after { right: -6px; }
+.rg-ticket-lbl { font-family: "Alexandria", sans-serif; font-size: 8.5px; color: rgba(217, 179, 106, 0.9); }
+.rg-ticket-link { font-family: "Alexandria", sans-serif; font-size: 12.5px; color: var(--cream); direction: ltr; unicode-bidi: isolate; text-align: left; }
+.rg-ticket-meta { display: flex; align-items: center; gap: 4px; font-size: 9px; color: rgba(246, 231, 206, 0.62); }
+.rg-ticket-meta svg { width: 9px; height: 9px; color: var(--gold-2); }
+.rg-share-note { margin-top: 40px; display: grid; justify-items: center; gap: 12px; }
+.rg-orn { display: flex; align-items: center; gap: 9px; width: 100%; max-width: 200px; }
+.rg-orn i { flex: 1; height: 1px; }
+.rg-orn i:first-child { background: linear-gradient(90deg, transparent, rgba(190, 139, 69, 0.5)); }
+.rg-orn i:last-child { background: linear-gradient(270deg, transparent, rgba(190, 139, 69, 0.5)); }
+.rg-orn b { font-size: 7px; color: var(--gold); }
+.rg-share-note p { font-size: 12.5px; line-height: 1.9; color: var(--brown-2); text-align: center; max-width: 290px; }
 
 /* steps */
 .rg-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
