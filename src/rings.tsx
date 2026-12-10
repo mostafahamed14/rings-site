@@ -125,7 +125,7 @@ export function RingsLanding() {
         </header>
 
         <main id="top">
-            <section className="rg-hero">
+            <section className="rg-hero" style={{ ['--rg-hero-img' as string]: `url(${farhaHero})` } as React.CSSProperties}>
                 <div className="rg-lockup">
                     <Rings size={118} />
                     <p className="rg-word"><b>شوبك</b><em>انفيتيشن</em></p>

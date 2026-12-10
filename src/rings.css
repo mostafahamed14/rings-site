@@ -22,7 +22,10 @@
 
 /* hero */
 .rg-hero { position: relative; padding: 92px 22px 0; text-align: center; display: grid; justify-items: center; gap: 15px; overflow: hidden;
-    background: radial-gradient(120% 80% at 50% -10%, #FFFDF8 0%, #FBF4E7 52%, #F3E7D2 100%); }
+    background-image: radial-gradient(120% 78% at 50% -6%, rgba(255, 253, 248, 0.9) 0%, rgba(251, 244, 231, 0.95) 46%, rgba(243, 231, 210, 0.99) 100%), var(--rg-hero-img);
+    background-position: center, center 22%;
+    background-size: cover, cover;
+    background-repeat: no-repeat, no-repeat; }
 .rg-hero::before { content: ""; position: absolute; top: -120px; left: 50%; width: 420px; height: 420px; transform: translateX(-50%); pointer-events: none;
     background: radial-gradient(closest-side, rgba(217, 179, 106, 0.22), rgba(217, 179, 106, 0)); }
 .rg-orn { position: relative; display: flex; align-items: center; gap: 9px; margin: 2px 0; }
