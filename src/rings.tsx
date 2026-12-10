@@ -205,7 +205,7 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
                         <div className="rg-wa-msg is-them">تمام، جايين بإذن الله</div>
                     </div>
                 </div>
-                <p className="rg-note">لينك واحد بس. اللي تبعته يفتح الدعوة، والرد يرجعلك على واتساب.</p>
+                <p className="rg-note">شكل الرسالة اللي بتوصل على واتساب: لينك واحد بس، واللي يفتحه يرد عليك على واتساب.</p>
             </section>
 
             <section className="rg-sec rg-sec-line">
