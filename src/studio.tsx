@@ -20,7 +20,7 @@ import { encodeGuest, type GuestData } from './guest';
 import { ChoiceRow, CopyButton, TextField } from './ui';
 
 /** Every design built on the shared page. Blush is retired from the gallery. */
-const DESIGNS = STYLES.filter((item) => SITE_THEMES[item.id] && item.id !== 'blush');
+const DESIGNS = STYLES.filter((item) => SITE_THEMES[item.id]);
 
 const START_STORY: StoryBeat[] = [
     { title: 'أول مرة', text: 'اتقابلنا في فرح صحابنا، وقعدنا نتكلم لحد ما الفرح خلص.' },

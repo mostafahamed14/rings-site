@@ -533,3 +533,264 @@
 .site.site-farha .site-clock-unit { border-radius: 999px; }
 .site.site-farha .site-tile { border-radius: 12px; }
 .site.site-farha .site-close-line { color: #6d2f27; }
+
+/* ══ The rest of the set: thirteen more on the same page ═══════════════════ */
+
+/* ياسمين — ivory walls, jasmine, hairlines. */
+.site.site-jasmine {
+    --s-display: "Aref Ruqaa", serif;
+    --s-bg: #fdfbf6; --s-card: #fffdf8;
+    --s-ink: #33302a; --s-ink2: #8b8272;
+    --s-gold: #a98f63; --s-line: #ede6d6; --s-radius: 18px;
+    padding: 14px 15px 88px; gap: 16px;
+}
+.site.site-jasmine .site-hero { aspect-ratio: 3 / 4; }
+.site.site-jasmine .site-hero-img { filter: saturate(0.86) brightness(1.05); }
+.site.site-jasmine .site-hero-frame { inset: 8px; border-color: rgba(255, 253, 248, 0.7); }
+.site.site-jasmine .site-hero-seal { background: #fffdf8; color: var(--s-gold); font-family: "Aref Ruqaa", serif; }
+.site.site-jasmine .site-names span { font-size: 28px; line-height: 1.6; }
+.site.site-jasmine .site-kicker { font-size: 10.5px; color: var(--s-gold); }
+.site.site-jasmine .site-verse { border-radius: 18px; }
+.site.site-jasmine .site-tile, .site.site-jasmine .site-clock-unit { border-radius: 12px; }
+.site.site-jasmine .site-hall { border-radius: 18px; }
+
+/* حديقة — moss green, cream cards, garden light. */
+.site.site-garden {
+    --s-display: "El Messiri", serif;
+    --s-bg: #eff0e6; --s-card: #fffdf4;
+    --s-ink: #26332a; --s-ink2: #6f7a63;
+    --s-gold: #6b7a54; --s-line: #dde0cf; --s-radius: 20px;
+    padding: 14px 14px 88px; gap: 15px;
+}
+.site.site-garden .site-hero { aspect-ratio: 3 / 4; border-radius: 20px 20px 60px 20px; }
+.site.site-garden .site-hero-img { border-radius: inherit; }
+.site.site-garden .site-hero-frame { inset: 9px; border-radius: 16px 16px 54px 16px; }
+.site.site-garden .site-hero-seal { width: 52px; height: 52px; bottom: -18px; background: #fffdf4; color: var(--s-gold); box-shadow: 0 10px 18px -14px rgba(30, 50, 30, 0.9), inset 0 0 0 1px var(--s-line); }
+.site.site-garden .site-names span { font-size: 30px; line-height: 1.5; }
+.site.site-garden .site-kicker { color: var(--s-gold); }
+.site.site-garden .site-verse { border-radius: 20px 20px 60px 20px; }
+.site.site-garden .site-tile { border-radius: 14px; }
+.site.site-garden .site-clock-unit { border-radius: 14px; }
+
+/* باقة — a round bouquet, blush paper. */
+.site.site-bouquet {
+    --s-display: "Aref Ruqaa", serif;
+    --s-bg: #fbf1ec; --s-card: #fffbf8;
+    --s-ink: #4a3730; --s-ink2: #977c72;
+    --s-gold: #b4776a; --s-line: #f0dcd4; --s-radius: 22px;
+    padding: 16px 15px 88px; gap: 15px;
+}
+.site.site-bouquet .site-hero { width: 76%; margin: 0 auto; aspect-ratio: 1 / 1; border-radius: 50%; }
+.site.site-bouquet .site-hero-img { border-radius: 50%; }
+.site.site-bouquet .site-hero-frame { inset: 7px; border-radius: 50%; border-color: rgba(255, 251, 248, 0.75); }
+.site.site-bouquet .site-hero-seal { bottom: -18px; background: #fffbf8; color: var(--s-gold); }
+.site.site-bouquet .site-plate { margin-top: 26px; border-radius: 22px; }
+.site.site-bouquet .site-names span { font-size: 27px; line-height: 1.65; }
+.site.site-bouquet .site-kicker { color: var(--s-gold); }
+.site.site-bouquet .site-verse { border-radius: 60px 60px 22px 22px; }
+.site.site-bouquet .site-tile, .site.site-bouquet .site-clock-unit { border-radius: 999px; }
+.site.site-bouquet .site-tile { min-height: 76px; }
+
+/* زهور الحوش — terracotta, plaster, geraniums. */
+.site.site-court {
+    --s-display: "Amiri", "Noto Naskh Arabic", serif;
+    --s-bg: #f7ede3; --s-card: #fffbf4;
+    --s-ink: #3b2a22; --s-ink2: #8d6f5c;
+    --s-gold: #a85c3e; --s-line: #ead8c7; --s-radius: 10px;
+    padding: 15px 15px 88px; gap: 16px;
+}
+.site.site-court .site-hero { aspect-ratio: 4 / 3; border-radius: 8px; box-shadow: 0 0 0 4px #fffbf4, 0 0 0 5px var(--s-line), 0 20px 34px -28px rgba(90, 50, 25, 0.9); }
+.site.site-court .site-hero-frame { display: none; }
+.site.site-court .site-hero-seal { bottom: -20px; border-radius: 6px; background: var(--s-gold); color: #fffbf4; box-shadow: 0 10px 18px -12px rgba(90, 45, 25, 0.9); }
+.site.site-court .site-plate { margin-top: 28px; }
+.site.site-court .site-names span { font-size: 30px; line-height: 1.6; color: #7d3f27; }
+.site.site-court .site-kicker { color: var(--s-gold); }
+.site.site-court .site-tile { border-radius: 6px; }
+.site.site-court .site-clock-unit { border-radius: 6px; }
+.site.site-court .site-hall { border-radius: 8px; }
+
+/* مخطوطة مذهّبة — gilded paper, double rule frames. */
+.site.site-manuscript {
+    --s-display: "Aref Ruqaa", serif;
+    --s-bg: #fbf3e2; --s-card: #fff9ec;
+    --s-ink: #3a2a16; --s-ink2: #8a6f3f;
+    --s-gold: #8e6a2a; --s-line: #e4cfa3; --s-radius: 2px;
+    padding: 14px 14px 88px; gap: 16px;
+}
+.site.site-manuscript .site-hero { aspect-ratio: 3 / 4; border-radius: 2px; box-shadow: 0 0 0 1px var(--s-gold), 0 0 0 5px #fbf3e2, 0 0 0 6px var(--s-line); }
+.site.site-manuscript .site-hero-frame { inset: 10px; border: 1px solid rgba(251, 243, 226, 0.75); border-radius: 0; }
+.site.site-manuscript .site-hero-seal { border-radius: 2px; background: #fff9ec; color: var(--s-gold); box-shadow: inset 0 0 0 1px var(--s-gold), 0 8px 16px -12px rgba(90, 60, 20, 0.9); }
+.site.site-manuscript .site-plate, .site.site-manuscript .site-verse, .site.site-manuscript .site-save,
+.site.site-manuscript .site-program, .site.site-manuscript .site-story, .site.site-manuscript .site-faq,
+.site.site-manuscript .site-rsvp, .site.site-manuscript .site-close, .site.site-manuscript .site-venue {
+    border-radius: 2px; box-shadow: inset 0 0 0 1px var(--s-line), inset 0 0 0 4px #fff9ec, inset 0 0 0 5px var(--s-line);
+}
+.site.site-manuscript .site-names span { font-size: 29px; line-height: 1.7; }
+.site.site-manuscript .site-kicker { color: var(--s-gold); }
+.site.site-manuscript .site-tile, .site.site-manuscript .site-clock-unit { border-radius: 2px; }
+.site.site-manuscript .site-faq-item { border-radius: 2px; }
+
+/* عاج — ivory, pearls, almost no ornament. */
+.site.site-ivory {
+    --s-display: "El Messiri", serif;
+    --s-bg: #fcfaf5; --s-card: #ffffff;
+    --s-ink: #3a342c; --s-ink2: #8d867a;
+    --s-gold: #b3a184; --s-line: #efe9de; --s-radius: 0;
+    padding: 18px 18px 88px; gap: 22px;
+}
+.site.site-ivory .site-hero { aspect-ratio: 4 / 5; border-radius: 24px; }
+.site.site-ivory .site-hero-img { border-radius: 24px; filter: saturate(0.9) brightness(1.04); }
+.site.site-ivory .site-hero-frame { display: none; }
+.site.site-ivory .site-hero-seal { width: 46px; height: 46px; bottom: -16px; font-size: 12px; background: #fff; color: var(--s-gold); box-shadow: 0 8px 16px -12px rgba(60, 50, 40, 0.6), inset 0 0 0 1px var(--s-line); }
+.site.site-ivory .site-plate { background: transparent; box-shadow: none; padding: 30px 0 6px; }
+.site.site-ivory .site-names span { font-size: 26px; line-height: 1.7; }
+.site.site-ivory .site-verse, .site.site-ivory .site-save, .site.site-ivory .site-program,
+.site.site-ivory .site-story, .site.site-ivory .site-faq, .site.site-ivory .site-rsvp,
+.site.site-ivory .site-close, .site.site-ivory .site-venue {
+    background: transparent; box-shadow: none; border-top: 1px solid var(--s-line); border-radius: 0; padding: 22px 0 4px;
+}
+.site.site-ivory .site-kicker::before, .site.site-ivory .site-kicker::after { width: 30px; }
+.site.site-ivory .site-tile { background: transparent; box-shadow: none; border-top: 1px solid var(--s-line); border-radius: 0; }
+.site.site-ivory .site-clock-unit { background: transparent; box-shadow: none; border: 1px solid var(--s-line); border-radius: 999px; }
+.site.site-ivory .site-faq-item { background: transparent; box-shadow: none; border-bottom: 1px solid var(--s-line); border-radius: 0; padding: 12px 0; }
+.site.site-ivory .site-faq-list { gap: 0; }
+.site.site-ivory .site-field input, .site.site-ivory .site-field select { background: #fff; border-radius: 0; border: 0; border-bottom: 1px solid var(--s-line); }
+.site.site-ivory .site-state { border-radius: 0; background: transparent; }
+
+/* مخمل أخضر — dark velvet, gold trim. */
+.site.site-velvet {
+    --s-display: "El Messiri", serif;
+    --s-bg: #0e2b22; --s-card: rgba(255, 253, 246, 0.05);
+    --s-ink: #f2eada; --s-ink2: rgba(242, 234, 218, 0.66);
+    --s-gold: #d8b871; --s-line: rgba(216, 184, 113, 0.3); --s-radius: 6px;
+    padding: 0 0 88px; gap: 16px;
+}
+.site.site-velvet .site-hero { aspect-ratio: 3 / 2; border-radius: 0; }
+.site.site-velvet .site-hero::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 50%; z-index: 1; background: linear-gradient(180deg, rgba(14, 43, 34, 0) 0%, rgba(14, 43, 34, 0.9) 90%, #0e2b22 100%); pointer-events: none; }
+.site.site-velvet .site-hero-frame { inset: 0; border: 0; border-radius: 0; }
+.site.site-velvet .site-hero-seal { bottom: -22px; background: #0e2b22; color: var(--s-gold); box-shadow: inset 0 0 0 1px var(--s-gold); }
+.site.site-velvet .site-plate, .site.site-velvet .site-verse, .site.site-velvet .site-save, .site.site-velvet .site-program,
+.site.site-velvet .site-story, .site.site-velvet .site-faq, .site.site-velvet .site-rsvp,
+.site.site-velvet .site-close, .site.site-velvet .site-venue, .site.site-velvet .site-tiles, .site.site-velvet .site-foot { margin-inline: 14px; }
+.site.site-velvet .site-plate { margin-top: 34px; }
+.site.site-velvet .site-names span { font-size: 34px; line-height: 1.45; }
+.site.site-velvet .site-verse { border-radius: 120px 120px 6px 6px; }
+.site.site-velvet .site-field input, .site.site-velvet .site-field select { background: rgba(255, 253, 246, 0.08); color: var(--s-ink); }
+.site.site-velvet .site-state { background: transparent; }
+.site.site-velvet .site-state[data-active="true"] { background: var(--s-gold); color: #0e2b22; box-shadow: none; }
+.site.site-velvet .site-hall { border-radius: 6px; }
+
+/* بحر — sea light, a wave edge under the photo. */
+.site.site-sea {
+    --s-display: "El Messiri", serif;
+    --s-bg: #f2f7f8; --s-card: #ffffff;
+    --s-ink: #1e3a40; --s-ink2: #5f7c82;
+    --s-gold: #2f6e7a; --s-line: #d6e5e7; --s-radius: 16px;
+    padding: 0 15px 88px; gap: 16px;
+}
+.site.site-sea .site-hero { aspect-ratio: 3 / 2; border-radius: 0 0 46% 46% / 0 0 14% 14%; }
+.site.site-sea .site-hero-img { border-radius: inherit; }
+.site.site-sea .site-hero-frame { display: none; }
+.site.site-sea .site-hero-seal { bottom: -24px; background: #fff; color: var(--s-gold); box-shadow: 0 10px 20px -14px rgba(20, 60, 70, 0.8), inset 0 0 0 1px var(--s-line); }
+.site.site-sea .site-plate { margin-top: 30px; }
+.site.site-sea .site-names span { font-size: 31px; line-height: 1.5; }
+.site.site-sea .site-kicker { color: var(--s-gold); }
+.site.site-sea .site-verse { border-radius: 16px; }
+.site.site-sea .site-tile { border-radius: 12px; }
+.site.site-sea .site-clock-unit { border-radius: 12px; }
+.site.site-sea .site-hall { border-radius: 16px 16px 0 0; }
+
+/* جبل — cool stone, a cut corner. */
+.site.site-mountain {
+    --s-display: "El Messiri", serif;
+    --s-bg: #f4f6f8; --s-card: #ffffff;
+    --s-ink: #2a3038; --s-ink2: #6d7887;
+    --s-gold: #6b7a8c; --s-line: #dce2e8; --s-radius: 12px;
+    padding: 14px 15px 88px; gap: 16px;
+}
+.site.site-mountain .site-hero { aspect-ratio: 3 / 4; border-radius: 4px 4px 4px 60px; }
+.site.site-mountain .site-hero-img { border-radius: inherit; }
+.site.site-mountain .site-hero-frame { inset: 10px; border-radius: 0 0 0 54px; }
+.site.site-mountain .site-hero-seal { bottom: -18px; background: #fff; color: var(--s-gold); }
+.site.site-mountain .site-names span { font-size: 30px; line-height: 1.5; }
+.site.site-mountain .site-kicker { color: var(--s-gold); }
+.site.site-mountain .site-verse { border-radius: 12px 12px 12px 48px; }
+.site.site-mountain .site-tile, .site.site-mountain .site-clock-unit { border-radius: 10px; }
+
+/* صحراء — dune arch, warm sand. */
+.site.site-desert {
+    --s-display: "Aref Ruqaa", serif;
+    --s-bg: #fbf1e4; --s-card: #fff8ef;
+    --s-ink: #3c2c1e; --s-ink2: #8a6d4d;
+    --s-gold: #a9702f; --s-line: #eedcc4; --s-radius: 14px;
+    padding: 14px 14px 88px; gap: 16px;
+}
+.site.site-desert .site-hero { aspect-ratio: 4 / 3; border-radius: 999px 999px 14px 14px; }
+.site.site-desert .site-hero-img { border-radius: inherit; }
+.site.site-desert .site-hero-frame { inset: 10px; border-radius: 999px 999px 10px 10px; }
+.site.site-desert .site-hero-seal { bottom: -20px; background: #fff8ef; color: var(--s-gold); }
+.site.site-desert .site-names span { font-size: 28px; line-height: 1.6; }
+.site.site-desert .site-kicker { color: var(--s-gold); }
+.site.site-desert .site-clock-unit { border-radius: 999px; }
+.site.site-desert .site-tile { border-radius: 12px; }
+
+/* ألبوم — printed photographs on a table. */
+.site.site-album {
+    --s-display: "El Messiri", serif;
+    --s-bg: #f7f3ec; --s-card: #ffffff;
+    --s-ink: #2e2a26; --s-ink2: #7d7466;
+    --s-gold: #9a8a6e; --s-line: #e7e0d4; --s-radius: 14px;
+    padding: 18px 16px 88px; gap: 18px;
+}
+.site.site-album .site-hero { aspect-ratio: 4 / 3; border-radius: 2px; background: #fff; padding: 10px 10px 30px; box-shadow: 0 14px 28px -22px rgba(60, 50, 35, 0.9); transform: rotate(-1.6deg); }
+.site.site-album .site-hero-img { position: relative; inset: auto; border-radius: 0; }
+.site.site-album .site-hero-frame { display: none; }
+.site.site-album .site-hero-seal { bottom: -18px; background: #fff; color: var(--s-gold); box-shadow: 0 10px 18px -14px rgba(60, 50, 35, 0.8), inset 0 0 0 1px var(--s-line); }
+.site.site-album .site-plate { margin-top: 22px; }
+.site.site-album .site-names span { font-size: 29px; line-height: 1.55; }
+.site.site-album .site-kicker { color: var(--s-gold); }
+.site.site-album .site-tile, .site.site-album .site-clock-unit { border-radius: 10px; }
+.site.site-album .site-hall { border-radius: 2px; }
+
+/* سينما — letterboxed, wine curtain. */
+.site.site-cinema {
+    --s-display: "El Messiri", serif;
+    --s-bg: #0b0b0d; --s-card: #141216;
+    --s-ink: #f4eee2; --s-ink2: rgba(244, 238, 226, 0.6);
+    --s-gold: #c8a15a; --s-line: rgba(200, 161, 90, 0.26); --s-radius: 2px;
+    padding: 0 0 88px; gap: 18px;
+}
+.site.site-cinema .site-hero { aspect-ratio: 16 / 9; border-radius: 0; }
+.site.site-cinema .site-hero-img { filter: saturate(0.9) brightness(0.85); }
+.site.site-cinema .site-hero-frame { inset: 0; border: 0; border-radius: 0; }
+.site.site-cinema .site-hero-seal { bottom: -20px; border-radius: 50%; background: #6b1f2a; color: #f6e3c2; box-shadow: 0 10px 20px -14px #000; }
+.site.site-cinema .site-plate, .site.site-cinema .site-verse, .site.site-cinema .site-save, .site.site-cinema .site-program,
+.site.site-cinema .site-story, .site.site-cinema .site-faq, .site.site-cinema .site-rsvp,
+.site.site-cinema .site-close, .site.site-cinema .site-venue, .site.site-cinema .site-tiles, .site.site-cinema .site-foot { margin-inline: 16px; }
+.site.site-cinema .site-plate { margin-top: 34px; background: transparent; box-shadow: none; }
+.site.site-cinema .site-names span { font-size: 36px; line-height: 1.35; }
+.site.site-cinema .site-verse { background: #141216; }
+.site.site-cinema .site-field input, .site.site-cinema .site-field select { background: rgba(244, 238, 226, 0.06); color: var(--s-ink); }
+.site.site-cinema .site-state { background: transparent; }
+.site.site-cinema .site-state[data-active="true"] { background: #6b1f2a; color: #f6e3c2; box-shadow: none; border-color: #6b1f2a; }
+.site.site-cinema .site .ui-button, .site.site-cinema .ui-button { background: #6b1f2a !important; }
+
+/* لقطة — a film still, amber on charcoal blue. */
+.site.site-clip {
+    --s-display: "El Messiri", serif;
+    --s-bg: #14181c; --s-card: rgba(255, 253, 248, 0.05);
+    --s-ink: #f3ece1; --s-ink2: rgba(243, 236, 225, 0.6);
+    --s-gold: #c98b4b; --s-line: rgba(201, 139, 75, 0.3); --s-radius: 14px;
+    padding: 12px 12px 88px; gap: 14px;
+}
+.site.site-clip .site-hero { aspect-ratio: 3 / 4; border-radius: 0; }
+.site.site-clip .site-hero-img { filter: brightness(0.92) contrast(1.04); }
+.site.site-clip .site-hero-frame { inset: 0; border: 0; border-bottom: 3px solid var(--s-gold); border-radius: 0; }
+.site.site-clip .site-hero-seal { bottom: -18px; border-radius: 4px; background: #14181c; color: var(--s-gold); box-shadow: inset 0 0 0 1px var(--s-gold); }
+.site.site-clip .site-plate { margin-top: 26px; }
+.site.site-clip .site-names span { font-size: 32px; line-height: 1.45; }
+.site.site-clip .site-verse { border-radius: 14px; }
+.site.site-clip .site-field input, .site.site-clip .site-field select { background: rgba(255, 253, 248, 0.07); color: var(--s-ink); }
+.site.site-clip .site-state { background: transparent; }
+.site.site-clip .site-state[data-active="true"] { background: var(--s-gold); color: #14181c; box-shadow: none; }
+.site.site-clip .site-hall { border-radius: 14px; }

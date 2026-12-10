@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
-import { encodeGuest } from './guest';
+
 import { InvitationCard } from './invitation';
 import { SITE_THEMES } from './themes';
 import markSrc from './brand/mark.png';
@@ -16,7 +16,7 @@ type Icon = 'link' | 'pencil' | 'grid' | 'count' | 'pin' | 'note' | 'reply' | 'p
 const FEATURES: { icon: Icon; title: string; body: string; soon?: boolean }[] = [
     { icon: 'link', title: 'لينك واحد على واتساب', body: 'الضيف يفتحه من غير تحميل ولا تطبيق.' },
     { icon: 'pencil', title: 'تعدّل براحتك', body: 'تغيّر أي حاجة قبل ما تبعت، واللينك يتبني من جديد.' },
-    { icon: 'grid', title: 'تسع تصاميم', body: 'وأربع مناسبات: زفاف، كتب كتاب، حنة، وخطوبة.' },
+    { icon: 'grid', title: '٢٣ تصميم', body: 'سبع عائلات: ورد، أنيق، كلاسيك، حديث، طبيعة، بصوركم، وفيديو.' },
     { icon: 'count', title: 'عداد للفرح', body: 'فاضل كام يوم، بيتحدّث لوحده كل يوم.' },
     { icon: 'pin', title: 'المكان على الخريطة', body: 'الضيف يدوس على المكان ويفتحه على الخريطة.' },
     { icon: 'note', title: 'لحن على الدعوة', body: 'زفة أو عود أو صندوق موسيقى، بيشتغل لما يدوس.' },
@@ -39,7 +39,7 @@ function FeatureIcon({ id }: { id: Icon }) {
 const DEMO: Invitation = DEFAULT_INVITATION;
 
 const STEPS = [
-    { n: '01', title: 'اختار التصميم', body: 'تسع دعوات جاهزة، من الستوري للظرف بالشمع.' },
+    { n: '01', title: 'اختار التصميم', body: '٢٣ دعوة جاهزة، من الورد للسينما.' },
     { n: '02', title: 'اكتب التفاصيل', body: 'الأسماء والميعاد والقاعة، والدعوة تتغيّر قدامك.' },
     { n: '03', title: 'ابعت اللينك', body: 'لينك واحد على واتساب، والرد يرجعلك في لحظة.' },
 ];
@@ -157,7 +157,7 @@ const toWork = () => {
  * one tile at a time, and an old tile leaves the moment its replacement lands.
  * The old pages stay reachable at their own URLs until then.
  */
-const RETIRED: StyleId[] = ['blush'];
+const RETIRED: StyleId[] = [];
 
 const GALLERY = STYLES.filter((style) => !RETIRED.includes(style.id));
 
@@ -165,16 +165,6 @@ const GALLERY = STYLES.filter((style) => !RETIRED.includes(style.id));
  * through the envelope cover; the older styles open their own guest page. */
 const SITE_STYLES = ['gold', 'floral', 'emerald', 'andalus', 'blush', 'lettering', 'cinema', 'manuscript', 'light'];
 
-function tileHref(id: StyleId): string {
-    if (SITE_STYLES.includes(id)) return '?t=' + id + '#invite';
-    return '?d=' + encodeGuest({
-        ...DEFAULT_INVITATION,
-        style: id,
-        phone: '',
-        program: '٧:٣٠ استقبال الضيوف · ٨:٠٠ الزفة · ٩:٠٠ العشاء',
-        sound: 'oud',
-    });
-}
 
 export function RingsLanding() {
     const [intro] = React.useState(shouldIntro);
@@ -244,7 +234,7 @@ export function RingsLanding() {
                     <a className="rg-quiet" href="#work">شوف الشغل</a>
                 </div>
                 <ul className="rg-proof">
-                    <li>تسع تصاميم</li>
+                    <li>٢٣ تصميم</li>
                     <li>لينك واحد</li>
                     <li>رد بلمسة</li>
                 </ul>
