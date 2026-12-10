@@ -279,3 +279,34 @@
     .site-gate, .site.is-entered > section, .site.is-entered .site-hero-img, .site-gate-ring { animation: none !important; }
     .site > section:not(.is-in) { opacity: 1; transform: none; }
 }
+
+/* fixed music control: reachable with the thumb, never in the way of the page */
+.site-mute {
+    position: fixed; z-index: 70;
+    top: calc(12px + env(safe-area-inset-top)); inset-inline-end: 12px;
+    width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; padding: 0;
+    border: 1px solid rgba(190, 139, 69, 0.55);
+    background: rgba(255, 253, 247, 0.94);
+    color: #8A6729; cursor: pointer;
+    box-shadow: 0 10px 20px -14px rgba(60, 40, 20, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: transform 0.16s ease, opacity 0.2s ease;
+}
+.site-mute:active { transform: scale(0.93); }
+.site-mute.is-off { color: #A08A6C; }
+
+/* ── Gold template: the studio's own type and wax-seal mark ───────────────── */
+.site.site-gold { --s-display: "Aref Ruqaa", serif; --s-body: "Alexandria", sans-serif; --s-gold: #A87F3E; }
+.site.site-gold .site-names span { font-size: 29px; line-height: 1.6; }
+.site.site-gold .site-occasion { font-size: 12.5px; }
+.site.site-gold .site-hero-seal {
+    width: 62px; height: 62px; border-radius: 50%; bottom: 12px;
+    font-size: 13px; color: #FFFAEC;
+    background: radial-gradient(circle at 34% 28%, #F7E1B0, #C08F4A 58%, #8E6229);
+    box-shadow: 0 10px 20px -12px rgba(60, 40, 20, 0.75),
+        inset 0 0 0 1px rgba(255, 246, 222, 0.6),
+        inset 0 0 0 6px rgba(255, 246, 222, 0.16);
+}
+.site.site-gold .site-hero { box-shadow: 0 18px 30px -26px rgba(60, 40, 20, 0.9); }
+.site.site-gold .site-mono { font-family: "Aref Ruqaa", serif; }

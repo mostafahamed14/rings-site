@@ -21,6 +21,8 @@ import {
 import { InvitationCard } from './invitation';
 import { GuestInvitation, decodeGuest, encodeGuest } from './guest';
 import { RingsLanding } from './rings';
+import { InvitationSite } from './site';
+import { SITE_THEMES } from './themes';
 import zaffaSrc from './sounds/zaffa.mp3';
 import oudSrc from './sounds/oud.mp3';
 import musicboxSrc from './sounds/musicbox.mp3';
@@ -76,9 +78,10 @@ export function App() {
     const [mounted, setMounted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [gen, setGen] = useState(0);
-    const [view, setView] = useState<'landing' | 'studio'>(() => {
+    const [view, setView] = useState<'landing' | 'studio' | 'invite'>(() => {
         if (typeof window === 'undefined') return 'landing';
         const hash = window.location.hash.replace(/^#/, '');
+        if (hash === 'invite') return 'invite';
         return hash === 'studio' || /\/studio\/?$/.test(window.location.pathname) ? 'studio' : 'landing';
     });
     const [opened, setOpened] = useState(false);
@@ -155,6 +158,18 @@ export function App() {
 
     const guest = useMemo(() => guestPayloadFromUrl(), []);
     if (guest) return <GuestInvitation data={guest} />;
+
+    if (view === 'invite') {
+        // The flagship template, opened the way a guest opens it.
+        const demo = {
+            ...DEFAULT_INVITATION,
+            style: 'gold' as StyleId,
+            phone: '',
+            program: '٧:٣٠ استقبال الضيوف · ٨:٠٠ الزفة · ٩:٠٠ العشاء',
+            sound: 'oud' as SoundId,
+        };
+        return <InvitationSite data={demo} soundSrc={SOUND_SRC.oud} theme={SITE_THEMES.gold} gate="envelope" />;
+    }
 
     if (view === 'landing') return <RingsLanding />;
 

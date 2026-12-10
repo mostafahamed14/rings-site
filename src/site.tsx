@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ButtonLink, Caption, FileCard } from './ui';
 import { asDate, daysLeft, formatTime, mapUrl, occasionOf } from './data';
 import type { GuestData } from './guest';
+import { EnvelopeGate } from './envelope';
 
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const ar = (value: number | string) => String(value).replace(/[0-9]/g, (d) => AR[Number(d)]);
@@ -34,10 +35,11 @@ function whenParts(date: string, time: string) {
     return { dayName, day };
 }
 
-export function InvitationSite({ data, soundSrc, theme, onCustomize }: { data: GuestData; soundSrc?: string; theme: SiteTheme; onCustomize?: () => void }) {
+export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'plain' }: { data: GuestData; soundSrc?: string; theme: SiteTheme; onCustomize?: () => void; gate?: 'plain' | 'envelope' }) {
     const [tick, setTick] = useState(() => partsLeft(data.date, data.time));
     const [playing, setPlaying] = useState(false);
     const [entered, setEntered] = useState(false);
+    const [coverGone, setCoverGone] = useState(false);
     const [muted, setMuted] = useState(() => {
         try { return window.localStorage.getItem('shobk.muted') === '1'; } catch { return false; }
     });
@@ -69,8 +71,7 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize }: { data: G
     // One tap opens the invitation and starts the music: browsers block audio
     // until a gesture, so the gate tap is the gesture. A guest who muted before
     // keeps that choice and the gate opens silently.
-    const enter = () => {
-        setEntered(true);
+    const startMusic = () => {
         const element = audio.current;
         if (!element || muted) return;
         element.volume = 0;
@@ -87,12 +88,24 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize }: { data: G
         }).catch(() => setPlaying(false));
     };
 
+    // The plain gate enters in one step; the envelope cover plays its opening
+    // first, so the page is revealed underneath while the cover is still leaving.
+    const enter = () => {
+        setEntered(true);
+        setCoverGone(true);
+        startMusic();
+    };
+    const startCover = () => {
+        setEntered(true);
+        startMusic();
+    };
+
     useEffect(() => {
-        if (entered) return;
+        if (coverGone) return;
         const previous = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         return () => { document.body.style.overflow = previous; };
-    }, [entered]);
+    }, [coverGone]);
 
     useEffect(() => {
         const nodes = Array.from(document.querySelectorAll('.site > section'));
@@ -135,21 +148,29 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize }: { data: G
     return <FileCard lang="ar" dir="rtl">
         <div className={'site site-' + theme.id + ' is-' + theme.variant + (entered ? ' is-entered' : '')}>
             {soundSrc ? <audio ref={audio} src={soundSrc} loop preload="auto" /> : null}
-            {!entered ? <div className="site-gate">
-                <span className="site-gate-ring" aria-hidden="true">{monogram}</span>
-                <p className="site-gate-bism">بسم الله الرحمن الرحيم</p>
-                <p className="site-gate-names"><span>{data.groom}</span><em aria-hidden="true">❦</em><span>{data.bride}</span></p>
-                <p className="site-gate-hint">{occasion.name} · {dayName} {day}</p>
-                <button type="button" className="site-gate-btn" onClick={enter}>افتح الدعوة</button>
-                <p className="site-gate-note">{soundSrc && !muted ? 'الموسيقى هتبدأ مع الدعوة' : 'الدعوة من غير موسيقى'}</p>
-            </div> : null}
+            {soundSrc ? <button type="button" className={'site-mute' + (playing ? ' is-on' : ' is-off')} onClick={toggle}
+                aria-pressed={playing} aria-label={playing ? 'اقفل الموسيقى' : 'شغّل الموسيقى'}>
+                <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+                    <path d="M9.5 17.5V6.4l8-1.6v11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="7.2" cy="17.6" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    <circle cx="15.2" cy="16" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    {playing ? null : <line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />}
+                </svg>
+            </button> : null}
+            {!coverGone ? (gate === 'envelope'
+                ? <EnvelopeGate data={data} music={Boolean(soundSrc)} onStart={startCover} onDone={() => setCoverGone(true)} />
+                : <div className="site-gate">
+                    <span className="site-gate-ring" aria-hidden="true">{monogram}</span>
+                    <p className="site-gate-bism">بسم الله الرحمن الرحيم</p>
+                    <p className="site-gate-names"><span>{data.groom}</span><em aria-hidden="true">❦</em><span>{data.bride}</span></p>
+                    <p className="site-gate-hint">{occasion.name} · {dayName} {day}</p>
+                    <button type="button" className="site-gate-btn" onClick={enter}>افتح الدعوة</button>
+                    <p className="site-gate-note">{soundSrc && !muted ? 'الموسيقى هتبدأ مع الدعوة' : 'الدعوة من غير موسيقى'}</p>
+                </div>) : null}
 
             <section className="site-hero">
                 <img className="site-hero-img" src={theme.hero} alt="" loading="eager" decoding="async" />
                 <span className="site-hero-frame" aria-hidden="true" />
-                {soundSrc ? <button type="button" className="site-music" onClick={toggle} aria-pressed={playing}>
-                    {playing ? '♪ الموسيقى شغالة' : '♪ شغّل الموسيقى'}
-                </button> : null}
                 <span className="site-hero-seal" aria-hidden="true">{monogram}</span>
             </section>
 

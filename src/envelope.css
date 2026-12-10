@@ -1,0 +1,141 @@
+/* ── Guest cover: the sealed envelope ─────────────────────────────────────── */
+.env-gate {
+    position: fixed; inset: 0; z-index: 90;
+    display: grid; align-content: center; justify-items: center; gap: 16px;
+    padding: 34px 24px calc(30px + env(safe-area-inset-bottom));
+    text-align: center;
+    background: #FBF4E7; color: #3B2A18;
+    font-family: "Alexandria", sans-serif; line-height: 1.8;
+    transition: opacity 0.55s ease 0.05s, transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.env-gate.is-open {
+    opacity: 0; transform: scale(1.05); pointer-events: none;
+    transition: opacity 0.5s ease 1.55s, transform 0.8s ease 1.5s;
+}
+.env-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(58% 40% at 50% 44%, rgba(217, 179, 106, 0.3), transparent 74%);
+}
+.env-frame {
+    position: absolute; inset: 13px; border-radius: 20px; pointer-events: none;
+    border: 1px solid rgba(190, 139, 69, 0.42);
+}
+.env-frame::after {
+    content: ""; position: absolute; inset: 5px; border-radius: 15px;
+    border: 1px solid rgba(190, 139, 69, 0.22);
+}
+.env-kicker { position: relative; margin: 0; font-size: 11.5px; color: #BE8B45; }
+.env-kicker::before, .env-kicker::after {
+    content: ""; display: inline-block; width: 17px; height: 1px; vertical-align: middle;
+    margin: 0 9px; background: rgba(190, 139, 69, 0.5);
+}
+
+/* the envelope itself, and the whole thing is the tap target */
+.env-tap {
+    position: relative; display: block; padding: 6px;
+    border: 0; background: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.env-tap:active .env-body { transform: translateY(1px); }
+.env-body {
+    position: relative; display: block;
+    width: 284px; max-width: calc(100vw - 68px);
+    aspect-ratio: 284 / 182;
+    border-radius: 11px;
+    background: linear-gradient(160deg, #F8EBD2, #E7D2A9);
+    box-shadow: 0 26px 42px -26px rgba(43, 31, 20, 0.62), inset 0 0 0 1px rgba(190, 139, 69, 0.4);
+    perspective: 900px;
+    transition: transform 0.25s ease;
+}
+
+.env-pocket {
+    position: absolute; inset: 0; z-index: 3; border-radius: 11px;
+    background: linear-gradient(172deg, #FDF7E9, #EFDDBE);
+    clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 -1px 0 rgba(255, 253, 243, 0.95)) drop-shadow(0 -2px 4px rgba(120, 88, 46, 0.18));
+}
+.env-flap {
+    position: absolute; top: 0; left: 0; right: 0; height: 52%; z-index: 4;
+    transform-origin: top center; border-radius: 11px 11px 0 0;
+    background: linear-gradient(180deg, #F8E9CB, #E2C795);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    box-shadow: 0 3px 10px rgba(90, 64, 32, 0.16);
+    transition: transform 1.05s cubic-bezier(0.36, 0.02, 0.18, 1), z-index 0s 0.6s;
+}
+.env-gate.is-open .env-flap { transform: rotateX(-96deg); z-index: 1; }
+
+.env-seal {
+    position: absolute; top: 52%; left: 50%; z-index: 5;
+    width: 54px; height: 54px; border-radius: 50%;
+    display: grid; place-items: center;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 34% 28%, #F7E1B0, #C08F4A 58%, #8E6229);
+    box-shadow: 0 7px 16px rgba(90, 64, 32, 0.36),
+        inset 0 0 0 1px rgba(255, 246, 222, 0.62),
+        inset 0 0 0 6px rgba(255, 246, 222, 0.16);
+    transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.5, 0, 0.6, 1);
+}
+.env-seal b {
+    font-family: "Aref Ruqaa", serif; font-weight: 400; font-size: 13px; line-height: 1;
+    color: #FFFAEC; text-shadow: 0 1px 1px rgba(90, 64, 32, 0.45);
+}
+.env-seal::after {
+    content: ""; position: absolute; inset: -7px; border-radius: 50%;
+    border: 1px solid rgba(190, 139, 69, 0.5);
+    animation: envPulse 2.8s ease-out infinite;
+}
+@keyframes envPulse {
+    0% { transform: scale(0.92); opacity: 0.75; }
+    70%, 100% { transform: scale(1.16); opacity: 0; }
+}
+.env-gate.is-open .env-seal {
+    opacity: 0; transform: translate(-50%, -50%) scale(0.58) rotate(-18deg);
+    transition: opacity 0.36s ease, transform 0.5s cubic-bezier(0.5, 0, 0.6, 1);
+}
+
+/* the couple's names, printed on the paper */
+.env-face {
+    position: absolute; left: 0; right: 0; bottom: 15%; z-index: 6;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-family: "Aref Ruqaa", serif; font-size: 19px; color: #5A3E22;
+    transition: opacity 0.3s ease;
+}
+.env-face b { font-weight: 400; direction: rtl; unicode-bidi: isolate; }
+.env-face em { font-style: normal; font-size: 11px; color: #BE8B45; }
+.env-gate.is-open .env-face { opacity: 0; }
+
+/* the invitation waiting inside */
+.env-card {
+    position: absolute; left: 15px; right: 15px; bottom: 11px; z-index: 2;
+    height: 116px; overflow: hidden; border-radius: 7px;
+    display: grid; align-content: center; justify-items: center; gap: 5px;
+    padding: 14px 12px; text-align: center;
+    background: linear-gradient(165deg, #4A3524, #241A11); color: #F6E3BE;
+    box-shadow: inset 0 0 0 1px rgba(217, 179, 106, 0.45),
+        inset 0 0 0 4px rgba(217, 179, 106, 0.12),
+        0 14px 22px -16px rgba(0, 0, 0, 0.8);
+    transform: translateY(0) scale(0.985); transform-origin: bottom center;
+    transition: transform 1.15s cubic-bezier(0.17, 0.84, 0.19, 1) 0.34s;
+}
+.env-card-top { font-size: 8.5px; color: rgba(246, 227, 190, 0.72); }
+.env-card-names {
+    font-family: "Aref Ruqaa", serif; font-weight: 400; font-size: 15px;
+    display: flex; align-items: center; gap: 6px; line-height: 1.5;
+}
+.env-card-names em { font-style: normal; font-size: 10px; color: #D9B36A; }
+.env-card-date { font-size: 9px; color: rgba(246, 227, 190, 0.82); }
+.env-gate.is-open .env-card { transform: translateY(-58%) scale(1.02); }
+
+.env-hint {
+    position: relative; margin: 0;
+    font-family: "Aref Ruqaa", serif; font-size: 16px; color: #6B4A2A;
+}
+.env-note { position: relative; margin: 0; font-size: 11.5px; color: #9A8062; }
+
+@media (prefers-reduced-motion: reduce) {
+    .env-gate, .env-gate.is-open, .env-body, .env-flap, .env-seal, .env-card, .env-face { transition: none !important; animation: none !important; }
+    .env-seal::after { display: none; }
+    .env-gate.is-open { opacity: 0; transform: none; }
+    .env-gate.is-open .env-flap { transform: none; }
+    .env-gate.is-open .env-card { transform: translateY(-30%); }
+}
