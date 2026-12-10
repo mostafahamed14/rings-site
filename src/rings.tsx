@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { STYLES, type StyleId } from './data';
 import { SITE_THEMES } from './themes';
 import markSrc from './brand/mark.png';
-import lockupDark from './brand/lockup-dark.png';
+import lockupDark from './brand/lockup-dark-a.png';
 import farhaHero from './photos/farha-hero.jpg';
 import burgundyHero from './photos/burgundy-hero.jpg';
 import andalusHero from './photos/andalus-hero.jpg';
