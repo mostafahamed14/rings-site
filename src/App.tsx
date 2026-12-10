@@ -156,9 +156,7 @@ export function App() {
     const guest = useMemo(() => guestPayloadFromUrl(), []);
     if (guest) return <GuestInvitation data={guest} />;
 
-    if (view === 'landing') return <RingsLanding
-        onStudio={() => { setView('studio'); window.location.hash = 'studio'; window.scrollTo({ top: 0 }); }}
-    />;
+    if (view === 'landing') return <RingsLanding />;
 
     return <FileCard lang="ar" dir="rtl">
         <Header

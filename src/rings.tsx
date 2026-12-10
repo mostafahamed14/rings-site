@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
 import { InvitationCard } from './invitation';
-import { encodeGuest } from './guest';
 import { SITE_THEMES } from './themes';
 import markSrc from './brand/mark.png';
 import lockupDark from './brand/lockup-dark-a.png';
@@ -68,8 +67,12 @@ function Art({ id }: { id: StyleId }) {
     </span>;
 }
 
-export function RingsLanding({ onStudio }: { onStudio: () => void }) {
-    const demoLink = '?d=' + encodeGuest({ ...DEMO, style: 'gold', phone: '201000000000', program: '٧:٣٠ استقبال · ٨:٠٠ الزفة · ٩:٠٠ العشاء', sound: 'oud' });
+const toWork = () => {
+    const node = document.getElementById('work');
+    if (node) window.scrollTo({ top: node.offsetTop - 20, behavior: 'smooth' });
+};
+
+export function RingsLanding() {
     const host = typeof window !== 'undefined' ? window.location.host : 'rings-site.vercel.app';
     const waLine = shareText(DEMO).split('\n')[0];
     const root = useRef<HTMLDivElement | null>(null);
@@ -118,7 +121,7 @@ export function RingsLanding({ onStudio }: { onStudio: () => void }) {
                 <img src={markSrc} alt="" width="30" height="30" />
                 <span>شوبك <em>انفيتيشن</em></span>
             </a>
-            <button type="button" className="rg-btn is-sm" onClick={onStudio}>اعمل دعوتك</button>
+            <button type="button" className="rg-btn is-sm" onClick={toWork}>اعمل دعوتك</button>
         </header>
 
         <main id="top">
@@ -130,7 +133,7 @@ export function RingsLanding({ onStudio }: { onStudio: () => void }) {
                 <h1 className="rg-h1">دعوة تفضل في الذاكرة</h1>
                 <p className="rg-sub">دعوات إلكترونية لكل مناسبة، على لينك واحد توصله على واتساب.</p>
                 <div className="rg-cta">
-                    <button type="button" className="rg-btn" onClick={onStudio}>اختار تصميمك</button>
+                    <button type="button" className="rg-btn" onClick={toWork}>اختار تصميمك</button>
                     <a className="rg-quiet" href="#work">شوف الشغل</a>
                 </div>
                 <ul className="rg-proof">
@@ -180,7 +183,6 @@ export function RingsLanding({ onStudio }: { onStudio: () => void }) {
                         </div>
                     </div>
                     <p className="rg-demo-note">يفتحها من اللينك على طول: من غير تطبيق ومن غير تحميل، والصفحة بتتظبط على الموبايل الأول.</p>
-                    <a className="rg-btn is-gold rg-demo-btn" href={demoLink} target="_blank" rel="noreferrer">افتح دعوة تجريبية</a>
                 </div>
             </section>
 
@@ -223,7 +225,7 @@ export function RingsLanding({ onStudio }: { onStudio: () => void }) {
             <section className="rg-close" data-in>
                 <img src={lockupDark} alt="شوبك انفيتيشن" className="rg-close-logo" />
                 <h2>فرحتك تستاهل دعوة تليق بيها</h2>
-                <button type="button" className="rg-btn is-gold" onClick={onStudio}>اعمل دعوتك</button>
+                <button type="button" className="rg-btn is-gold" onClick={toWork}>اعمل دعوتك</button>
                 <a className="rg-close-link" href={'https://wa.me/' + WA} target="_blank" rel="noreferrer">كلّمنا على واتساب</a>
             </section>
         </main>
