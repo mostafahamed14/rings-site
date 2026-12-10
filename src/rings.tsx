@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { STYLES, type StyleId } from './data';
+import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
+import { InvitationCard } from './invitation';
+import { encodeGuest } from './guest';
 import { SITE_THEMES } from './themes';
 import markSrc from './brand/mark.png';
 import lockupDark from './brand/lockup-dark-a.png';
@@ -14,7 +16,7 @@ type Icon = 'link' | 'pencil' | 'grid' | 'count' | 'pin' | 'note' | 'reply' | 'p
 const FEATURES: { icon: Icon; title: string; body: string; soon?: boolean }[] = [
     { icon: 'link', title: 'لينك واحد على واتساب', body: 'الضيف يفتحه من غير تحميل ولا تطبيق.' },
     { icon: 'pencil', title: 'تعدّل براحتك', body: 'تغيّر أي حاجة قبل ما تبعت، واللينك يتبني من جديد.' },
-    { icon: 'grid', title: 'تسع تصاميم وتسع مناسبات', body: 'من الستوري للظرف بالشمع، ومن الفرح للسبوع.' },
+    { icon: 'grid', title: 'تسع تصاميم', body: 'وأربع مناسبات: زفاف، كتب كتاب، حنة، وخطوبة.' },
     { icon: 'count', title: 'عداد للفرح', body: 'فاضل كام يوم، بيتحدّث لوحده كل يوم.' },
     { icon: 'pin', title: 'المكان على الخريطة', body: 'الضيف يدوس على المكان ويفتحه على الخريطة.' },
     { icon: 'note', title: 'لحن على الدعوة', body: 'زفة أو عود أو صندوق موسيقى، بيشتغل لما يدوس.' },
@@ -33,6 +35,8 @@ function FeatureIcon({ id }: { id: Icon }) {
     if (id === 'reply') return <svg viewBox="0 0 24 24" aria-hidden="true"><path {...common} d="M20 12.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.1-2.9-.4L5 20l1-3.2A6.6 6.6 0 0 1 4 12.5C4 8.9 7.6 6 12 6s8 2.9 8 6.5Z" /><path {...common} d="M9 12.5h6" /></svg>;
     return <svg viewBox="0 0 24 24" aria-hidden="true"><rect {...common} x="3.5" y="5" width="17" height="14" rx="2" /><circle {...common} cx="8.5" cy="10" r="1.6" /><path {...common} d="M4.5 17.5l4.8-4.6 3.4 3.2 2.6-2.3 4.2 3.7" /></svg>;
 }
+
+const DEMO: Invitation = DEFAULT_INVITATION;
 
 const STEPS = [
     { n: '01', title: 'اختار التصميم', body: 'تسع دعوات جاهزة، من الستوري للظرف بالشمع.' },
@@ -66,6 +70,9 @@ function Art({ id }: { id: StyleId }) {
 }
 
 export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) => void; onStudio: () => void }) {
+    const demoLink = '?d=' + encodeGuest({ ...DEMO, style: 'gold', phone: '201000000000', program: '٧:٣٠ استقبال · ٨:٠٠ الزفة · ٩:٠٠ العشاء', sound: 'oud' });
+    const host = typeof window !== 'undefined' ? window.location.host : 'rings-site.vercel.app';
+    const waLine = shareText(DEMO).split('\n')[0];
     const root = useRef<HTMLDivElement | null>(null);
     useEffect(() => {
         const node = root.current;
@@ -159,6 +166,46 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
                         <p>{item.body}</p>
                     </li>)}
                 </ul>
+            </section>
+
+            <section className="rg-sec" id="guest">
+                <header className="rg-head" data-in>
+                    <p className="rg-kicker">زي ما الضيف يشوفها</p>
+                    <h2 className="rg-h2">دعوة على تليفونه</h2>
+                </header>
+                <div className="rg-demo" data-in>
+                    <div className="rg-phone">
+                        <span className="rg-phone-notch" aria-hidden="true" />
+                        <div className="rg-phone-screen">
+                            <InvitationCard invitation={DEMO} style="gold" />
+                        </div>
+                    </div>
+                    <p className="rg-demo-note">يفتحها من اللينك على طول: من غير تطبيق ومن غير تحميل، والصفحة بتتظبط على الموبايل الأول.</p>
+                    <a className="rg-btn is-gold rg-demo-btn" href={demoLink} target="_blank" rel="noreferrer">افتح دعوة تجريبية</a>
+                </div>
+            </section>
+
+            <section className="rg-sec" id="share">
+                <header className="rg-head" data-in>
+                    <p className="rg-kicker">الطريقة</p>
+                    <h2 className="rg-h2">بتوصل على واتساب</h2>
+                </header>
+                <div className="rg-wa" data-in>
+                    <div className="rg-wa-bar">
+                        <img src={markSrc} alt="" />
+                        <span>شوبك انفيتيشن</span>
+                        <i aria-hidden="true" />
+                    </div>
+                    <div className="rg-wa-body">
+                        <div className="rg-wa-msg">
+                            <b>{waLine}</b>
+                            <span className="rg-wa-link">{host}/?d=…</span>
+                            <span className="rg-wa-time">٩:٤١ ✓✓</span>
+                        </div>
+                        <div className="rg-wa-msg is-them">تمام، جايين بإذن الله</div>
+                    </div>
+                </div>
+                <p className="rg-note">لينك واحد بس. اللي تبعته يفتح الدعوة، والرد يرجعلك على واتساب.</p>
             </section>
 
             <section className="rg-sec rg-sec-line">
