@@ -532,6 +532,68 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 .lhe-end { margin-top: 18px; display: grid; gap: 6px; justify-items: center; }
 .lhe-rsvp { border-radius: 2px; padding: 12px 30px; }
 
+/* ===========================================================================
+   13 · تايبوغرافي — type first, the date standing as a tall block
+   ========================================================================= */
+.ltf { padding-bottom: 0; }
+.ltf-band { aspect-ratio: 3 / 1; }
+.ltf-band .art { object-position: 50% 0%; }
+.ltf-body { padding: 26px 24px 34px; }
+.ltf-kicker { font-family: var(--dsg-body); font-size: 11px; line-height: 2;
+    color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.ltf-head { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: end; margin-top: 10px; }
+.ltf-names { font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.3; }
+.ltf-names span { display: block; }
+.ltf-names i { display: block; font-style: normal; line-height: 1;
+    font-size: calc(var(--nm) * 0.34); color: var(--accent); }
+.ltf-date { display: grid; justify-items: center; gap: 2px; padding-right: 12px;
+    border-right: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.ltf-date b { font-family: var(--dsg-display); font-size: 34px; font-weight: 400; line-height: 1; }
+.ltf-date span { font-family: var(--dsg-body); font-size: 10.5px;
+    color: color-mix(in srgb, var(--ink) 64%, transparent); }
+.ltf-when { margin-top: 8px; font-family: var(--dsg-body); font-size: 11.5px;
+    color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.ltf-rule { height: 1px; background: color-mix(in srgb, var(--accent) 30%, transparent); margin: 16px 0; }
+.ltf-clock { font-family: var(--dsg-body); font-size: 12px; line-height: 1.9;
+    color: color-mix(in srgb, var(--ink) 80%, transparent); }
+.ltf-row { padding: 4px 0 10px; }
+.ltf-row h2 { font-family: var(--dsg-display); font-size: 11.5px; margin-bottom: 6px; }
+.ltf-row p { font-size: 12.5px; line-height: 1.95; color: color-mix(in srgb, var(--ink) 84%, transparent); }
+.ltf-line { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 3px 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); }
+.ltf-line b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); }
+.ltf-map { margin-top: 3px; }
+.ltf-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 8px 0; }
+.ltf-end { margin-top: 18px; display: grid; gap: 6px; justify-items: start; }
+.ltf-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.ltf-rsvp { border-radius: 0; padding: 12px 26px; }
+
+/* ===========================================================================
+   14 · حبر حديث — an index on the design's own paper
+   ========================================================================= */
+.lix { background-color: var(--paper); background-size: 100% auto; background-repeat: repeat-y; padding-bottom: 0; }
+.lix-in { padding: 34px 22px 34px; }
+.lix-head { padding-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.lix-names { font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.34; }
+.lix-names i { font-style: normal; color: var(--accent); font-size: calc(var(--nm) * 0.38); padding: 0 8px; }
+.lix-sub { margin-top: 6px; font-family: var(--dsg-body); font-size: 11px; line-height: 1.9;
+    color: color-mix(in srgb, var(--ink) 64%, transparent); }
+.lix-list { margin: 0; }
+.lix-list > div { display: grid; grid-template-columns: 78px 1fr; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+.lix-list dt { font-family: var(--dsg-display); font-size: 11.5px;
+    color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.lix-list dd { margin: 0; font-family: var(--dsg-body); font-size: 12.5px; line-height: 1.95;
+    color: color-mix(in srgb, var(--ink) 86%, transparent); }
+.lix-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lix-line b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); }
+.lix-map { margin-top: 4px; }
+.lix-q { border-bottom: 1px dotted color-mix(in srgb, var(--ink) 18%, transparent); padding: 7px 0; }
+.lix-q:last-child { border-bottom: 0; }
+.lix-end { margin-top: 20px; display: grid; gap: 6px; }
+.lix-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.lix-rsvp { text-align: center; border-radius: 0; }
+
 @media (prefers-reduced-motion: reduce) {
     .art, .sq { animation: none !important; }
     .dsg-open { display: none; }

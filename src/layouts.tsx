@@ -624,9 +624,80 @@ export function Letterpress({ spec, onRsvp }: P) {
     </article>;
 }
 
+/* 13 · تايبوغرافي — type first. Almost nothing but type: the names against a
+   tall date block, then labelled rows on a white page. */
+export function TypeFirst({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L ltf">
+        <div className="ph ltf-band"><Art spec={spec} /></div>
+        <div className="ltf-body">
+            <p className="ltf-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <div className="ltf-head">
+                <h1 className="ltf-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+                <div className="ltf-date">
+                    <b>{INV.day}</b><span>{INV.month}</span><span>{INV.year}</span>
+                </div>
+            </div>
+            <p className="ltf-when">{INV.weekday} · {INV.time}</p>
+            <div className="ltf-rule" aria-hidden="true" />
+            <p className="ltf-clock">{ar(t.d)} يوم · {ar(t.h)} ساعة · {ar(t.m)} دقيقة · {ar(t.s)} ثانية</p>
+            <div className="ltf-rule" aria-hidden="true" />
+            <section className="ltf-row">
+                <h2>المكان</h2>
+                <p>{INV.venue}، {INV.area}</p>
+                <Map cls="ltf-map" />
+            </section>
+            <section className="ltf-row">
+                <h2>البرنامج</h2>
+                {INV.program.map(([h, w]) => <p className="ltf-line" key={h}><span>{w}</span><b>{h}</b></p>)}
+            </section>
+            <section className="ltf-row">
+                <h2>حكايتنا</h2>
+                {INV.story.map((x) => <p key={x}>{x}</p>)}
+            </section>
+            <section className="ltf-row">
+                <h2>أسئلة</h2>
+                <QA cls="ltf-q" />
+            </section>
+            <div className="ltf-end">
+                <RSVP cls="ltf-rsvp" onRsvp={onRsvp} />
+                <p className="ltf-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+/* 14 · حبر حديث — an index. The design's own paper runs under the whole page
+   and the invitation reads as a labelled specification. */
+export function IndexSheet({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lix" style={{ backgroundImage: `url(${spec.art})` }}>
+        <div className="lix-in">
+            <header className="lix-head">
+                <h1 className="lix-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+                <p className="lix-sub sq d145">{INV.kicker[0]} {INV.kicker[1]}</p>
+            </header>
+            <dl className="lix-list">
+                <div><dt>الموعد</dt><dd>{INV.weekday} {INV.day} {INV.month} {INV.year} · {INV.time}</dd></div>
+                <div><dt>فاضل</dt><dd>{ar(t.d)} يوم · {ar(t.h)} ساعة · {ar(t.m)} دقيقة · {ar(t.s)} ثانية</dd></div>
+                <div><dt>المكان</dt><dd>{INV.venue}، {INV.area}<br /><Map cls="lix-map" /></dd></div>
+                <div><dt>البرنامج</dt><dd>
+                    {INV.program.map(([h, w]) => <span className="lix-line" key={h}>{w}<b>{h}</b></span>)}
+                </dd></div>
+                <div><dt>حكايتنا</dt><dd>{INV.story.map((x) => <p key={x}>{x}</p>)}</dd></div>
+                <div><dt>أسئلة</dt><dd><QA cls="lix-q" /></dd></div>
+            </dl>
+            <div className="lix-end">
+                <RSVP cls="lix-rsvp" onRsvp={onRsvp} />
+                <p className="lix-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
 export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
     long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
-    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet,
 };
 
 export type { Tick };

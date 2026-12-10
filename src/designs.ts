@@ -35,6 +35,8 @@ export const DESIGNS: Record<string, DesignSpec> = {
     'majestic': { slug: 'majestic', name: 'القاعة الكبيرة', latin: 'Grand Hall', art: '/designs/majestic.webp', w: 750, h: 1626, layout: 'stacked', variant: 'menu', font: 'ruqaa', scale: 1.0, nameSize: 19.5, paper: '#f5f2ea', ink: '#3a352b', accent: '#a8853f', tops: {} },
     'ballroom': { slug: 'ballroom', name: 'البالروم', latin: 'Ballroom', art: '/designs/ballroom.webp', w: 666, h: 1458, layout: 'stacked', variant: 'mosaic', font: 'amiri', scale: 1.0, nameSize: 17.5, paper: '#f9f4ea', ink: '#3b3527', accent: '#7c7f66', tops: {} },
     'heirloom': { slug: 'heirloom', name: 'ذكرى العيلة', latin: 'Heirloom', art: '/designs/heirloom.webp', w: 590, h: 1280, layout: 'stacked', variant: 'letterpress', font: 'amiri', scale: 1.0, nameSize: 16.5, paper: '#c5c2aa', ink: '#3f3b2e', accent: '#6f7358', tops: {} },
+    'typography': { slug: 'typography', name: 'تايبوغرافي', latin: 'Typography', art: '/designs/typography.webp', w: 750, h: 1626, layout: 'stacked', variant: 'typefirst', font: 'amiri', scale: 1.0, nameSize: 20.0, paper: '#faf9f7', ink: '#2f2c28', accent: '#8b8378', tops: {} },
+    'modern_ink': { slug: 'modern_ink', name: 'حبر حديث', latin: 'Modern Ink', art: '/designs/modern_ink.webp', w: 750, h: 1626, layout: 'stacked', variant: 'index', font: 'amiri', scale: 1.0, nameSize: 19.0, paper: '#f3efe6', ink: '#2b2823', accent: '#8a8071', tops: {} },
 };
 
-export const DESIGN_ORDER = ['white_garden', 'rose_relief', 'baby_breath', 'calla_lily', 'pearl', 'white_floral', 'florals', 'swaying_flowers', 'anthurium', 'majestic', 'ballroom', 'heirloom'];
+export const DESIGN_ORDER = ['white_garden', 'rose_relief', 'baby_breath', 'calla_lily', 'pearl', 'white_floral', 'florals', 'swaying_flowers', 'anthurium', 'majestic', 'ballroom', 'heirloom', 'typography', 'modern_ink'];
