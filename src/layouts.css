@@ -594,6 +594,79 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 .lix-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
 .lix-rsvp { text-align: center; border-radius: 0; }
 
+/* ===========================================================================
+   15 · سُحُب — a medallion holding the countdown
+   ========================================================================= */
+.lmd { padding-bottom: 34px; }
+.lmd-top { aspect-ratio: 4 / 3; -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent);
+    mask-image: linear-gradient(180deg, #000 66%, transparent); }
+.lmd-top .art { object-position: 50% 0%; }
+.lmd-head { padding: 20px 26px 0; text-align: center; }
+.lmd-kicker { font-family: var(--dsg-body); font-size: 11px; line-height: 1.9;
+    color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.lmd-names { margin-top: 6px; font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.36;
+    display: flex; justify-content: center; align-items: baseline; gap: 8px; }
+.lmd-names i { font-style: normal; font-size: calc(var(--nm) * 0.4); color: var(--accent); }
+.lmd-date { margin-top: 4px; font-family: var(--dsg-body); font-size: 11.5px;
+    color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.lmd-medal { display: grid; place-items: center; padding: 18px 0 6px; }
+.lmd-ring { width: 62cqw; height: 62cqw; border-radius: 50%; display: grid;
+    grid-template-columns: 1fr 1fr; place-items: center;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper) 70%, transparent),
+                inset 0 0 0 2px color-mix(in srgb, var(--ink) 26%, transparent),
+                0 10px 30px rgba(30, 30, 60, 0.10); }
+.lmd-ring span { display: grid; justify-items: center; gap: 0; font-size: 9.5px;
+    color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.lmd-ring b { font-family: var(--dsg-display); font-size: 26px; font-weight: 400; color: var(--ink); line-height: 1.1; }
+.lmd-sec { padding: 14px 26px 0; text-align: center; }
+.lmd-sec h2 { font-family: var(--dsg-display); font-size: 12px; margin-bottom: 7px; }
+.lmd-sec p { font-size: 12.5px; line-height: 1.95; color: color-mix(in srgb, var(--ink) 86%, transparent); }
+.lmd-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 55%, transparent); padding: 4px 0; }
+.lmd-line b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); }
+.lmd-map { margin-top: 5px; }
+.lmd-q { border-bottom: 1px solid color-mix(in srgb, var(--paper) 55%, transparent); padding: 9px 0; text-align: right; }
+.lmd-end { margin: 20px 26px 0; display: grid; gap: 7px; justify-items: center; }
+.lmd-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.lmd-rsvp { padding: 12px 34px; border-radius: 999px; }
+
+/* ===========================================================================
+   16 · بسيط — one spine, every part hanging off it
+   ========================================================================= */
+.lmr { padding-bottom: 34px; }
+.lmr-top { aspect-ratio: 5 / 4; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent);
+    mask-image: linear-gradient(180deg, #000 62%, transparent); }
+.lmr-top .art { object-position: 50% 0%; }
+.lmr-head { padding: 18px 22px 6px; text-align: right; }
+.lmr-kicker { font-family: var(--dsg-body); font-size: 11px; line-height: 1.9;
+    color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.lmr-names { margin-top: 4px; font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.34; }
+.lmr-names span { display: inline; }
+.lmr-names i { font-style: normal; color: var(--accent); font-size: calc(var(--nm) * 0.4); padding: 0 7px; }
+.lmr-spine { margin: 10px 22px 0; border-right: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding-right: 18px; }
+.lmr-sec { position: relative; padding: 12px 0; }
+.lmr-sec::before { content: ""; position: absolute; right: -22px; top: 18px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent); }
+.lmr-sec h2 { display: flex; align-items: center; gap: 6px; font-family: var(--dsg-display);
+    font-size: 12px; margin-bottom: 6px; }
+.lmr-sec h2 em { font-style: normal; font-size: 9px; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
+.lmr-sec p { font-size: 12.5px; line-height: 1.95; color: color-mix(in srgb, var(--ink) 86%, transparent); }
+.lmr-big { font-family: var(--dsg-name-face); font-size: 21px; line-height: 1.5; color: var(--ink); }
+.lmr-big span { font-family: var(--dsg-body); font-size: 11.5px;
+    color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.lmr-count { display: flex; gap: 14px; }
+.lmr-count span { display: grid; gap: 1px; font-size: 9.5px;
+    color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.lmr-count b { font-family: var(--dsg-display); font-size: 17px; font-weight: 400; color: var(--ink); }
+.lmr-line { display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px dotted color-mix(in srgb, var(--accent) 36%, transparent); padding: 4px 0; }
+.lmr-line b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); }
+.lmr-map { margin-top: 4px; }
+.lmr-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 8px 0; }
+.lmr-end { margin: 18px 22px 0; display: grid; gap: 6px; justify-items: start; }
+.lmr-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 58%, transparent); }
+.lmr-rsvp { border-radius: 999px; padding: 12px 30px; }
+
 @media (prefers-reduced-motion: reduce) {
     .art, .sq { animation: none !important; }
     .dsg-open { display: none; }

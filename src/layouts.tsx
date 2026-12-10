@@ -695,9 +695,85 @@ export function IndexSheet({ spec, onRsvp }: P) {
     </article>;
 }
 
+/* 15 · سُحُب — a medallion. The countdown sits in a ring at the centre of the
+   page and the invitation gathers round it. */
+export function Medallion({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lmd">
+        <div className="ph lmd-top"><Art spec={spec} /></div>
+        <header className="lmd-head">
+            <p className="lmd-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lmd-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lmd-date sq d145">{INV.dateLine} · {INV.time}</p>
+        </header>
+        <div className="lmd-medal" aria-label="الوقت الباقي">
+            <div className="lmd-ring">
+                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                    .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
+            </div>
+        </div>
+        <section className="lmd-sec">
+            <h2>المكان</h2>
+            <p>{INV.venue}<br />{INV.area}</p>
+            <Map cls="lmd-map" />
+        </section>
+        <section className="lmd-sec">
+            <h2>البرنامج</h2>
+            {INV.program.map(([h, w]) => <p className="lmd-line" key={h}><span>{w}</span><b>{h}</b></p>)}
+        </section>
+        <section className="lmd-sec">
+            <h2>حكايتنا</h2>
+            {INV.story.map((x) => <p key={x}>{x}</p>)}
+        </section>
+        <section className="lmd-sec">
+            <h2>أسئلة</h2>
+            <QA cls="lmd-q" />
+        </section>
+        <div className="lmd-end">
+            <RSVP cls="lmd-rsvp" onRsvp={onRsvp} />
+            <p className="lmd-note">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 16 · بسيط — a spine. One continuous rule runs down the page and every part of
+   the invitation hangs off it, marked with a dot. */
+export function Spine({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    const items: [string, React.ReactNode][] = [
+        ['الموعد', <p key="d" className="lmr-big">{INV.weekday} {INV.day} {INV.month} {INV.year}<br /><span>{INV.time}</span></p>],
+        ['فاضل على الفرح', <p key="c" className="lmr-count">
+            {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                <span key={u}><b>{v}</b>{u}</span>)}
+        </p>],
+        ['المكان', <div key="p"><p>{INV.venue}<br />{INV.area}</p><Map cls="lmr-map" /></div>],
+        ['البرنامج', <div key="g">{INV.program.map(([h, w]) =>
+            <p className="lmr-line" key={h}><span>{w}</span><b>{h}</b></p>)}</div>],
+        ['حكايتنا', <div key="s">{INV.story.map((x) => <p key={x}>{x}</p>)}</div>],
+        ['أسئلة', <QA key="q" cls="lmr-q" />],
+    ];
+    return <article className="L lmr">
+        <div className="ph lmr-top"><Art spec={spec} /></div>
+        <header className="lmr-head">
+            <p className="lmr-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lmr-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+        </header>
+        <div className="lmr-spine">
+            {items.map(([title, body], i) => <section className="lmr-sec" key={title}>
+                <h2><em>{ar(i + 1)}</em>{title}</h2>
+                {body}
+            </section>)}
+        </div>
+        <div className="lmr-end">
+            <RSVP cls="lmr-rsvp" onRsvp={onRsvp} />
+            <p className="lmr-note">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
 export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
     long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
-    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine,
 };
 
 export type { Tick };
