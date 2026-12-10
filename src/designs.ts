@@ -39,6 +39,8 @@ export const DESIGNS: Record<string, DesignSpec> = {
     'modern_ink': { slug: 'modern_ink', name: 'حبر حديث', latin: 'Modern Ink', art: '/designs/modern_ink.webp', w: 750, h: 1626, layout: 'stacked', variant: 'index', font: 'amiri', scale: 1.0, nameSize: 19.0, paper: '#f3efe6', ink: '#2b2823', accent: '#8a8071', tops: {} },
     'clouds': { slug: 'clouds', name: 'سُحُب', latin: 'Clouds', art: '/designs/clouds.webp', w: 648, h: 1414, layout: 'stacked', variant: 'medallion', font: 'amiri', scale: 1.0, nameSize: 17.0, paper: '#a9aade', ink: '#2f3350', accent: '#5f639e', tops: {} },
     'minimal': { slug: 'minimal', name: 'بسيط', latin: 'Minimal', art: '/designs/minimal.webp', w: 750, h: 1626, layout: 'stacked', variant: 'spine', font: 'amiri', scale: 1.0, nameSize: 18.0, paper: '#eeeee3', ink: '#3f4a35', accent: '#6b7a58', tops: {} },
+    'lakeside_vows': { slug: 'lakeside_vows', name: 'عهد البحيرة', latin: 'Lakeside Vows', art: '/designs/lakeside_vows.webp', w: 750, h: 1626, layout: 'stacked', variant: 'sheet', font: 'amiri', scale: 1.0, nameSize: 17.5, paper: '#f3ece0', ink: '#4a4132', accent: '#8d7f63', tops: {} },
+    'amalfi': { slug: 'amalfi', name: 'أمالفي', latin: 'Amalfi', art: '/designs/amalfi.webp', w: 648, h: 1414, layout: 'stacked', variant: 'balcony', font: 'amiri', scale: 1.0, nameSize: 18.0, paper: '#f4f1e4', ink: '#33506b', accent: '#6b8fae', tops: {} },
 };
 
-export const DESIGN_ORDER = ['white_garden', 'rose_relief', 'baby_breath', 'calla_lily', 'pearl', 'white_floral', 'florals', 'swaying_flowers', 'anthurium', 'majestic', 'ballroom', 'heirloom', 'typography', 'modern_ink', 'clouds', 'minimal'];
+export const DESIGN_ORDER = ['white_garden', 'rose_relief', 'baby_breath', 'calla_lily', 'pearl', 'white_floral', 'florals', 'swaying_flowers', 'anthurium', 'majestic', 'ballroom', 'heirloom', 'typography', 'modern_ink', 'clouds', 'minimal', 'lakeside_vows', 'amalfi'];

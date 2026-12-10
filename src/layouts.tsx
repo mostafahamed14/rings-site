@@ -771,9 +771,91 @@ export function Spine({ spec, onRsvp }: P) {
     </article>;
 }
 
+/* 17 · عهد البحيرة — a sheet. The artwork stands as the whole opening, then a
+   rounded sheet slides up over it and carries the invitation. */
+export function Sheet({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lsh">
+        <div className="ph lsh-hero"><Art spec={spec} /></div>
+        <div className="lsh-sheet">
+            <p className="lsh-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lsh-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lsh-date sq d145">{INV.dateLine} · {INV.time}</p>
+            <div className="lsh-clock">
+                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                    .map(([v, u]) => <div key={u}><b>{v}</b><span>{u}</span></div>)}
+            </div>
+            <section className="lsh-sec">
+                <h2>المكان</h2>
+                <p>{INV.venue}، {INV.area}</p>
+                <Map cls="lsh-map" />
+            </section>
+            <section className="lsh-sec">
+                <h2>البرنامج</h2>
+                {INV.program.map(([h, w]) => <p className="lsh-line" key={h}><span>{w}</span><b>{h}</b></p>)}
+            </section>
+            <section className="lsh-sec">
+                <h2>حكايتنا</h2>
+                {INV.story.map((x) => <p key={x}>{x}</p>)}
+            </section>
+            <section className="lsh-sec">
+                <h2>أسئلة</h2>
+                <QA cls="lsh-q" />
+            </section>
+            <div className="lsh-end">
+                <RSVP cls="lsh-rsvp" onRsvp={onRsvp} />
+                <p className="lsh-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+/* 18 · أمالفي — a balcony. The artwork frames the page top and bottom, the
+   invitation runs between them and the reply sits on the balustrade. */
+export function Balcony({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lbc">
+        <div className="ph lbc-top"><Art spec={spec} /></div>
+        <div className="lbc-body">
+            <p className="lbc-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lbc-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lbc-date sq d145">{INV.dateLine}</p>
+            <div className="lbc-rule" aria-hidden="true" />
+            <p className="lbc-clock">{ar(t.d)} يوم · {ar(t.h)} ساعة · {ar(t.m)} دقيقة · {ar(t.s)} ثانية</p>
+            <div className="lbc-rule" aria-hidden="true" />
+            <section className="lbc-sec">
+                <h2>المكان</h2>
+                <p>{INV.venue}<br />{INV.area} · {INV.time}</p>
+                <Map cls="lbc-map" />
+            </section>
+            <section className="lbc-sec">
+                <h2>البرنامج</h2>
+                <div className="lbc-prog">
+                    {INV.program.map(([h, w]) => <p key={h}><b>{h}</b><span>{w}</span></p>)}
+                </div>
+            </section>
+            <section className="lbc-sec">
+                <h2>حكايتنا</h2>
+                {INV.story.map((x) => <p key={x}>{x}</p>)}
+            </section>
+            <section className="lbc-sec">
+                <h2>أسئلة</h2>
+                <QA cls="lbc-q" />
+            </section>
+        </div>
+        <div className="lbc-foot">
+            <div className="ph lbc-sea"><Art spec={spec} /></div>
+            <div className="lbc-reply">
+                <RSVP cls="lbc-rsvp" onRsvp={onRsvp} />
+                <p>{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
 export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
     long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
-    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine, sheet: Sheet, balcony: Balcony,
 };
 
 export type { Tick };
