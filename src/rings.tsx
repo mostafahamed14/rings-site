@@ -7,8 +7,7 @@ import markSrc from './brand/mark.png';
 import { RING_LEFT, RING_RIGHT } from './brand/mark-paths';
 import lockupDark from './brand/lockup-dark-a.png';
 import farhaHero from './photos/farha-hero.jpg';
-import burgundyHero from './photos/burgundy-hero.jpg';
-import andalusHero from './photos/andalus-hero.jpg';
+import farhaStone from './photos/farha-stone.jpg';
 
 const WA = '201559403203';
 
@@ -62,16 +61,17 @@ function RingsMark({ size = 118 }: { size?: number }) {
 }
 
 function Art({ id }: { id: StyleId }) {
-    if (id === 'film') return <span className="rg-art rg-art-film"><b>أحمد</b><i /><b>سارة</b></span>;
-    if (id === 'envelope') return <span className="rg-art rg-art-env"><span className="rg-env">
-        <span className="rg-env-card"><b>أحمد · سارة</b><span className="rg-env-line" /></span>
-        <span className="rg-env-pocket" />
-        <span className="rg-env-flap" />
-        <span className="rg-env-seal">أ·س</span>
-    </span></span>;
+    if (id === 'envelope') return <span className="rg-art rg-art-stone">
+        <img src={farhaStone} alt="" loading="lazy" decoding="async" width="400" height="520" />
+        <span className="site-env-stack" aria-hidden="true">
+            <span className="site-env-note" />
+            <span className="site-env-pocket" />
+            <span className="site-env-flap" />
+        </span>
+    </span>;
     if (id === 'lettering') return <span className="rg-art rg-art-type"><b>أحمد</b><i>و</i><b>سارة</b><span className="rg-type-line" /></span>;
     const theme = SITE_THEMES[id];
-    const src = id === 'story' ? burgundyHero : theme ? theme.hero : id === 'andalus' ? andalusHero : farhaHero;
+    const src = (theme && theme.hero) || farhaHero;
     return <span className="rg-art">
         <img src={src} alt="" loading="lazy" decoding="async" width="400" height="520" />
     </span>;

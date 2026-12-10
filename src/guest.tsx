@@ -65,13 +65,17 @@ function Art() {
 
 export function GuestInvitation({ data }: { data: GuestData }) {
     const soundSrc = SOUND_SRC[data.sound || 'oud'];
+    // Every design is built on the shared page, so a shared guest link opens
+    // exactly what the gallery tile shows, with no owner controls: the edit bar
+    // only renders where onCustomize is passed, which is the owner preview and
+    // never this route. The older builds stay reachable only for a style that
+    // has no theme at all, so an old link can never dead-end.
+    const theme = SITE_THEMES[data.style];
+    if (theme) return <InvitationSite data={data} soundSrc={soundSrc} theme={theme} />;
     if (isModel(data.style)) return <ModelInvite id={data.style} data={data} soundSrc={soundSrc} />;
     if (isDirection(data.style)) return <DirectionInvite id={data.style} data={data} soundSrc={soundSrc} />;
     if (data.style === 'farha') return <FarhaGuest data={data} soundSrc={soundSrc} />;
-    // A shared guest link opens the same full invitation website as the gallery
-    // tile, with no owner controls: the edit bar only renders where onCustomize
-    // is passed, which is the owner preview and never this route.
-    return <InvitationSite data={data} soundSrc={soundSrc} theme={SITE_THEMES[data.style] || SITE_THEMES.gold} />;
+    return <InvitationSite data={data} soundSrc={soundSrc} theme={SITE_THEMES.gold} />;
 }
 
 function LegacyGuest({ data }: { data: GuestData }) {

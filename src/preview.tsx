@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { DEFAULT_INVITATION, STYLES, type StyleId } from './data';
-import { encodeGuest } from './guest';
+import { STYLES } from './data';
+import { SITE_THEMES } from './themes';
 
-const SITE_STYLES = ['gold', 'floral', 'emerald', 'andalus', 'blush', 'lettering', 'cinema', 'manuscript', 'light'];
+/** Every design is built on the shared page, so the preview just opens it. */
+const isSiteDesign = (id: string) => Boolean(SITE_THEMES[id]);
 
 /**
  * A design shown the way it is meant to be judged: inside a phone, playing
@@ -18,16 +19,8 @@ export function Preview({ design }: { design: string }) {
     const playingRef = useRef(true);
     const style = STYLES.find((item) => item.id === design);
     const name = style ? style.name : 'ذهبي كلاسيك';
-    const isSite = SITE_STYLES.includes(design);
-    const src = isSite
-        ? '?t=' + design + '&pv=1#invite'
-        : '?d=' + encodeGuest({
-            ...DEFAULT_INVITATION,
-            style: design as StyleId,
-            phone: '',
-            program: '٧:٣٠ استقبال الضيوف · ٨:٠٠ الزفة · ٩:٠٠ العشاء',
-            sound: 'oud',
-        });
+    const isSite = isSiteDesign(design);
+    const src = '?t=' + design + '&pv=1#invite';
 
     useEffect(() => {
         playingRef.current = playing;

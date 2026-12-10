@@ -11,7 +11,8 @@ const two = (value: number) => ar(String(value).padStart(2, '0'));
 export type SiteTheme = {
     id: string;
     name: string;
-    variant: 'framed' | 'fullbleed' | 'airy' | 'type' | 'lattice';
+    /** Picks the layout family in site.css, so designs differ in structure. */
+    variant: string;
     hero: string;
     hall: string;
     closing?: string;
@@ -185,6 +186,11 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'pla
             <section className="site-hero">
                 <img className="site-hero-img" src={theme.hero} alt="" loading="eager" decoding="async" />
                 <span className="site-hero-frame" aria-hidden="true" />
+                {theme.variant === 'envelope' ? <span className="site-env-stack" aria-hidden="true">
+                    <span className="site-env-note" />
+                    <span className="site-env-pocket" />
+                    <span className="site-env-flap" />
+                </span> : null}
                 <span className="site-hero-seal" aria-hidden="true">{monogram}</span>
             </section>
 

@@ -6,6 +6,8 @@ import burgundyHero from './photos/burgundy-hero.jpg';
 import blushHero from './photos/blush-hero.jpg';
 import farhaHall from './photos/farha-hall.jpg';
 import farhaFloral from './photos/farha-floral.jpg';
+import farhaHero from './photos/farha-hero.jpg';
+import farhaStone from './photos/farha-stone.jpg';
 
 /**
  * One entry per template. `variant` picks the layout family in site.css,
@@ -21,4 +23,9 @@ export const SITE_THEMES: Record<string, SiteTheme> = {
     cinema: { id: 'cinema', name: 'سِينما', variant: 'cinema', hero: burgundyHero, hall: farhaHall },
     manuscript: { id: 'manuscript', name: 'مخطوطة مذهّبة', variant: 'manuscript', hero: goldHero, hall: farhaHall },
     light: { id: 'light', name: 'تجربة ضوء', variant: 'light', hero: burgundyHero, hall: farhaHall },
+    // Rebuilt on the shared page: same blocks, same order, same motion.
+    story: { id: 'story', name: 'ستوري', variant: 'story', hero: farhaHero, hall: farhaHall, closing: farhaFloral },
+    film: { id: 'film', name: 'فيلم', variant: 'film', hero: burgundyHero, hall: andalusHall },
+    envelope: { id: 'envelope', name: 'ظرف على الترابيزة', variant: 'envelope', hero: farhaStone, hall: farhaHall },
+    farha: { id: 'farha', name: 'ليلة الفرح', variant: 'farha', hero: farhaHall, hall: andalusHall, closing: farhaFloral },
 };

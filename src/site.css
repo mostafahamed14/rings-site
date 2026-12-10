@@ -140,7 +140,7 @@
 .is-framed .site-hero-frame { inset: 8px; border-width: 1px; border-radius: 0; border-color: rgba(169, 132, 63, 0.55); }
 .is-framed .site-hero-seal { border-radius: 2px; bottom: 10px; }
 .is-framed .site-hero-seal { font-size: 13px; }
-.is-framed .site-plate, .is-framed .site-verse, .is-framed .site-save, .is-framed .site-program, .is-framed .site-rsvp, .is-framed .site-close { border-radius: 2px; box-shadow: inset 0 0 0 1px var(--s-line), inset 0 0 0 5px var(--s-bg); }
+.is-framed .site-plate, .is-framed .site-verse, .is-framed .site-save, .is-framed .site-program, .is-framed .site-story, .is-framed .site-faq, .is-framed .site-rsvp, .is-framed .site-close { border-radius: 2px; box-shadow: inset 0 0 0 1px var(--s-line), inset 0 0 0 5px var(--s-bg); }
 .is-framed .site-verse { border-radius: 2px; }
 .is-framed .site-names span { font-size: 34px; }
 .is-framed .site-tile { border-radius: 2px; }
@@ -151,7 +151,7 @@
 .is-fullbleed .site-hero-frame { inset: 0; border: 0; border-radius: 0; }
 .is-fullbleed .site-hero::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 46%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(58, 15, 28, 0) 0%, rgba(58, 15, 28, 0.35) 50%, rgba(58, 15, 28, 0.85) 82%, #3a0f1c 100%); }
 .is-fullbleed .site-hero-seal { bottom: -24px; background: #3a0f1c; box-shadow: inset 0 0 0 1px var(--s-gold); color: var(--s-gold); }
-.is-fullbleed .site-plate, .is-fullbleed .site-verse, .is-fullbleed .site-save, .is-fullbleed .site-program, .is-fullbleed .site-rsvp, .is-fullbleed .site-close, .is-fullbleed .site-tiles, .is-fullbleed .site-venue, .is-fullbleed .site-foot { margin-inline: 14px; }
+.is-fullbleed .site-plate, .is-fullbleed .site-verse, .is-fullbleed .site-save, .is-fullbleed .site-program, .is-fullbleed .site-story, .is-fullbleed .site-faq, .is-fullbleed .site-rsvp, .is-fullbleed .site-close, .is-fullbleed .site-tiles, .is-fullbleed .site-venue, .is-fullbleed .site-foot { margin-inline: 14px; }
 .is-fullbleed .site-verse { border-radius: 120px 120px 0 0; }
 .is-fullbleed .site-field input, .is-fullbleed .site-field select { background: rgba(255, 253, 247, 0.08); color: var(--s-ink); }
 .is-fullbleed .site-state { background: transparent; }
@@ -163,14 +163,14 @@
 .is-airy .site-hero { border-radius: 150px 150px 12px 12px; }
 .is-airy .site-hero-frame { display: none; }
 .is-airy .site-hero-seal { background: #fdf7f3; }
-.is-airy .site-plate, .is-airy .site-verse, .is-airy .site-save, .is-airy .site-program, .is-airy .site-rsvp, .is-airy .site-close, .is-airy .site-venue {
+.is-airy .site-plate, .is-airy .site-verse, .is-airy .site-save, .is-airy .site-program, .is-airy .site-story, .is-airy .site-faq, .is-airy .site-rsvp, .is-airy .site-close, .is-airy .site-venue {
     background: transparent; box-shadow: none; border-radius: 0; padding: 0;
 }
 .is-airy .site-plate { padding-top: 18px; }
 .is-airy .site-verse { border-radius: 0; padding: 0; }
 .is-airy .site-verse-text { font-size: 14px; }
 .is-airy .site-tile { background: transparent; box-shadow: none; border-top: 1px solid var(--s-line); border-radius: 0; padding: 10px 2px; }
-.is-airy .site-save, .is-airy .site-rsvp, .is-airy .site-program { border-top: 1px solid var(--s-line); padding-top: 18px; }
+.is-airy .site-save, .is-airy .site-rsvp, .is-airy .site-program, .is-airy .site-story, .is-airy .site-faq { border-top: 1px solid var(--s-line); padding-top: 18px; }
 .is-airy .site-clock-unit { background: transparent; box-shadow: none; border: 1px solid var(--s-line); border-radius: 999px; }
 .is-airy .site-hall { border-radius: 12px; }
 .is-airy .site-venue { border-radius: 12px; }
@@ -187,7 +187,7 @@
 .is-type .site-plate::before { content: ""; display: block; width: 42px; height: 1px; background: var(--s-line); margin: 0 auto 18px; }
 .is-type .site-names span { font-size: 46px; line-height: 1.25; letter-spacing: 0; }
 .is-type .site-bismillah { font-size: 11px; }
-.is-type .site-verse, .is-type .site-save, .is-type .site-program, .is-type .site-rsvp, .is-type .site-close, .is-type .site-venue, .is-type .site-tiles {
+.is-type .site-verse, .is-type .site-save, .is-type .site-program, .is-type .site-story, .is-type .site-faq, .is-type .site-rsvp, .is-type .site-close, .is-type .site-venue, .is-type .site-tiles {
     background: transparent; box-shadow: none; border-radius: 0; padding: 16px 0;
     border-top: 1px solid var(--s-line);
 }
@@ -206,7 +206,7 @@
 .is-airy .site-hero { aspect-ratio: 3 / 3.2; }
 .is-lattice .site-hero-frame { inset: 9px; border-radius: 160px 160px 6px 6px; border-color: rgba(217, 184, 119, 0.55); }
 .is-lattice .site-hero-seal { background: #0f2f2b; color: var(--s-gold); box-shadow: inset 0 0 0 1px var(--s-gold); }
-.is-lattice .site-plate, .is-lattice .site-verse, .is-lattice .site-save, .is-lattice .site-program, .is-lattice .site-rsvp, .is-lattice .site-close {
+.is-lattice .site-plate, .is-lattice .site-verse, .is-lattice .site-save, .is-lattice .site-program, .is-lattice .site-story, .is-lattice .site-faq, .is-lattice .site-rsvp, .is-lattice .site-close {
     box-shadow: inset 0 0 0 1px var(--s-line);
     background-image:
         linear-gradient(45deg, rgba(217, 184, 119, 0.07) 25%, transparent 25%, transparent 75%, rgba(217, 184, 119, 0.07) 75%),
@@ -312,6 +312,13 @@
 .site.site-gold .site-mono { font-family: "Aref Ruqaa", serif; }
 
 /* ── Story, FAQ: optional blocks, hidden by the page when empty ───────────── */
+/* optional blocks get the same card as every other block */
+.site-story, .site-faq {
+    background: var(--s-card); border-radius: var(--s-radius);
+    box-shadow: inset 0 0 0 1px var(--s-line);
+    padding: 18px 16px; display: grid; gap: 12px;
+}
+
 .site-story-list { list-style: none; margin: 0; padding: 0; position: relative; }
 .site-story-list::before {
     content: ""; position: absolute; top: 10px; bottom: 14px; inset-inline-start: 7px; width: 1px;
@@ -379,3 +386,150 @@
 .site.site-floral .site-state[data-active="true"] { background: var(--s-gold); color: #FFFCFA; }
 .site.site-floral .site-close-line { font-size: 13px; line-height: 1.9; color: var(--s-gold); }
 .site.site-floral .site-foot { color: var(--s-ink2); }
+
+/* ── Rebuilt on the shared page: ستوري / فيلم / ظرف / ليلة الفرح ─────────── */
+
+/* Film: a dark screening room. No cards, hairline rules, wide frames. */
+.site.site-film {
+    --s-display: "El Messiri", "Amiri", serif;
+    --s-bg: #14110f; --s-card: #1b1714;
+    --s-ink: #f3ead9; --s-ink2: rgba(243, 234, 217, 0.62);
+    --s-gold: #c9a227; --s-line: rgba(201, 162, 39, 0.32); --s-radius: 2px;
+    padding: 14px 16px 88px; gap: 20px;
+}
+.site.site-film .site-hero { aspect-ratio: 16 / 10; }
+.site.site-film .site-hero-img { filter: grayscale(0.92) contrast(1.06) brightness(0.9); }
+.site.site-film .site-hero-frame { inset: 0; border: 1px solid rgba(201, 162, 39, 0.5); border-radius: 0; }
+.site.site-film .site-hero-seal {
+    width: 46px; height: 46px; bottom: -14px; font-size: 11px;
+    background: #14110f; color: var(--s-gold); box-shadow: inset 0 0 0 1px var(--s-gold);
+}
+.site.site-film .site-plate { background: transparent; box-shadow: none; padding: 34px 4px 4px; }
+.site.site-film .site-names span { font-size: 38px; line-height: 1.3; }
+.site.site-film .site-occasion, .site.site-film .site-when { font-size: 11.5px; }
+.site.site-film .site-verse, .site.site-film .site-save, .site.site-film .site-program,
+.site.site-film .site-story, .site.site-film .site-faq, .site.site-film .site-rsvp, .site.site-film .site-close {
+    background: transparent; box-shadow: none; border-radius: 0;
+    border-top: 1px solid var(--s-line); padding: 20px 4px 6px;
+}
+.site.site-film .site-verse-text { font-size: 13px; }
+.site.site-film .site-tiles { gap: 0; border-top: 1px solid var(--s-line); }
+.site.site-film .site-tile { background: transparent; box-shadow: none; border-radius: 0; border-inline-start: 1px solid var(--s-line); }
+.site.site-film .site-tile:first-child { border-inline-start: 0; }
+.site.site-film .site-clock-unit { background: transparent; border-radius: 0; box-shadow: inset 0 0 0 1px var(--s-line); }
+.site.site-film .site-venue { background: transparent; box-shadow: none; border-radius: 0; }
+.site.site-film .site-hall { border-radius: 0; filter: grayscale(0.6) contrast(1.04) brightness(0.85); }
+.site.site-film .site-faq-item { background: transparent; border-radius: 0; box-shadow: none; border-top: 1px solid var(--s-line); padding: 12px 2px; }
+.site.site-film .site-faq-list { gap: 0; }
+.site.site-film .site-field input, .site.site-film .site-field select { background: rgba(243, 234, 217, 0.05); border-radius: 0; }
+.site.site-film .site-state { background: transparent; border-radius: 0; }
+.site.site-film .site-state[data-active="true"] { background: var(--s-gold); color: #14110f; box-shadow: none; }
+.site.site-film .site-close-line { font-size: 19px; }
+
+/* Story: stacked chapter cards on warm sand, numbered beats. */
+.site.site-story {
+    --s-display: "Aref Ruqaa", serif;
+    --s-bg: #f6eee3; --s-card: #fffdfa;
+    --s-ink: #2c2320; --s-ink2: #7b6a5e;
+    --s-gold: #b0713c; --s-line: #ecdfd0; --s-radius: 20px;
+    padding: 14px 14px 88px; gap: 14px;
+}
+.site.site-story .site-hero { aspect-ratio: 3 / 4; border-radius: 24px 24px 12px 12px; box-shadow: 0 22px 40px -30px rgba(60, 40, 25, 0.9); }
+.site.site-story .site-hero-img { border-radius: inherit; }
+.site.site-story .site-hero-frame { inset: 10px; border-radius: 18px 18px 8px 8px; border-color: rgba(255, 253, 247, 0.55); }
+.site.site-story .site-hero-seal {
+    width: 54px; height: 54px; bottom: -20px; background: var(--s-gold); color: #fffaf2; font-size: 13px;
+    box-shadow: 0 10px 20px -14px rgba(60, 40, 25, 0.9), inset 0 0 0 4px rgba(255, 250, 242, 0.22);
+}
+.site.site-story .site-plate, .site.site-story .site-verse, .site.site-story .site-save,
+.site.site-story .site-program, .site.site-story .site-story, .site.site-story .site-faq,
+.site.site-story .site-rsvp, .site.site-story .site-close {
+    background: var(--s-card); border-radius: 20px; border: 0;
+    box-shadow: 0 16px 34px -30px rgba(70, 45, 25, 0.85); padding: 22px 18px;
+}
+.site.site-story .site-plate { margin-top: 26px; padding-top: 30px; }
+.site.site-story .site-names span { font-size: 28px; line-height: 1.6; }
+.site.site-story .site-kicker { font-size: 10.5px; color: var(--s-gold); }
+.site.site-story .site-venue { background: var(--s-card); border-radius: 20px; border: 0; padding: 0; overflow: hidden; box-shadow: 0 16px 34px -30px rgba(70, 45, 25, 0.85); }
+.site.site-story .site-hall { border-radius: 20px 20px 0 0; }
+.site.site-story .site-tiles { gap: 8px; }
+.site.site-story .site-tile { background: var(--s-card); border-radius: 14px; border: 0; box-shadow: 0 12px 26px -24px rgba(70, 45, 25, 0.8); }
+.site.site-story .site-story-list { counter-reset: beat; }
+.site.site-story .site-story-list li { counter-increment: beat; grid-template-columns: 26px 1fr; gap: 12px; }
+.site.site-story .site-story-dot { width: 26px; height: 26px; margin-top: 2px; background: transparent; box-shadow: inset 0 0 0 1px var(--s-gold); }
+.site.site-story .site-story-dot::after { content: none; }
+.site.site-story .site-story-dot::before {
+    content: counter(beat, arabic-indic); position: absolute; inset: 0;
+    display: grid; place-items: center; font-size: 10.5px; color: var(--s-gold);
+}
+.site.site-story .site-story-list::before { inset-inline-start: 13px; }
+
+/* Envelope: kraft paper on a stone table, portrait frame, wax seal. */
+.site.site-envelope {
+    --s-display: "Amiri", "Noto Naskh Arabic", serif;
+    --s-bg: #efe3d0; --s-card: #fbf4e7;
+    --s-ink: #3a2c20; --s-ink2: #8a7250;
+    --s-gold: #9c6b31; --s-line: #ddc7a4; --s-radius: 6px;
+    padding: 16px 16px 88px; gap: 16px;
+}
+.site.site-envelope .site-hero { aspect-ratio: 1 / 1.06; border-radius: 4px; box-shadow: 0 20px 34px -28px rgba(60, 40, 20, 0.9); }
+.site.site-envelope .site-hero-img { border-radius: 4px; filter: saturate(0.85) contrast(1.02); }
+.site.site-envelope .site-hero-frame { inset: 9px; border: 1px solid rgba(251, 244, 231, 0.5); border-radius: 2px; }
+.site.site-envelope .site-hero-seal {
+    width: 66px; height: 66px; bottom: -22px; font-size: 14px; color: #f7e2bb;
+    background: radial-gradient(circle at 36% 30%, #b0493c, #8a2f26 60%, #5f1e18);
+    box-shadow: 0 12px 22px -14px rgba(60, 20, 15, 0.9), inset 0 0 0 1px rgba(247, 226, 187, 0.5), inset 0 0 0 6px rgba(247, 226, 187, 0.12);
+}
+/* an actual envelope lying on the stone, not an empty slab */
+.site-env-stack {
+    position: absolute; top: 50%; left: 50%; z-index: 1;
+    width: 68%; aspect-ratio: 3 / 2; transform: translate(-50%, -50%) rotate(-3.5deg);
+}
+.site-env-note {
+    position: absolute; inset: 6% 9% 26%; background: #fdf8ee; border-radius: 2px;
+    box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.7);
+}
+.site-env-pocket {
+    position: absolute; inset: 0; border-radius: 3px;
+    background: linear-gradient(180deg, #efe2c6, #e3d3b2);
+    box-shadow: 0 20px 32px -16px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(120, 92, 52, 0.22);
+    clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+}
+.site-env-flap {
+    position: absolute; inset: 0 0 auto 0; height: 46%;
+    background: linear-gradient(180deg, #fffbf1, #f6ecd6);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    filter: drop-shadow(0 1px 2px rgba(95, 68, 35, 0.45));
+}
+.site.site-envelope .site-hero-seal { bottom: 44%; width: 58px; height: 58px; font-size: 13px; }
+.site.site-envelope .site-plate { margin-top: 18px; }
+.site.site-envelope .site-names span { font-size: 30px; line-height: 1.65; }
+.site.site-envelope .site-kicker { color: var(--s-gold); }
+.site.site-envelope .site-tile, .site.site-envelope .site-clock-unit, .site.site-envelope .site-faq-item { border-radius: 4px; }
+.site.site-envelope .site-field input, .site.site-envelope .site-field select { border-radius: 4px; }
+.site.site-envelope .site-state { border-radius: 4px; }
+.site.site-envelope .ui-button, .site.site-envelope .file-button { border-radius: 4px !important; }
+.site.site-envelope .site-close-line { font-family: "Amiri", serif; }
+
+/* Farha: the night of the wedding. Arched photo, cream paper, wax red. */
+.site.site-farha {
+    --s-display: "Amiri", "Noto Naskh Arabic", serif;
+    --s-bg: #fdf5ea; --s-card: #fffaf1;
+    --s-ink: #3b2a22; --s-ink2: #7d6353;
+    --s-gold: #a9543f; --s-line: #eddcc7; --s-radius: 14px;
+    padding: 14px 14px 88px; gap: 18px;
+}
+.site.site-farha .site-hero { aspect-ratio: 3 / 3.4; border-radius: 180px 180px 14px 14px; box-shadow: 0 22px 40px -30px rgba(80, 40, 25, 0.85); }
+.site.site-farha .site-hero-img { border-radius: inherit; }
+.site.site-farha .site-hero-frame { inset: 9px; border-radius: 172px 172px 10px 10px; border-color: rgba(255, 250, 241, 0.55); }
+.site.site-farha .site-hero-seal {
+    width: 60px; height: 60px; bottom: -18px; font-size: 13px; color: #f7e2bb;
+    background: radial-gradient(circle at 36% 30%, #b0493c, #8a2f26 60%, #5f1e18);
+    box-shadow: 0 12px 22px -14px rgba(60, 20, 15, 0.85), inset 0 0 0 1px rgba(247, 226, 187, 0.5);
+}
+.site.site-farha .site-names span { font-size: 31px; line-height: 1.6; color: #6d2f27; }
+.site.site-farha .site-kicker { color: var(--s-gold); }
+.site.site-farha .site-verse { border-radius: 120px 120px 14px 14px; }
+.site.site-farha .site-clock-unit { border-radius: 999px; }
+.site.site-farha .site-tile { border-radius: 12px; }
+.site.site-farha .site-close-line { color: #6d2f27; }
