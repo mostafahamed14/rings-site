@@ -1,0 +1,112 @@
+export type StyleId = 'farha' | 'andalus' | 'gold' | 'emerald' | 'blush' | 'lettering' | 'cinema' | 'manuscript' | 'light' | 'story' | 'film' | 'envelope';
+export type OccasionId = 'katb' | 'farah' | 'henna' | 'khutba';
+export type SoundId = 'zaffa' | 'oud' | 'musicbox';
+
+export type Invitation = {
+    groom: string;
+    bride: string;
+    date: string;
+    time: string;
+    venue: string;
+    line: string;
+    host: string;
+    occasion: OccasionId;
+};
+
+export const STYLES: { id: StyleId; name: string; note: string }[] = [
+    { id: 'story', name: 'ستوري', note: 'شاشات كاملة زي الستوري، بتتنقل بينها بدوسة أو سحبة' },
+    { id: 'film', name: 'فيلم', note: 'أسود وخطوط كبيرة، الأسماء والميعاد بيقتحموا زي مشاهد مونتاج' },
+    { id: 'envelope', name: 'ظرف على الترابيزة', note: 'ظرف حقيقي على ترابيزة، تدوس على الشمع والكارت يطلع منه ويتفرد' },
+    { id: 'farha', name: 'ليلة الفرح', note: 'ظرف بشمع أحمر، رسمة العروسين، وبطاقات الميعاد' },
+    { id: 'andalus', name: 'باب أندلسي', note: 'أقواس أندلسية، ماء وزيتون، زمردي وذهب' },
+    { id: 'gold', name: 'ذهبي كلاسيك', note: 'ورق كريمي وإطار ذهبي وأركان مزخرفة' },
+    { id: 'emerald', name: 'عنّابي مخملي', note: 'نبيتي غامق وذهبي، صفحة كاملة' },
+    { id: 'blush', name: 'وردي حديث', note: 'وردي هادي وخطوط رفيعة ومساحة فاضية' },
+    { id: 'lettering', name: 'الأسماء بس', note: 'أسماء كبيرة من غير زخرفة' },
+];
+
+export const OCCASIONS: { id: OccasionId; name: string; lead: string; line: string }[] = [
+    { id: 'katb', name: 'كتب كتاب', lead: 'بدعوة سيادتكم لحضور حفل كتب كتاب', line: 'فرحتنا مش بتكتمل غير بوجودكم' },
+    { id: 'farah', name: 'زفاف', lead: 'بدعوة سيادتكم لحضور حفل زفاف', line: 'شاركونا فرحة العمر' },
+    { id: 'henna', name: 'حنة', lead: 'بدعوة سيادتكم لحضور ليلة الحنة', line: 'ليلتنا مش تحلو غير بيكم' },
+    { id: 'khutba', name: 'خطوبة', lead: 'بدعوة سيادتكم لحضور حفل خطوبة', line: 'بداية حكايتنا، وعايزينكم معانا' },
+];
+
+export const SOUNDS: { id: SoundId; name: string; note: string }[] = [
+    { id: 'zaffa', name: 'زفة', note: 'طبلة ومزمار' },
+    { id: 'oud', name: 'عود', note: 'مقام حجاز هادي' },
+    { id: 'musicbox', name: 'صندوق موسيقى', note: 'نغمة رقيقة' },
+];
+
+export const DEFAULT_INVITATION: Invitation = {
+    groom: 'أحمد محمود',
+    bride: 'سارة إبراهيم',
+    date: '2027-02-12',
+    time: '20:00',
+    venue: 'قاعة الماسة، مدينة نصر، القاهرة',
+    line: 'فرحتنا مش بتكتمل غير بوجودكم',
+    host: 'يتشرف السيد محمود عبد الرحمن وعائلته',
+    occasion: 'katb',
+};
+
+export const STUDIO_URL = typeof window !== 'undefined'
+    ? window.location.origin + window.location.pathname
+    : '';
+
+const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+export function toArabicDigits(value: string): string {
+    return value.replace(/[0-9]/g, (d) => AR[Number(d)]);
+}
+
+export function occasionOf(id: OccasionId) {
+    return OCCASIONS.find((o) => o.id === id) ?? OCCASIONS[0];
+}
+
+export function asDate(date: string, time: string): Date | null {
+    if (!date) return null;
+    const iso = date + 'T' + (time || '20:00') + ':00';
+    const parsed = new Date(iso);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+export function formatDate(date: string, time: string): string {
+    const d = asDate(date, time);
+    if (!d) return 'التاريخ لسه مش محدد';
+    try {
+        return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    } catch {
+        return toArabicDigits(date);
+    }
+}
+
+export function formatTime(time: string): string {
+    if (!time) return '';
+    const parts = time.split(':').map(Number);
+    const h = parts[0];
+    const m = parts[1];
+    const hour = h % 12 === 0 ? 12 : h % 12;
+    const suffix = h < 12 ? 'صباحاً' : 'مساءً';
+    return toArabicDigits(hour + ':' + String(m).padStart(2, '0')) + ' ' + suffix;
+}
+
+export function daysLeft(date: string, time: string): number | null {
+    const d = asDate(date, time);
+    if (!d) return null;
+    return Math.ceil((d.getTime() - Date.now()) / 86400000);
+}
+
+export function shareText(inv: Invitation): string {
+    const occasion = occasionOf(inv.occasion);
+    const when = formatDate(inv.date, inv.time) + (inv.time ? '، ' + formatTime(inv.time) : '');
+    const lines = [occasion.name + ' ' + inv.groom + ' و' + inv.bride, when, inv.venue, inv.line];
+    return lines.filter((line) => line && line.trim()).join('\n');
+}
+
+export function waUrl(text: string): string {
+    return 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+
+export function mapUrl(venue: string): string {
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(venue);
+}
