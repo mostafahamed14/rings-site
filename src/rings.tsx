@@ -161,13 +161,14 @@ const RETIRED: StyleId[] = [];
 
 const GALLERY = STYLES.filter((style) => !RETIRED.includes(style.id));
 
-/** Every tile opens its own template in a new tab. The rebuilt families open
- * through the envelope cover; the older styles open their own guest page. */
-const SITE_STYLES = ['gold', 'floral', 'emerald', 'andalus', 'blush', 'lettering', 'cinema', 'manuscript', 'light'];
+/** The seven families, in the order the set is built and shown. */
+const FAMILIES = ['ورد', 'أنيق', 'كلاسيك', 'حديث', 'طبيعة', 'بصوركم', 'فيديو'];
+const countOf = (family: string) => GALLERY.filter((style) => style.family === family).length;
 
 
 export function RingsLanding() {
     const [intro] = React.useState(shouldIntro);
+    const [family, setFamily] = React.useState<string>('all');
     const host = typeof window !== 'undefined' ? window.location.host : 'rings-site.vercel.app';
     const waLine = shareText(DEMO).split('\n')[0];
     const root = useRef<HTMLDivElement | null>(null);
@@ -181,7 +182,7 @@ export function RingsLanding() {
         }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
         items.forEach((el) => io.observe(el));
         return () => io.disconnect();
-    }, []);
+    }, [family]);
 
     useEffect(() => {
         const node = root.current;
@@ -245,13 +246,24 @@ export function RingsLanding() {
                     <p className="rg-kicker">التصاميم</p>
                     <h2 className="rg-h2">اختار اللي يشبهك</h2>
                 </header>
+                <div className="rg-filters" role="group" aria-label="فلترة التصاميم بالعائلة">
+                    <button type="button" className="rg-chip" data-active={family === 'all' ? 'true' : 'false'}
+                        aria-pressed={family === 'all'} onClick={() => setFamily('all')}>
+                        الكل<i>{GALLERY.length}</i>
+                    </button>
+                    {FAMILIES.map((name) => <button key={name} type="button" className="rg-chip"
+                        data-active={family === name ? 'true' : 'false'} aria-pressed={family === name}
+                        onClick={() => setFamily(name)}>
+                        {name}<i>{countOf(name)}</i>
+                    </button>)}
+                </div>
                 <div className="rg-mosaic">
-                    {GALLERY.map((style, index) => <a key={style.id} data-in className="rg-tile"
+                    {GALLERY.filter((style) => family === 'all' || style.family === family).map((style) => <a key={style.id} data-in className="rg-tile"
                         href={'#preview/' + style.id}
                         aria-label={'شوف تمبلت ' + style.name}
-                        style={{ transitionDelay: (index % 3) * 70 + 'ms' }}>
+                        style={{ transitionDelay: (GALLERY.indexOf(style) % 3) * 70 + 'ms' }}>
                         <Art id={style.id} />
-                        <span className="rg-tile-name"><i>{String(index + 1).padStart(2, '0')}</i>{style.name}</span>
+                        <span className="rg-tile-name"><i>{String(GALLERY.indexOf(style) + 1).padStart(2, '0')}</i>{style.name}</span>
                     </a>)}
                 </div>
             </section>
