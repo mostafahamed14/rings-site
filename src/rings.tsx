@@ -86,7 +86,7 @@ function Intro() {
     if (gone) return null;
     return <div className="rg-intro" aria-hidden="true">
         <div className="rg-intro-inner">
-            <RingsMark size={132} />
+            <RingsMark size={150} />
             <p className="rg-intro-word"><b>شوبك</b><em>انفيتيشن</em></p>
         </div>
     </div>;
