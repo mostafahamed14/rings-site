@@ -22,6 +22,7 @@ export type DesignSpec = {
 };
 
 export const DESIGNS: Record<string, DesignSpec> = {
+    'anthurium': { slug: 'anthurium', name: 'أنثوريوم', latin: 'Anthurium', art: '/designs/anthurium.webp', w: 590, h: 1278, layout: 'stacked', font: 'ruqaa', scale: 1.0, nameSize: 15.0, paper: '#4d5039', ink: '#f3ecd7', accent: '#c9c3a8', tops: { kicker: 0.343, name1: 0.422, join: 0.491, name2: 0.588, date: 0.697, venue: 0.742 } },
     'white_garden': { slug: 'white_garden', name: 'جنينة بيضا', latin: 'White Garden', art: '/designs/white_garden.webp', w: 668, h: 1446, layout: 'stacked', font: 'ruqaa', scale: 1.0, nameSize: 19.6, paper: '#ebe6dc', ink: '#363b28', accent: '#5d6646', tops: { kicker: 0.376, name1: 0.531, join: 0.6075, name2: 0.681, date: 0.815, venue: 0.858 } },
     'rose_relief': { slug: 'rose_relief', name: 'ورد محفور', latin: 'Rose Relief', art: '/designs/rose_relief.webp', w: 614, h: 1332, layout: 'inline', font: 'ruqaa', scale: 1.0, nameSize: 12.0, paper: '#e4dfd7', ink: '#332e28', accent: '#585146', tops: { kicker: 0.134, names: 0.2035, date: 0.77, venue: 0.795 } },
     'baby_breath': { slug: 'baby_breath', name: 'نفس الطفل', latin: "Baby's Breath", art: '/designs/baby_breath.webp', w: 750, h: 1626, layout: 'stacked', font: 'amiri', scale: 1.0, nameSize: 14.3, paper: '#efede9', ink: '#3a4038', accent: '#656f61', tops: { kicker: 0.323, name1: 0.4115, join: 0.4655, name2: 0.524, date: 0.632, venue: 0.677 } },
