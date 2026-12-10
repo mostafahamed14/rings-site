@@ -228,25 +228,44 @@ export function RingsLanding() {
 
             <section className="rg-sec" id="share">
                 <header className="rg-head" data-in>
-                    <p className="rg-kicker">الطريقة</p>
-                    <h2 className="rg-h2">بتوصل على واتساب</h2>
+                    <p className="rg-kicker">المشاركة</p>
+                    <h2 className="rg-h2">الدعوة بتبعت زي أي رسالة</h2>
                 </header>
-                <div className="rg-wa" data-in>
-                    <div className="rg-wa-bar">
+                <div className="rg-wa2" data-in>
+                    <div className="rg-wa2-bar">
                         <img src={markSrc} alt="" />
                         <span>شوبك انفيتيشن</span>
                         <i aria-hidden="true" />
                     </div>
-                    <div className="rg-wa-body">
-                        <div className="rg-wa-msg">
-                            <b>{waLine}</b>
-                            <span className="rg-wa-link">{host}/?d=…</span>
-                            <span className="rg-wa-time">٩:٤١ ✓✓</span>
+                    <div className="rg-wa2-pick">
+                        <span className="rg-wa2-pick-lbl">بعت لـ</span>
+                        <span className="rg-wa2-contact">
+                            <b>م</b>
+                            <span className="rg-wa2-who"><strong>منى عبد الرحمن</strong><i>+20 100 ··· ··</i></span>
+                            <svg className="rg-wa2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </span>
+                    </div>
+                    <div className="rg-wa2-body">
+                        <div className="rg-wa2-msg is-me">
+                            <div className="rg-wa2-card">
+                                <img src={markSrc} alt="" />
+                                <span className="rg-wa2-names">أحمد <em>و</em> سارة</span>
+                                <span className="rg-wa2-date">١٢ فبراير ٢٠٢٧ · قاعة الماسة</span>
+                                <span className="rg-wa2-open">افتح الدعوة</span>
+                            </div>
+                            <p className="rg-wa2-cap">دعوة فرحنا 🤍</p>
+                            <span className="rg-wa2-link">shopk.inv/ahmed-sara</span>
+                            <span className="rg-wa2-time">٩:٤١ ✓✓</span>
                         </div>
-                        <div className="rg-wa-msg is-them">تمام، جايين بإذن الله</div>
+                        <div className="rg-wa2-msg is-them">وصلت، جايين بإذن الله 🤍<span className="rg-wa2-time">٩:٤٣</span></div>
+                    </div>
+                    <div className="rg-wa2-composer" aria-hidden="true">
+                        <span className="rg-wa2-plus">+</span>
+                        <span className="rg-wa2-field">اكتب رسالة…</span>
+                        <span className="rg-wa2-send"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 7 6 7z" fill="currentColor" /></svg></span>
                     </div>
                 </div>
-                <p className="rg-note">شكل الرسالة اللي بتوصل على واتساب: لينك واحد بس، واللي يفتحه يرد عليك على واتساب.</p>
+                <p className="rg-note">لينك واحد بس على واتساب، والضيف يفتحه من غير تحميل ويرد عليك في نفس المحادثة.</p>
             </section>
 
             <section className="rg-sec rg-sec-line">
@@ -256,7 +275,7 @@ export function RingsLanding() {
                 </header>
                 <ol className="rg-steps">
                     {STEPS.map((step) => <li key={step.n} data-in>
-                        <b>{step.n}</b>
+                        <span className="rg-step-n">{step.n}</span>
                         <div><h3>{step.title}</h3><p>{step.body}</p></div>
                     </li>)}
                 </ol>
