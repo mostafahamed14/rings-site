@@ -217,9 +217,25 @@ export function RingsLanding() {
                 </header>
                 <div className="rg-demo" data-in>
                     <div className="rg-phone">
-                        <span className="rg-phone-notch" aria-hidden="true" />
-                        <div className="rg-phone-screen">
-                            <InvitationCard invitation={DEMO} style="gold" />
+                        <span className="rg-phone-btn is-vol" aria-hidden="true" />
+                        <span className="rg-phone-btn is-vol2" aria-hidden="true" />
+                        <span className="rg-phone-btn is-pwr" aria-hidden="true" />
+                        <div className="rg-phone-bezel">
+                            <div className="rg-phone-screen">
+                                <span className="rg-phone-island" aria-hidden="true" />
+                                <div className="rg-phone-status" aria-hidden="true">
+                                    <span className="rg-phone-sig">
+                                        <svg viewBox="0 0 20 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="4.6" y="6" width="3" height="6" rx="1" /><rect x="9.2" y="3.4" width="3" height="8.6" rx="1" /><rect x="13.8" y="1" width="3" height="11" rx="1" /></g></svg>
+                                        <svg viewBox="0 0 16 12"><path d="M8 10.6 5.6 8.2a3.4 3.4 0 0 1 4.8 0Z" fill="currentColor" /><path d="M3.4 6 1.6 4.2a9 9 0 0 1 12.8 0L12.6 6a6.6 6.6 0 0 0-9.2 0Z" fill="currentColor" /></svg>
+                                        <svg viewBox="0 0 26 12"><rect x="0.5" y="1.2" width="21" height="9.6" rx="2.6" fill="none" stroke="currentColor" strokeOpacity="0.5" /><rect x="2.2" y="2.9" width="16" height="6.2" rx="1.4" fill="currentColor" /><rect x="23" y="4.2" width="2" height="3.6" rx="1" fill="currentColor" fillOpacity="0.55" /></svg>
+                                    </span>
+                                    <b>٩:٤١</b>
+                                </div>
+                                <div className="rg-phone-page">
+                                    <InvitationCard invitation={DEMO} style="gold" />
+                                </div>
+                                <span className="rg-phone-home" aria-hidden="true" />
+                            </div>
                         </div>
                     </div>
                     <p className="rg-demo-note">يفتحها من اللينك على طول: من غير تطبيق ومن غير تحميل، والصفحة بتتظبط على الموبايل الأول.</p>
@@ -281,26 +297,25 @@ export function RingsLanding() {
                 </ol>
             </section>
 
-            <section className="rg-close" data-in>
-                <img src={lockupDark} alt="شوبك انفيتيشن" className="rg-close-logo" />
-                <h2>فرحتك تستاهل دعوة تليق بيها</h2>
-                <button type="button" className="rg-btn is-gold" onClick={toWork}>اعمل دعوتك</button>
-                <a className="rg-close-link" href={'https://wa.me/' + WA} target="_blank" rel="noreferrer">كلّمنا على واتساب</a>
-            </section>
         </main>
 
-        <footer className="rg-foot">
-            <div className="rg-foot-brand">
-                <img src={markSrc} alt="" width="30" height="30" />
-                <span><b>شوبك</b><em>انفيتيشن</em></span>
+        <footer className="rg-foot" data-in>
+            <div className="rg-foot-top">
+                <span className="rg-foot-orn" aria-hidden="true"><i /><b>◆</b><i /></span>
+                <h2 className="rg-foot-h">فرحتك تستاهل دعوة تليق بيها</h2>
+                <p className="rg-foot-line">دعوات إلكترونية لكل مناسبة، بتوصل على لينك واحد على واتساب.</p>
+                <button type="button" className="rg-btn is-gold rg-foot-cta" onClick={toWork}>اعمل دعوتك</button>
+                <a className="rg-foot-wa" href={'https://wa.me/' + WA} target="_blank" rel="noreferrer">أو كلّمنا على واتساب</a>
             </div>
-            <p className="rg-foot-line">دعوات إلكترونية لكل مناسبة، بتوصل على لينك واحد على واتساب.</p>
-            <div className="rg-foot-grid">
-                <div><em>التصاميم</em><span>تسع تصاميم جاهزة</span></div>
-                <div><em>المناسبات</em><span>زفاف · كتب كتاب · حنة · خطوبة</span></div>
+            <ul className="rg-foot-facts">
+                <li><b>٩</b><span>تصاميم</span></li>
+                <li><b>٤</b><span>مناسبات</span></li>
+                <li><b>١</b><span>لينك</span></li>
+            </ul>
+            <div className="rg-foot-base">
+                <img src={lockupDark} alt="شوبك انفيتيشن" className="rg-foot-lockup" />
+                <p className="rg-foot-copy">© ٢٠٢٦ شوبك انفيتيشن</p>
             </div>
-            <span className="rg-foot-rule" aria-hidden="true" />
-            <p className="rg-foot-copy">© ٢٠٢٦ شوبك انفيتيشن <i>·</i> كل الحقوق محفوظة</p>
         </footer>
     </div>;
 }
