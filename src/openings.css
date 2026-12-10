@@ -1,0 +1,176 @@
+/* ===========================================================================
+   Openings. One per design, each built from what that design is: paper
+   unrolls, an arch grows, a page turns, prints assemble, bands unroll, a
+   poster drops. Same order every time (artwork opens, congratulation line,
+   then the page's own names and date settle), different gesture.
+   ========================================================================= */
+.op { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden;
+    animation: opGone 0.01s linear 2s both; }
+@keyframes opGone { to { visibility: hidden; } }
+
+.op-line { position: absolute; left: 0; right: 0; margin: 0; text-align: center;
+    font-family: var(--dsg-name-face); font-size: clamp(21px, 6.6vw, 30px); line-height: 1.5;
+    color: var(--ink); opacity: 0;
+    animation: opLine 1.05s cubic-bezier(0.2, 0.7, 0.25, 1) 0.55s both; }
+@keyframes opLine {
+    0% { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+    22% { opacity: 1; transform: none; filter: blur(0); }
+    70% { opacity: 1; transform: none; filter: blur(0); }
+    100% { opacity: 0; transform: translateY(-7px); filter: blur(1.5px); }
+}
+@keyframes opFadeOut { to { opacity: 0; } }
+
+/* 1 · جنينة بيضا — one long sheet unrolls down the screen */
+.op-unroll .op-sheet { position: absolute; left: 0; right: 0; top: 0; height: 100%;
+    background: linear-gradient(180deg, var(--paper) 0%,
+        color-mix(in srgb, var(--paper) 96%, #fff) 72%,
+        color-mix(in srgb, var(--paper) 84%, #000) 100%);
+    box-shadow: 0 18px 28px rgba(24, 20, 12, 0.14);
+    transform-origin: top center;
+    animation: opUnroll 0.8s cubic-bezier(0.5, 0, 0.25, 1) 0.08s both,
+        opLift 0.55s cubic-bezier(0.6, 0, 0.35, 1) 1.28s both; }
+@keyframes opUnroll { from { transform: scaleY(0.035); } to { transform: scaleY(1); } }
+@keyframes opLift { from { transform: translateY(0); } to { transform: translateY(-103%); } }
+.op-line-sheet { top: 45%; animation-delay: 0.5s; animation-duration: 0.95s; }
+
+/* 2 · نقش الورد — the page parts along its rose seam */
+.op-split i { position: absolute; top: 0; bottom: 0; width: 50.4%; display: block;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 90%, #000),
+        var(--paper) 26%, color-mix(in srgb, var(--paper) 98%, #fff) 68%, var(--paper) 100%);
+    animation: opHalfL 0.95s cubic-bezier(0.62, 0.02, 0.3, 1) 0.62s both; }
+.op-split i.op-half-l { left: 0; transform-origin: right center;
+    box-shadow: 1px 0 0 color-mix(in srgb, var(--accent) 40%, transparent), 14px 0 26px rgba(20, 18, 12, 0.1); }
+.op-split i.op-half-r { right: 0; transform-origin: left center; animation-name: opHalfR;
+    box-shadow: -1px 0 0 color-mix(in srgb, var(--accent) 40%, transparent), -14px 0 26px rgba(20, 18, 12, 0.1); }
+@keyframes opHalfL { to { transform: translateX(-101%); } }
+@keyframes opHalfR { to { transform: translateX(101%); } }
+.op-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; margin-left: -0.5px;
+    background: linear-gradient(180deg, transparent,
+        color-mix(in srgb, var(--accent) 72%, transparent) 16%,
+        color-mix(in srgb, var(--accent) 72%, transparent) 84%, transparent);
+    transform-origin: top center;
+    animation: opSeam 0.78s cubic-bezier(0.4, 0, 0.2, 1) 0.08s both; }
+@keyframes opSeam { from { transform: scaleY(0); } 62% { transform: scaleY(1); } to { transform: scaleY(1); } }
+.op-line-split { top: 46%; animation-delay: 0.44s; animation-duration: 0.9s; }
+
+/* 3 · نَفَس البيبي — three cards dealt onto the table, then swept away */
+.op-cards b { position: absolute; left: 50%; top: 50%; width: 64vw; max-width: 300px;
+    aspect-ratio: 3 / 4; display: block;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--paper) 98%, #fff), var(--paper));
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(24, 20, 12, 0.14); opacity: 0;
+    animation: opDeal 0.55s cubic-bezier(0.2, 0.85, 0.25, 1) var(--d1) both,
+        opCardsAway 0.45s cubic-bezier(0.6, 0, 0.4, 1) var(--d2) both; }
+.op-cards b:nth-child(1) { --r: -9deg; --d1: 0.1s; --d2: 1.32s; }
+.op-cards b:nth-child(2) { --r: 6deg; --d1: 0.24s; --d2: 1.36s; }
+.op-cards b:nth-child(3) { --r: 0deg; --d1: 0.38s; --d2: 1.4s; }
+@keyframes opDeal {
+    from { opacity: 0; transform: translate(-50%, -50%) translate(-42vw, 34vh) rotate(calc(var(--r) - 20deg)); }
+    to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)); }
+}
+@keyframes opCardsAway { to { opacity: 0; transform: translate(-50%, -50%) translate(0, -14vh) scale(0.94) rotate(var(--r)); } }
+.op-line-card { top: 40%; animation-delay: 0.62s; animation-duration: 0.8s; }
+
+/* 4 · الكالا — two gold drapes lift, a lily stem draws down the middle */
+.op-ceremony i { position: absolute; top: 0; width: 52%; height: 100%; display: block;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 46%, var(--paper)) 0%,
+        color-mix(in srgb, var(--accent) 14%, var(--paper)) 34%,
+        color-mix(in srgb, var(--paper) 96%, #fff) 70%, var(--paper) 100%);
+    box-shadow: 0 10px 18px rgba(24, 20, 12, 0.10);
+    animation: opDrape 0.92s cubic-bezier(0.6, 0.02, 0.3, 1) 0.58s both; }
+.op-ceremony i.op-drape-l { left: 0; transform-origin: top left; border-bottom-right-radius: 62% 26%; }
+.op-ceremony i.op-drape-r { right: 0; transform-origin: top right; border-bottom-left-radius: 62% 26%; }
+@keyframes opDrape { to { transform: translateY(-104%) skewY(-1.6deg); } }
+.op-stem { position: absolute; left: 50%; top: 24%; width: 1px; height: 30%; margin-left: -0.5px;
+    background: color-mix(in srgb, var(--accent) 62%, transparent); transform-origin: top center;
+    animation: opStem 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both, opFadeOut 0.3s linear 1.42s both; }
+.op-stem b { position: absolute; left: 50%; bottom: -8px; width: 14px; height: 21px; margin-left: -7px;
+    border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+    background: color-mix(in srgb, var(--accent) 68%, transparent); transform: rotate(-8deg); }
+@keyframes opStem { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.op-line-ceremony { top: 44%; color: color-mix(in srgb, var(--accent) 76%, var(--ink)); }
+
+/* 5 · اللؤلؤة — a magazine page turns on its spine */
+.op-mag { perspective: 1100px; }
+.op-mag-base { position: absolute; inset: 0; }
+.op-mag-page { position: absolute; inset: 0; transform-origin: left center;
+    backface-visibility: hidden;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 82%, #000) 0%,
+        var(--paper) 7%, color-mix(in srgb, var(--paper) 99%, #fff) 62%, var(--paper) 100%);
+    box-shadow: inset 14px 0 24px -14px rgba(0, 0, 0, 0.3);
+    animation: opTurn 1.05s cubic-bezier(0.45, 0.05, 0.25, 1) 0.12s both; }
+@keyframes opTurn { from { transform: rotateY(0deg); } to { transform: rotateY(-176deg); } }
+.op-line-mag { top: 46%; animation-delay: 0.66s; animation-duration: 0.9s; }
+
+/* 6 · الورد الأبيض — an arch grows from a slot into a doorway */
+.op-arch .op-veil { position: absolute; inset: 0; background: var(--paper);
+    animation: opVeilOut 0.6s cubic-bezier(0.6, 0, 0.4, 1) 1.24s both; }
+@keyframes opVeilOut { to { opacity: 0; } }
+.op-window { position: absolute; left: 50%; top: 50%; width: 72vw; max-width: 330px; height: 76vh;
+    background: color-mix(in srgb, var(--accent) 7%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
+    box-shadow: inset 0 0 0 5px var(--paper),
+        inset 0 0 0 6px color-mix(in srgb, var(--accent) 24%, transparent), 0 20px 40px rgba(24, 20, 12, 0.12);
+    animation: opArchGrow 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.1s both,
+        opArchLift 0.55s cubic-bezier(0.6, 0, 0.35, 1) 1.28s both; }
+@keyframes opArchGrow {
+    from { clip-path: inset(45% 8% 45% 8%); opacity: 0.35; transform: translate(-50%, -50%) scale(0.96); }
+    to { clip-path: inset(0 0 0 0); opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes opArchLift { to { opacity: 0; transform: translate(-50%, -142%); } }
+.op-line-arch { top: 44%; animation-delay: 0.6s; animation-duration: 0.85s; }
+
+/* 7 · الأشرطة — five bands unroll down, then roll back up */
+.op-bands i { position: absolute; left: 0; right: 0; height: 20.5%; display: block;
+    top: calc(var(--i) * 20%); transform-origin: top center;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 88%, #000),
+        var(--paper) 24%, color-mix(in srgb, var(--paper) 99%, #fff) 62%, var(--paper));
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    animation: opBandIn 0.46s cubic-bezier(0.2, 0.85, 0.25, 1) calc(0.06s + var(--i) * 0.085s) both,
+        opBandOut 0.46s cubic-bezier(0.6, 0, 0.4, 1) calc(1.12s + var(--i) * 0.05s) both; }
+@keyframes opBandIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes opBandOut { to { transform: scaleY(0); } }
+.op-line-bands { top: 41%; animation-delay: 0.62s; animation-duration: 0.85s; }
+
+/* 8 · الورد المتمايل — six prints fly in and assemble into a collage */
+.op-collage b { position: absolute; display: block; width: 38%; aspect-ratio: 4 / 5;
+    background: linear-gradient(150deg, color-mix(in srgb, var(--paper) 98%, #fff), var(--paper));
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    box-shadow: 0 10px 22px rgba(24, 20, 12, 0.15); opacity: 0;
+    animation: opPrintIn 0.5s cubic-bezier(0.2, 0.85, 0.25, 1) var(--d1) both,
+        opPrintOut 0.45s cubic-bezier(0.6, 0, 0.4, 1) var(--d2) both; }
+.op-collage b:nth-child(1) { left: 6%; top: 9%; --r: -7deg; --fx: -46vw; --fy: -42vh; --d1: 0.06s; --d2: 1.3s; }
+.op-collage b:nth-child(2) { right: 6%; top: 7%; --r: 5deg; --fx: 46vw; --fy: -42vh; --d1: 0.13s; --d2: 1.34s; }
+.op-collage b:nth-child(3) { left: 4%; top: 39%; --r: 4deg; --fx: -52vw; --fy: 4vh; --d1: 0.2s; --d2: 1.38s; }
+.op-collage b:nth-child(4) { right: 5%; top: 38%; --r: -6deg; --fx: 52vw; --fy: 6vh; --d1: 0.27s; --d2: 1.42s; }
+.op-collage b:nth-child(5) { left: 14%; top: 68%; --r: 6deg; --fx: -44vw; --fy: 46vh; --d1: 0.34s; --d2: 1.46s; }
+.op-collage b:nth-child(6) { right: 13%; top: 66%; --r: -4deg; --fx: 44vw; --fy: 46vh; --d1: 0.41s; --d2: 1.5s; }
+@keyframes opPrintIn {
+    from { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(calc(var(--r) - 14deg)) scale(0.9); }
+    to { opacity: 1; transform: translate(0, 0) rotate(var(--r)) scale(1); }
+}
+@keyframes opPrintOut { to { opacity: 0; transform: translate(0, -6vh) rotate(var(--r)) scale(0.95); } }
+.op-line-collage { top: 46%; animation-delay: 0.62s; animation-duration: 0.85s;
+    text-shadow: 0 0 10px var(--paper), 0 0 20px var(--paper), 0 0 30px var(--paper); }
+
+/* 9 · الأنثوريوم — a poster drops onto the wall and settles */
+.op-poster-sheet { position: absolute; left: 50%; top: 50%; width: 76vw; max-width: 330px;
+    aspect-ratio: 3 / 4.2; transform-origin: top center;
+    background: linear-gradient(170deg, color-mix(in srgb, var(--paper) 98%, #fff), var(--paper));
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    box-shadow: 0 18px 36px rgba(24, 20, 12, 0.16),
+        inset 0 0 0 5px color-mix(in srgb, var(--paper) 60%, transparent),
+        inset 0 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
+    animation: opPosterDrop 0.85s cubic-bezier(0.16, 1.05, 0.3, 1) 0.1s both,
+        opPosterLift 0.55s cubic-bezier(0.6, 0, 0.35, 1) 1.3s both; }
+@keyframes opPosterDrop {
+    from { opacity: 0; transform: translate(-50%, -74%) rotate(-2.5deg) scale(0.96); }
+    to { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+}
+@keyframes opPosterLift { to { opacity: 0; transform: translate(-50%, -60%) rotate(0deg) scale(0.97); } }
+.op-line-poster { top: 40%; animation-delay: 0.66s; animation-duration: 0.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .op { display: none; }
+}

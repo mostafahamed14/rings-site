@@ -27,37 +27,6 @@
 
 /* the opening: paper curtains part over the artwork, the congratulation line
    arrives on its own beat, then the names and date settle into place */
-.dsg-open { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
-.dsg-curtain { position: absolute; top: 0; bottom: 0; width: 50.4%; display: block;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 92%, #000) 0%, var(--paper) 26%,
-        color-mix(in srgb, var(--paper) 97%, #fff) 54%, var(--paper) 78%, color-mix(in srgb, var(--paper) 94%, #000) 100%);
-    animation: dsgPart 0.95s cubic-bezier(0.62, 0.02, 0.3, 1) 0.72s both; }
-.dsg-curtain-l { left: 0; transform-origin: left center;
-    box-shadow: 1px 0 0 color-mix(in srgb, var(--accent) 40%, transparent), 14px 0 26px rgba(20, 18, 12, 0.10); }
-.dsg-curtain-r { right: 0; transform-origin: right center; animation-name: dsgPartR;
-    box-shadow: -1px 0 0 color-mix(in srgb, var(--accent) 40%, transparent), -14px 0 26px rgba(20, 18, 12, 0.10); }
-@keyframes dsgPart { from { transform: translateX(0); } to { transform: translateX(-101%); } }
-@keyframes dsgPartR { from { transform: translateX(0); } to { transform: translateX(101%); } }
-.dsg-seal { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: 0;
-    transform: translate(-50%, -50%) rotate(45deg); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    animation: dsgSeal 1s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; }
-.dsg-seal::after { content: ""; position: absolute; inset: 22%; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
-@keyframes dsgSeal {
-    0% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(0.86); }
-    30% { opacity: 1; transform: translate(-50%, -50%) rotate(45deg) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(1.12); }
-}
-.dsg-congrats { position: absolute; left: 0; right: 0; top: 47%; margin: 0; text-align: center;
-    font-family: var(--dsg-name-face); font-size: clamp(21px, 6.6vw, 30px); line-height: 1.55; color: var(--ink);
-    transform: translateY(-50%); opacity: 0;
-    animation: dsgCongrats 1.2s cubic-bezier(0.2, 0.7, 0.25, 1) 0.2s both; }
-@keyframes dsgCongrats {
-    0% { opacity: 0; transform: translateY(calc(-50% + 10px)) scale(1.02); filter: blur(3px); }
-    18% { opacity: 1; transform: translateY(-50%) scale(1); filter: blur(0); }
-    58% { opacity: 1; transform: translateY(-50%) scale(1); filter: blur(0); }
-    100% { opacity: 0; transform: translateY(calc(-50% - 8px)) scale(0.995); filter: blur(1.5px); }
-}
-
 /* shared furniture */
 .map { display: inline-flex; align-items: center; gap: 4px; font-family: var(--dsg-body);
     font-size: 12.5px; text-decoration: none; color: var(--accent);
@@ -734,7 +703,79 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
     padding: 3px 10px; border-radius: 999px; }
 .lbc-rsvp { padding: 12px 32px; box-shadow: 0 6px 18px rgba(20, 30, 40, 0.22); }
 
+/* ===========================================================================
+   19 · لبس الدبل — a cinema band over a numbered ledger
+   ========================================================================= */
+.llg { padding-bottom: 0; }
+.llg-hero { aspect-ratio: 2.1 / 1; }
+.llg-hero .art { object-position: 50% 50%; }
+.llg-head { padding: 20px 22px 4px; }
+.llg-names { font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.34; }
+.llg-names i { font-style: normal; color: var(--accent); font-size: calc(var(--nm) * 0.4); padding: 0 7px; }
+.llg-sub { margin-top: 6px; font-family: var(--dsg-body); font-size: 11px; line-height: 1.9;
+    color: color-mix(in srgb, var(--ink) 64%, transparent); }
+.llg-ledger { padding: 10px 22px 0; }
+.llg-row { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 13px 0;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); }
+.llg-row em { font-style: normal; font-family: var(--dsg-display); font-size: 11px;
+    color: color-mix(in srgb, var(--accent) 65%, var(--ink)); padding-top: 2px; }
+.llg-row h2 { font-family: var(--dsg-display); font-size: 12px; margin-bottom: 6px; }
+.llg-row p { font-size: 12.5px; line-height: 1.95; color: color-mix(in srgb, var(--ink) 86%, transparent); }
+.llg-line { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 3px 0; border-bottom: 1px dotted color-mix(in srgb, var(--accent) 32%, transparent); }
+.llg-line b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); }
+.llg-map { margin-top: 5px; }
+.llg-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 8px 0; }
+.llg-strip { margin: 18px 0 0; padding: 14px 22px; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); }
+.llg-strip > span { display: block; font-family: var(--dsg-display); font-size: 11.5px; margin-bottom: 8px; }
+.llg-strip div { display: flex; justify-content: space-between; }
+.llg-strip p { display: grid; gap: 1px; font-size: 9.5px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.llg-strip b { font-family: var(--dsg-display); font-size: 19px; font-weight: 400; color: var(--ink); }
+.llg-end { padding: 18px 22px 30px; display: grid; gap: 7px; }
+.llg-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.llg-rsvp { text-align: center; border-radius: 2px; }
+
+/* ===========================================================================
+   20 · جنينة الليل — a pull quote, the artwork closing the page
+   ========================================================================= */
+.lpq { padding-bottom: 0; }
+.lpq-head { padding: 26px 24px 0; }
+.lpq-kicker { font-family: var(--dsg-body); font-size: 11px; line-height: 1.95;
+    color: color-mix(in srgb, var(--ink) 64%, transparent); }
+.lpq-names { margin-top: 8px; font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.34; }
+.lpq-names i { font-style: normal; color: var(--accent); font-size: calc(var(--nm) * 0.4); padding: 0 7px; }
+.lpq-date { margin-top: 6px; font-family: var(--dsg-body); font-size: 11.5px;
+    color: color-mix(in srgb, var(--ink) 68%, transparent); }
+.lpq-count { display: flex; margin: 18px 24px 0; padding: 12px 0;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.lpq-count div { flex: 1; display: grid; justify-items: center; gap: 1px;
+    font-size: 9px; color: color-mix(in srgb, var(--ink) 58%, transparent); }
+.lpq-count b { font-family: var(--dsg-display); font-size: 20px; font-weight: 400; color: var(--ink); line-height: 1.15; }
+.lpq-quote { margin: 26px 24px 0; padding-right: 14px;
+    border-right: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.lpq-quote p { font-family: var(--dsg-name-face); font-size: 17px; line-height: 1.85; color: var(--ink); }
+.lpq-quote-b { margin-top: 8px !important; font-size: 13px !important; font-family: var(--dsg-body) !important;
+    color: color-mix(in srgb, var(--ink) 74%, transparent) !important; }
+.lpq-sec { padding: 24px 24px 0; }
+.lpq-sec h2 { font-family: var(--dsg-display); font-size: 12px; margin-bottom: 9px; }
+.lpq-sec p { font-size: 12.5px; line-height: 1.95; color: color-mix(in srgb, var(--ink) 86%, transparent); }
+.lpq-track { display: flex; }
+.lpq-track div { flex: 1; display: grid; justify-items: start; gap: 2px; position: relative; padding-top: 12px; }
+.lpq-track i { position: absolute; top: 0; right: 0; left: 0; height: 1px;
+    background: color-mix(in srgb, var(--accent) 40%, transparent); }
+.lpq-track i::after { content: ""; position: absolute; top: -3px; right: 0; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--accent); }
+.lpq-track b { font-family: var(--dsg-display); font-size: 12.5px; font-weight: 400; color: var(--ink); }
+.lpq-track span { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.lpq-map { margin-top: 5px; }
+.lpq-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 8px 0; }
+.lpq-band { aspect-ratio: 2.1 / 1; margin-top: 24px; }
+.lpq-band .art { object-position: 50% 50%; }
+.lpq-end { padding: 18px 24px 30px; display: grid; gap: 7px; justify-items: start; }
+.lpq-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.lpq-rsvp { border-radius: 999px; padding: 12px 30px; }
+
 @media (prefers-reduced-motion: reduce) {
     .art, .sq { animation: none !important; }
-    .dsg-open { display: none; }
 }

@@ -853,9 +853,106 @@ export function Balcony({ spec, onRsvp }: P) {
     </article>;
 }
 
+/* 19 · لبس الدبل — a wide close-up over a ledger. The artwork runs as a cinema
+   band, the names sit under it, and every part of the invitation is a numbered
+   line in a ledger. */
+export function Ledger({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L llg">
+        <div className="ph llg-hero"><Art spec={spec} /></div>
+        <header className="llg-head">
+            <h1 className="llg-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="llg-sub sq d145">{INV.kicker[0]} {INV.kicker[1]} · {INV.dateLine}</p>
+        </header>
+        <div className="llg-ledger">
+            <section className="llg-row">
+                <em>١</em>
+                <div>
+                    <h2>المكان</h2>
+                    <p>{INV.venue}، {INV.area} · {INV.time}</p>
+                    <Map cls="llg-map" />
+                </div>
+            </section>
+            <section className="llg-row">
+                <em>٢</em>
+                <div>
+                    <h2>البرنامج</h2>
+                    {INV.program.map(([h, w]) => <p className="llg-line" key={h}><span>{w}</span><b>{h}</b></p>)}
+                </div>
+            </section>
+            <section className="llg-row">
+                <em>٣</em>
+                <div>
+                    <h2>حكايتنا</h2>
+                    {INV.story.map((x) => <p key={x}>{x}</p>)}
+                </div>
+            </section>
+            <section className="llg-row">
+                <em>٤</em>
+                <div>
+                    <h2>أسئلة</h2>
+                    <QA cls="llg-q" />
+                </div>
+            </section>
+        </div>
+        <div className="llg-strip">
+            <span>فاضل على الفرح</span>
+            <div>
+                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                    .map(([v, u]) => <p key={u}><b>{v}</b>{u}</p>)}
+            </div>
+        </div>
+        <div className="llg-end">
+            <RSVP cls="llg-rsvp" onRsvp={onRsvp} />
+            <p className="llg-note">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 20 · جنينة الليل — a pull quote. The page opens on type, the story runs large
+   as a quotation, the program is a timeline and the artwork closes the page. */
+export function PullQuote({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lpq">
+        <header className="lpq-head">
+            <p className="lpq-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lpq-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lpq-date sq d145">{INV.dateLine} · {INV.time}</p>
+        </header>
+        <div className="lpq-count">
+            {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                .map(([v, u]) => <div key={u}><b>{v}</b><span>{u}</span></div>)}
+        </div>
+        <blockquote className="lpq-quote">
+            <p>{INV.story[0]}</p>
+            <p className="lpq-quote-b">{INV.story[1]}</p>
+        </blockquote>
+        <section className="lpq-sec">
+            <h2>البرنامج</h2>
+            <div className="lpq-track">
+                {INV.program.map(([h, w]) => <div key={h}><i /><b>{h}</b><span>{w}</span></div>)}
+            </div>
+        </section>
+        <section className="lpq-sec">
+            <h2>المكان</h2>
+            <p>{INV.venue}<br />{INV.area}</p>
+            <Map cls="lpq-map" />
+        </section>
+        <section className="lpq-sec">
+            <h2>أسئلة</h2>
+            <QA cls="lpq-q" />
+        </section>
+        <div className="ph lpq-band"><Art spec={spec} /></div>
+        <div className="lpq-end">
+            <RSVP cls="lpq-rsvp" onRsvp={onRsvp} />
+            <p className="lpq-note">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
 export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
     long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
-    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine, sheet: Sheet, balcony: Balcony,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine, sheet: Sheet, balcony: Balcony, ledger: Ledger, pullquote: PullQuote,
 };
 
 export type { Tick };
