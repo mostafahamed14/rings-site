@@ -152,6 +152,15 @@ const toWork = () => {
     if (node) window.scrollTo({ top: node.offsetTop - 20, behavior: 'smooth' });
 };
 
+/**
+ * Rolling replacement: the reference-structure designs take the section over
+ * one tile at a time, and an old tile leaves the moment its replacement lands.
+ * The old pages stay reachable at their own URLs until then.
+ */
+const RETIRED: StyleId[] = ['blush'];
+
+const GALLERY = STYLES.filter((style) => !RETIRED.includes(style.id));
+
 /** Every tile opens its own template in a new tab. The rebuilt families open
  * through the envelope cover; the older styles open their own guest page. */
 const SITE_STYLES = ['gold', 'floral', 'emerald', 'andalus', 'blush', 'lettering', 'cinema', 'manuscript', 'light'];
@@ -247,7 +256,7 @@ export function RingsLanding() {
                     <h2 className="rg-h2">اختار اللي يشبهك</h2>
                 </header>
                 <div className="rg-mosaic">
-                    {STYLES.map((style, index) => <a key={style.id} data-in className="rg-tile"
+                    {GALLERY.map((style, index) => <a key={style.id} data-in className="rg-tile"
                         href={'#preview/' + style.id}
                         aria-label={'شوف تمبلت ' + style.name}
                         style={{ transitionDelay: (index % 3) * 70 + 'ms' }}>
