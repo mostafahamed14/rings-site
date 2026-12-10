@@ -27,19 +27,11 @@ function Rings({ size }: { size?: number }) {
 
 function Art({ id }: { id: StyleId }) {
     if (id === 'film') return <span className="rg-art rg-art-film"><b>أحمد</b><i /><b>سارة</b></span>;
-    if (id === 'envelope') return <span className="rg-art rg-art-env"><span className="rg-env">
-        <span className="rg-env-card"><b>أحمد · سارة</b><span className="rg-env-line" /></span>
-        <span className="rg-env-pocket" />
-        <span className="rg-env-flap" />
-        <span className="rg-env-seal">أ·س</span>
-    </span></span>;
-    if (id === 'lettering') return <span className="rg-art rg-art-type"><b>أحمد</b><i>و</i><b>سارة</b><span className="rg-type-line" /></span>;
+    if (id === 'envelope') return <span className="rg-art rg-art-env"><span className="rg-env"><span className="rg-env-flap" /><span className="rg-env-seal">أ·س</span></span></span>;
+    if (id === 'lettering') return <span className="rg-art rg-art-type"><b>أحمد</b><i>و</i><b>سارة</b></span>;
     const theme = SITE_THEMES[id];
     const src = id === 'story' ? burgundyHero : theme ? theme.hero : id === 'andalus' ? andalusHero : farhaHero;
-    return <span className="rg-art">
-        <img src={src} alt="" loading="lazy" decoding="async" width="400" height="520" />
-        {id === 'story' && <span className="rg-story-dots" aria-hidden="true"><i /><i /><i /></span>}
-    </span>;
+    return <span className="rg-art"><img src={src} alt="" loading="lazy" decoding="async" width="400" height="520" /></span>;
 }
 
 export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) => void; onStudio: () => void }) {
@@ -54,33 +46,6 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
         }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
         items.forEach((el) => io.observe(el));
         return () => io.disconnect();
-    }, []);
-
-    useEffect(() => {
-        const node = root.current;
-        if (!node) return;
-        if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const arts = Array.from(node.querySelectorAll<HTMLElement>('.rg-art'));
-        let frame = 0;
-        const paint = () => {
-            frame = 0;
-            const vh = window.innerHeight || 1;
-            for (const art of arts) {
-                const box = art.getBoundingClientRect();
-                if (box.bottom < -120 || box.top > vh + 120) continue;
-                const offset = (box.top + box.height / 2 - vh / 2) / vh;
-                art.style.setProperty('--py', (Math.max(-1, Math.min(1, offset)) * -9).toFixed(1) + 'px');
-            }
-        };
-        const onScroll = () => { if (!frame) frame = requestAnimationFrame(paint); };
-        paint();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-        return () => {
-            window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-            if (frame) cancelAnimationFrame(frame);
-        };
     }, []);
 
     return <div className="rg" dir="rtl" lang="ar" ref={root}>
@@ -126,7 +91,7 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
                 <div className="rg-mosaic">
                     {STYLES.map((style, index) => <button type="button" key={style.id} data-in className={'rg-tile' + (index === 0 ? ' is-lead' : '')} style={{ transitionDelay: (index % 3) * 70 + 'ms' }} onClick={() => onOpen(style.id)} aria-label={'افتح تصميم ' + style.name}>
                         <Art id={style.id} />
-                        <span className="rg-tile-name"><i>{String(index + 1).padStart(2, '0')}</i>{style.name}</span>
+                        <span className="rg-tile-name">{style.name}</span>
                     </button>)}
                 </div>
             </section>
