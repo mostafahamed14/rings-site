@@ -253,8 +253,8 @@
     background: linear-gradient(180deg, #F3E1BE, #DCC08D);
     clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 9px 9px 0 0;
     box-shadow: 0 3px 8px rgba(90, 64, 32, 0.14);
-    transition: transform 1.9s cubic-bezier(0.36, 0.02, 0.18, 1) 0.12s; }
-.rg-open-env.is-open .rg-open-flap { transform: rotateX(-180.5deg); }
+    transition: transform 1.65s cubic-bezier(0.34, 0.02, 0.16, 1) 0.12s, z-index 0s 1.35s; }
+.rg-open-env.is-open .rg-open-flap { transform: rotateX(-92deg); z-index: 0; }
 .rg-open-seal { position: absolute; top: 43%; left: 50%; z-index: 5; width: 34px; height: 34px; border-radius: 50%;
     display: grid; place-items: center; transform: translate(-50%, -50%);
     background: radial-gradient(circle at 34% 28%, #F1D8A2, #BE8B45 62%, #8E6229);
@@ -330,7 +330,7 @@
 @media (prefers-reduced-motion: reduce) {
     .rg-open-card, .rg-open-flap, .rg-open-seal, .rg-open-mouth { transition: none !important; animation: none !important; }
     .rg-open-env.is-open .rg-open-card { transform: translateY(-133%) rotate(-1.1deg) scale(1); }
-    .rg-open-env.is-open .rg-open-flap { z-index: 1; }
+    .rg-open-env.is-open .rg-open-flap { z-index: 0; transform: rotateX(-92deg); }
     .rg-open-card::after, .rg-open-spark { display: none; }
     .rg-word, .rg-h1, .rg-sub, .rg-cta, .rg-proof { animation: none !important; }
     .rg-ring { animation: none !important; fill-opacity: 1; stroke-opacity: 0; }
