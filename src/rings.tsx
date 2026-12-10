@@ -232,11 +232,15 @@ export function RingsLanding() {
         </main>
 
         <footer className="rg-foot">
-            <img src={lockupDark} alt="شوبك انفيتيشن" className="rg-foot-mark" />
+            <div className="rg-foot-brand">
+                <img src={markSrc} alt="" width="30" height="30" />
+                <span><b>شوبك</b><em>انفيتيشن</em></span>
+            </div>
             <p className="rg-foot-line">دعوات إلكترونية لكل مناسبة، بتوصل على لينك واحد على واتساب.</p>
-            <a className="rg-foot-wa" href={'https://wa.me/' + WA} target="_blank" rel="noreferrer">
-                <span aria-hidden="true">·</span> كلّمنا على واتساب
-            </a>
+            <div className="rg-foot-grid">
+                <div><em>التصاميم</em><span>تسع تصاميم جاهزة</span></div>
+                <div><em>المناسبات</em><span>زفاف · كتب كتاب · حنة · خطوبة</span></div>
+            </div>
             <span className="rg-foot-rule" aria-hidden="true" />
             <p className="rg-foot-copy">© ٢٠٢٦ شوبك انفيتيشن <i>·</i> كل الحقوق محفوظة</p>
         </footer>

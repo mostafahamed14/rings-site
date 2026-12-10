@@ -183,10 +183,16 @@
     border-top: 1px solid rgba(217, 179, 106, 0.22); }
 .rg-foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 140px; pointer-events: none;
     background: radial-gradient(120% 100% at 50% 0%, rgba(217, 179, 106, 0.1), transparent); }
-.rg-foot-mark { width: 156px; height: auto; opacity: 0.95; }
-.rg-foot-line { font-size: 12.5px; line-height: 1.9; color: rgba(246, 231, 206, 0.62); max-width: 270px; }
-.rg-foot-wa { color: var(--gold-2); font-size: 12.5px; text-decoration: none; padding: 8px 16px; border: 1px solid rgba(217, 179, 106, 0.4); border-radius: 999px; }
-.rg-foot-wa span { color: rgba(217, 179, 106, 0.6); margin-inline-end: 4px; }
+.rg-foot-brand { display: flex; align-items: center; gap: 9px; }
+.rg-foot-brand img { width: 30px; height: 30px; object-fit: contain; opacity: 0.95; }
+.rg-foot-brand span { display: grid; text-align: start; line-height: 1.1; }
+.rg-foot-brand b { font-family: "Aref Ruqaa", serif; font-weight: 400; font-size: 17px; color: var(--cream); }
+.rg-foot-brand em { font-style: normal; font-size: 10px; color: var(--gold-2); }
+.rg-foot-line { font-size: 12.5px; line-height: 1.9; color: rgba(246, 231, 206, 0.62); max-width: 280px; }
+.rg-foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 320px; margin-top: 4px; }
+.rg-foot-grid div { display: grid; gap: 2px; padding: 11px 12px; border: 1px solid rgba(217, 179, 106, 0.2); border-radius: 4px; text-align: start; }
+.rg-foot-grid em { font-style: normal; font-size: 9.5px; color: var(--gold-2); }
+.rg-foot-grid span { font-size: 11px; line-height: 1.6; color: rgba(246, 231, 206, 0.72); }
 .rg-foot-rule { width: 100%; max-width: 300px; height: 1px; margin: 6px 0 2px; background: linear-gradient(90deg, transparent, rgba(217, 179, 106, 0.28), transparent); }
 .rg-foot-copy { font-size: 10.5px; color: rgba(246, 231, 206, 0.42); }
 .rg-foot-copy i { font-style: normal; color: rgba(217, 179, 106, 0.5); margin: 0 4px; }
