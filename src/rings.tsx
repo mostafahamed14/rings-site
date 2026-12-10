@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
 import { ATELIER_BY_ID } from './atelier';
+import { HeroShow } from './hero';
 
 import { InvitationCard } from './invitation';
 import { SITE_THEMES } from './themes';
@@ -242,6 +243,7 @@ export function RingsLanding() {
                     <button type="button" className="rg-btn" onClick={toWork}>اختار تصميمك</button>
                     <a className="rg-quiet" href="#work">شوف الشغل</a>
                 </div>
+                <HeroShow />
                 <ul className="rg-proof">
                     <li>٢٣ تصميم</li>
                     <li>لينك واحد</li>
