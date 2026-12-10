@@ -1,0 +1,40 @@
+/* One page per design: his own tall artwork with our Arabic type sitting where
+   his type sat, then the working invitation under it in the same paper. */
+.dsg { background: var(--paper); color: var(--ink); padding-bottom: 30px; }
+.dsg-stage { position: relative; width: 100%; overflow: hidden; container-type: inline-size; background: var(--paper); }
+.dsg-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    animation: dsgBreath 24s ease-in-out infinite alternate; }
+@keyframes dsgBreath { from { transform: scale(1); } to { transform: scale(1.035); } }
+.dsg-type { position: absolute; inset: 0; }
+.dsg-type > * { position: absolute; left: 0; right: 0; margin: 0; text-align: center; line-height: 1.15; transform: translateY(-50%);
+    animation: dsgIn 1.1s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes dsgIn { from { opacity: 0; transform: translateY(calc(-50% + 10px)); } to { opacity: 1; transform: translateY(-50%); } }
+.dsg-kicker { font-family: var(--dsg-body); font-size: 3.25cqw; line-height: 1.85; letter-spacing: 0;
+    color: color-mix(in srgb, var(--ink) 74%, transparent); animation-delay: 0.1s; }
+.dsg-name { font-family: var(--dsg-display); font-size: var(--dsg-name, 16cqw); white-space: nowrap; color: var(--ink); animation-delay: 0.25s; }
+.dsg-join { font-family: var(--dsg-display); font-size: 8.4cqw; color: var(--accent); animation-delay: 0.35s; }
+.dsg-names { display: flex; align-items: center; justify-content: center; gap: 2.2cqw; white-space: nowrap;
+    font-family: var(--dsg-display); font-size: 12.6cqw; color: var(--ink); animation-delay: 0.25s; }
+.dsg-names i { font-style: normal; font-size: 6cqw; color: var(--accent); }
+.dsg-date { font-family: var(--dsg-body); font-size: 3.5cqw; color: var(--ink); animation-delay: 0.45s; }
+.dsg-venue { font-family: var(--dsg-body); font-size: 2.95cqw; line-height: 2.15;
+    color: color-mix(in srgb, var(--ink) 80%, transparent); animation-delay: 0.55s; }
+
+.dsg-body { padding: 34px 24px 0; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.dsg-eyebrow { margin: 12px 0 0; font-family: var(--dsg-display); font-size: 15px; color: var(--accent); }
+.dsg-clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 330px; }
+.dsg-clock div { border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); border-radius: 12px; padding: 9px 2px 7px; }
+.dsg-clock b { display: block; font-family: var(--dsg-display); font-size: 19px; font-weight: 400; color: var(--ink); }
+.dsg-clock span { font-size: 10px; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.dsg-place { margin: 6px 0 0; font-size: 15px; }
+.dsg-place-sub { margin: 0; font-size: 12px; color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.dsg-program { width: 100%; max-width: 330px; display: grid; gap: 6px; }
+.dsg-program p { display: flex; justify-content: space-between; margin: 0; font-size: 13.5px;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); padding-bottom: 6px; }
+.dsg-program span { font-family: var(--dsg-display); color: var(--accent); }
+.dsg-cta { margin-top: 6px; display: inline-block; padding: 12px 26px; border-radius: 999px;
+    background: var(--ink); color: var(--paper); font-size: 14px; text-decoration: none; }
+.dsg-note { margin: 4px 0 0; font-size: 11px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+    .dsg-art, .dsg-type > * { animation: none !important; }
+}

@@ -23,6 +23,7 @@ import { GuestInvitation, decodeGuest, encodeGuest } from './guest';
 import { RingsLanding } from './rings';
 import { InvitationSite } from './site';
 import { Preview } from './preview';
+import { DesignPage } from './designpage';
 import { Studio } from './studio';
 import { SITE_THEMES } from './themes';
 import zaffaSrc from './sounds/zaffa.mp3';
@@ -72,9 +73,10 @@ function Ornament() {
     </div>;
 }
 
-function readView(): 'landing' | 'studio' | 'invite' | 'preview' {
+function readView(): 'landing' | 'studio' | 'invite' | 'preview' | 'design' {
     if (typeof window === 'undefined') return 'landing';
     const hash = window.location.hash.replace(/^#/, '');
+    if (/^d\//.test(hash)) return 'design';
     if (hash.startsWith('preview')) return 'preview';
     if (hash === 'invite') return 'invite';
     return hash === 'studio' || /\/studio\/?$/.test(window.location.pathname) ? 'studio' : 'landing';
@@ -83,6 +85,8 @@ function readView(): 'landing' | 'studio' | 'invite' | 'preview' {
 function readDesign(): string {
     if (typeof window === 'undefined') return 'gold';
     const hash = window.location.hash.replace(/^#/, '');
+    const design = hash.match(/^d\/([a-z_-]+)/i);
+    if (design && design[1]) return design[1];
     const match = hash.match(/^preview\/?([a-z-]*)/i);
     if (match && match[1]) return match[1];
     return new URLSearchParams(window.location.search).get('t') || 'gold';
@@ -96,7 +100,7 @@ export function App() {
     const [mounted, setMounted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [gen, setGen] = useState(0);
-    const [view, setView] = useState<'landing' | 'studio' | 'invite' | 'preview'>(readView);
+    const [view, setView] = useState<'landing' | 'studio' | 'invite' | 'preview' | 'design'>(readView);
     const [design, setDesign] = useState<string>(readDesign);
     useEffect(() => {
         const onHash = () => { setView(readView()); setDesign(readDesign()); };
@@ -176,6 +180,7 @@ export function App() {
     );
 
     const guest = useMemo(() => guestPayloadFromUrl(), []);
+    if (view === 'design') return <DesignPage slug={design} onBack={() => { window.location.hash = ''; }} />;
     if (view === 'preview') return <Preview design={design} />;
 
     if (guest) return <GuestInvitation data={guest} />;

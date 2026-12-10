@@ -1,6 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
 import { ATELIER_BY_ID } from './atelier';
+import { DESIGNS as OWN_PAGE } from './designs';
+
+/** A design with a page of its own opens that page; the rest open the shared renderer. */
+const ownPage = (id: string) => {
+    const found = ATELIER_BY_ID[id];
+    if (!found) return null;
+    const key = found.slug.replace(/-/g, '_');
+    return OWN_PAGE[key] ? '#d/' + key : null;
+};
 import { HeroShow } from './hero';
 
 import { InvitationCard } from './invitation';
@@ -270,7 +279,7 @@ export function RingsLanding() {
                 </div>
                 <div className="rg-mosaic">
                     {GALLERY.filter((style) => family === 'all' || style.families.includes(family)).map((style) => <a key={style.id} data-in className="rg-tile"
-                        href={'#preview/' + style.id}
+                        href={ownPage(style.id) ?? '#preview/' + style.id}
                         aria-label={'شوف تمبلت ' + style.name}
                         style={{ transitionDelay: (GALLERY.indexOf(style) % 3) * 70 + 'ms' }}>
                         <Art id={style.id} />

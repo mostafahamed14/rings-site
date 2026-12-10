@@ -1,0 +1,35 @@
+/**
+ * One entry per design, read off his own tall previews: where the kicker, the
+ * names, the date and the venue sit on the page, in which face, on which paper.
+ * `tops` are fractions of the page height, taken from the preview itself, so
+ * our Arabic type lands exactly where his type sits.
+ */
+export type DesignSpec = {
+    slug: string;
+    name: string;
+    latin: string;
+    art: string;
+    w: number;
+    h: number;
+    layout: 'stacked' | 'inline';
+    font: 'ruqaa' | 'amiri';
+    scale: number;
+    nameSize?: number;
+    paper: string;
+    ink: string;
+    accent: string;
+    tops: Record<string, number>;
+};
+
+export const DESIGNS: Record<string, DesignSpec> = {
+    'white_garden': { slug: 'white_garden', name: 'جنينة بيضا', latin: 'White Garden', art: '/designs/white_garden.webp', w: 668, h: 1446, layout: 'stacked', font: 'ruqaa', scale: 1.0, nameSize: 19.6, paper: '#ebe6dc', ink: '#363b28', accent: '#5d6646', tops: { kicker: 0.376, name1: 0.531, join: 0.6075, name2: 0.681, date: 0.815, venue: 0.858 } },
+    'rose_relief': { slug: 'rose_relief', name: 'ورد محفور', latin: 'Rose Relief', art: '/designs/rose_relief.webp', w: 614, h: 1332, layout: 'inline', font: 'ruqaa', scale: 1.0, nameSize: 12.0, paper: '#e4dfd7', ink: '#332e28', accent: '#585146', tops: { kicker: 0.134, names: 0.2035, date: 0.77, venue: 0.795 } },
+    'baby_breath': { slug: 'baby_breath', name: 'نفس الطفل', latin: "Baby's Breath", art: '/designs/baby_breath.webp', w: 750, h: 1626, layout: 'stacked', font: 'amiri', scale: 1.0, nameSize: 14.3, paper: '#efede9', ink: '#3a4038', accent: '#656f61', tops: { kicker: 0.323, name1: 0.4115, join: 0.4655, name2: 0.524, date: 0.632, venue: 0.677 } },
+    'calla_lily': { slug: 'calla_lily', name: 'كالا', latin: 'Calla Lily', art: '/designs/calla_lily.webp', w: 700, h: 1528, layout: 'stacked', font: 'ruqaa', scale: 1.0, nameSize: 14.4, paper: '#e9e0d1', ink: '#524a40', accent: '#8e8270', tops: { kicker: 0.361, name1: 0.4385, join: 0.5005, name2: 0.569, date: 0.665, venue: 0.862 } },
+    'pearl': { slug: 'pearl', name: 'لؤلؤ', latin: 'Pearl', art: '/designs/pearl.webp', w: 738, h: 1622, layout: 'stacked', font: 'ruqaa', scale: 1.0, nameSize: 20.9, paper: '#faf8f4', ink: '#615c57', accent: '#aaa197', tops: { kicker: 0.319, name1: 0.4065, join: 0.476, name2: 0.5445, date: 0.6325, venue: 0.682 } },
+    'white_floral': { slug: 'white_floral', name: 'ورد أبيض', latin: 'White Floral', art: '/designs/white_floral.webp', w: 750, h: 1626, layout: 'stacked', font: 'amiri', scale: 1.0, nameSize: 14.3, paper: '#f8f5f0', ink: '#37423b', accent: '#607466', tops: { kicker: 0.329, name1: 0.4185, join: 0.473, name2: 0.532, date: 0.6415, venue: 0.681 } },
+    'florals': { slug: 'florals', name: 'كتان البرّ', latin: 'Wildflower Linen', art: '/designs/florals.webp', w: 750, h: 1626, layout: 'stacked', font: 'ruqaa', scale: 1.0, nameSize: 18.9, paper: '#f4f3ed', ink: '#4a4d38', accent: '#828762', tops: { kicker: 0.298, name1: 0.388, join: 0.462, name2: 0.5255, date: 0.605, venue: 0.681 } },
+    'swaying_flowers': { slug: 'swaying_flowers', name: 'ورد بيتمايل', latin: 'Swaying Flowers', art: '/designs/swaying_flowers.webp', w: 750, h: 1626, layout: 'stacked', font: 'ruqaa', scale: 1.0, nameSize: 20.6, paper: '#f8f4ec', ink: '#36422e', accent: '#5d7350', tops: { kicker: 0.305, name1: 0.3915, join: 0.4585, name2: 0.529, date: 0.602, venue: 0.674 } },
+};
+
+export const DESIGN_ORDER = ['white_garden', 'rose_relief', 'baby_breath', 'calla_lily', 'pearl', 'white_floral', 'florals', 'swaying_flowers'];
