@@ -430,6 +430,108 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 .li-end { margin-top: 22px; display: grid; gap: 8px; }
 .li-rsvp { text-align: center; border-radius: 4px; }
 
+/* ===========================================================================
+   10 · القاعة الكبيرة — a seated-dinner card laid like a menu
+   ========================================================================= */
+.lme { padding-bottom: 0; }
+.lme-hero { aspect-ratio: 5 / 3; }
+.lme-card { position: relative; margin: -28px 16px 0; background: var(--paper);
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); outline-offset: 4px;
+    padding: 26px 20px 30px; text-align: center; }
+.lme-kicker { font-family: var(--dsg-body); font-size: 11px; line-height: 1.95;
+    color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.lme-names { display: flex; justify-content: center; align-items: baseline; gap: 8px;
+    font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.4; margin-top: 4px; }
+.lme-names i { font-style: normal; font-size: calc(var(--nm) * 0.42); color: var(--accent); }
+.lme-date { margin-top: 4px; font-family: var(--dsg-body); font-size: 11.5px;
+    color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.lme-rule { display: flex; align-items: center; justify-content: center; margin: 15px 0 2px; }
+.lme-rule i { width: 38px; height: 1px; background: color-mix(in srgb, var(--accent) 46%, transparent); }
+.lme-sec { padding: 10px 0 2px; }
+.lme-sec h2 { font-family: var(--dsg-display); font-size: 12px; margin-bottom: 7px; }
+.lme-sec p { font-size: 12.5px; line-height: 1.95; }
+.lme-line { display: flex; align-items: baseline; gap: 8px; padding: 5px 0;
+    border-bottom: 1px dotted color-mix(in srgb, var(--accent) 40%, transparent); }
+.lme-line span { flex: 1; text-align: right; font-size: 13px; }
+.lme-line b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); font-size: 13px; }
+.lme-clock { font-size: 12.5px; line-height: 2; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+.lme-note { font-size: 10.5px !important; color: color-mix(in srgb, var(--ink) 55%, transparent) !important; }
+.lme-map { margin-top: 4px; }
+.lme-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 9px 0; text-align: right; }
+.lme-end { margin-top: 16px; display: grid; gap: 6px; justify-items: center; }
+.lme-rsvp { border-radius: 2px; padding: 12px 34px; }
+
+/* ===========================================================================
+   11 · البالروم — a full screen of curtain and chandelier, then a mosaic
+   ========================================================================= */
+.lbm-hero { height: 100svh; }
+.lbm-hero .art { object-position: 50% 22%; }
+.lbm-type { position: absolute; inset: auto 0 0; padding: 44px 22px 26px; text-align: center;
+    background: linear-gradient(180deg, transparent, var(--paper) 46%, var(--paper)); }
+.lbm-kicker { font-family: var(--dsg-body); font-size: 11px; line-height: 1.9;
+    color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.lbm-names { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-top: 4px;
+    font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.4; }
+.lbm-names i { font-style: normal; font-size: calc(var(--nm) * 0.4); color: var(--accent); }
+.lbm-date { font-family: var(--dsg-body); font-size: 11.5px; margin-top: 2px;
+    color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.lbm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.lbm-cell { background: var(--paper); padding: 16px 14px 18px; }
+.lbm-wide { grid-column: 1 / -1; }
+.lbm-cell h2 { font-family: var(--dsg-display); font-size: 11.5px; margin-bottom: 8px; }
+.lbm-cell p { font-size: 12px; line-height: 1.9; color: color-mix(in srgb, var(--ink) 84%, transparent); }
+.lbm-count { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 4px; }
+.lbm-count span { display: grid; gap: 1px; font-size: 9.5px; color: color-mix(in srgb, var(--ink) 58%, transparent); }
+.lbm-count b { font-family: var(--dsg-display); font-size: 19px; font-weight: 400; color: var(--ink); line-height: 1; }
+.lbm-prog { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.lbm-prog p { display: flex; align-items: baseline; gap: 6px; }
+.lbm-prog b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); font-size: 13px; }
+.lbm-map { margin-top: 7px; }
+.lbm-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 8px 0; }
+.lbm-rsvpcell { text-align: center; }
+.lbm-rsvpcell p { font-size: 10.5px; margin-top: 6px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.lbm-rsvp { width: 100%; max-width: 280px; border-radius: 3px; }
+
+/* ===========================================================================
+   12 · ذكرى العيلة — letterpress: a printed border, an oval print, stamps
+   ========================================================================= */
+.lhe { padding: 14px; }
+.lhe-frame { border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); outline-offset: 3px;
+    padding: 22px 16px 26px; text-align: center; }
+.lhe-kicker { font-family: var(--dsg-body); font-size: 11px; line-height: 1.9;
+    color: color-mix(in srgb, var(--ink) 68%, transparent); }
+.lhe-names { margin-top: 4px; font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.4; }
+.lhe-names i { font-style: normal; color: var(--accent); font-size: calc(var(--nm) * 0.42); padding: 0 6px; }
+.lhe-print { margin: 14px auto 0; width: 66%; aspect-ratio: 1 / 1; border-radius: 50%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), 0 0 0 6px var(--paper), 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent); }
+.lhe-print .art { object-position: 50% 50%; }
+.lhe-date { margin-top: 14px; font-family: var(--dsg-body); font-size: 11.5px;
+    color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.lhe-stamps { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.lhe-stamps span { display: grid; justify-items: center; gap: 1px; min-width: 54px; padding: 6px 4px 5px;
+    font-size: 9px; color: color-mix(in srgb, var(--ink) 60%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+    box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.lhe-stamps b { font-family: var(--dsg-display); font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.2; }
+.lhe-sec { margin-top: 16px; padding-top: 13px; text-align: right;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
+.lhe-sec h2 { display: flex; align-items: center; gap: 7px; font-family: var(--dsg-display);
+    font-size: 12px; margin-bottom: 7px; }
+.lhe-sec h2 b { display: grid; place-content: center; width: 16px; height: 16px; flex: none; border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent); font-size: 9px; font-weight: 400; }
+.lhe-sec p { font-size: 12px; line-height: 1.95; color: color-mix(in srgb, var(--ink) 84%, transparent); }
+.lhe-line { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0;
+    border-bottom: 1px dotted color-mix(in srgb, var(--accent) 36%, transparent); }
+.lhe-line b { font-family: var(--dsg-display); font-weight: 400; color: var(--accent); }
+.lhe-note { font-size: 10.5px !important; color: color-mix(in srgb, var(--ink) 55%, transparent) !important; }
+.lhe-map { margin-top: 4px; }
+.lhe-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 8px 0; }
+.lhe-end { margin-top: 18px; display: grid; gap: 6px; justify-items: center; }
+.lhe-rsvp { border-radius: 2px; padding: 12px 30px; }
+
 @media (prefers-reduced-motion: reduce) {
     .art, .sq { animation: none !important; }
     .dsg-open { display: none; }

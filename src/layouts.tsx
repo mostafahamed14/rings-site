@@ -493,9 +493,140 @@ export function Poster({ spec, onRsvp }: P) {
     </article>;
 }
 
+/* 10 · القاعة الكبيرة — a seated-dinner card: an artwork band on top, then one
+   bordered card laid like a menu, the program running on dotted leaders. */
+export function MenuCard({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lme">
+        <div className="ph lme-hero"><Art spec={spec} /></div>
+        <div className="lme-card">
+            <p className="lme-kicker">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lme-names"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lme-date">{INV.dateLine} · {INV.time}</p>
+            <div className="lme-rule" aria-hidden="true"><i /></div>
+            <section className="lme-sec">
+                <h2>البرنامج</h2>
+                {INV.program.map(([h, w]) => <p className="lme-line" key={h}><span>{w}</span><b>{h}</b></p>)}
+            </section>
+            <div className="lme-rule" aria-hidden="true"><i /></div>
+            <section className="lme-sec">
+                <h2>فاضل على الفرح</h2>
+                <p className="lme-clock">{ar(t.d)} يوم / {ar(t.h)} ساعة / {ar(t.m)} دقيقة / {ar(t.s)} ثانية</p>
+            </section>
+            <div className="lme-rule" aria-hidden="true"><i /></div>
+            <section className="lme-sec">
+                <h2>المكان</h2>
+                <p>{INV.venue}، {INV.area}</p>
+                <p className="lme-note">{INV.mapNote}</p>
+                <Map cls="lme-map" />
+            </section>
+            <div className="lme-rule" aria-hidden="true"><i /></div>
+            <section className="lme-sec">
+                <h2>حكايتنا</h2>
+                {INV.story.map((x) => <p key={x}>{x}</p>)}
+            </section>
+            <div className="lme-rule" aria-hidden="true"><i /></div>
+            <section className="lme-sec">
+                <h2>أسئلة</h2>
+                <QA cls="lme-q" />
+            </section>
+            <div className="lme-end">
+                <RSVP cls="lme-rsvp" onRsvp={onRsvp} />
+                <p className="lme-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+/* 11 · البالروم — curtain call into a mosaic: a full-screen curtain and
+   chandelier with the names low over the table, then the invitation as a grid
+   of bordered cells. */
+export function Mosaic({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lbm">
+        <section className="ph lbm-hero">
+            <Art spec={spec} />
+            <div className="lbm-type">
+                <p className="lbm-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+                <h1 className="lbm-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+                <p className="lbm-date sq d145">{INV.dateLine}</p>
+            </div>
+        </section>
+        <div className="lbm-grid">
+            <div className="lbm-cell">
+                <h2>فاضل على الفرح</h2>
+                <div className="lbm-count">
+                    {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                        .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
+                </div>
+            </div>
+            <div className="lbm-cell">
+                <h2>المكان</h2>
+                <p>{INV.venue}</p>
+                <p>{INV.area} · {INV.time}</p>
+                <Map cls="lbm-map" />
+            </div>
+            <div className="lbm-cell lbm-wide">
+                <h2>البرنامج</h2>
+                <div className="lbm-prog">
+                    {INV.program.map(([h, w]) => <p key={h}><b>{h}</b><span>{w}</span></p>)}
+                </div>
+            </div>
+            <div className="lbm-cell lbm-wide">
+                <h2>حكايتنا</h2>
+                {INV.story.map((x) => <p key={x}>{x}</p>)}
+            </div>
+            <div className="lbm-cell lbm-wide">
+                <h2>أسئلة</h2>
+                <QA cls="lbm-q" />
+            </div>
+            <div className="lbm-cell lbm-wide lbm-rsvpcell">
+                <RSVP cls="lbm-rsvp" onRsvp={onRsvp} />
+                <p>{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
+/* 12 · ذكرى العيلة — letterpress: a printed border round the whole page, the
+   artwork set as an oval print, numbered sections and stamped countdown. */
+export function Letterpress({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lhe">
+        <div className="lhe-frame">
+            <p className="lhe-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lhe-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <div className="ph lhe-print"><Art spec={spec} /></div>
+            <p className="lhe-date">{INV.dateLine} · {INV.time}</p>
+            <div className="lhe-stamps">
+                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                    .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
+            </div>
+            <section className="lhe-sec"><h2><b>١</b> المكان</h2>
+                <p>{INV.venue}، {INV.area}</p>
+                <p className="lhe-note">{INV.mapNote}</p>
+                <Map cls="lhe-map" />
+            </section>
+            <section className="lhe-sec"><h2><b>٢</b> البرنامج</h2>
+                {INV.program.map(([h, w]) => <p className="lhe-line" key={h}><b>{h}</b><span>{w}</span></p>)}
+            </section>
+            <section className="lhe-sec"><h2><b>٣</b> حكايتنا</h2>
+                {INV.story.map((x) => <p key={x}>{x}</p>)}
+            </section>
+            <section className="lhe-sec"><h2><b>٤</b> أسئلة</h2>
+                <QA cls="lhe-q" />
+            </section>
+            <div className="lhe-end">
+                <RSVP cls="lhe-rsvp" onRsvp={onRsvp} />
+                <p className="lhe-note">{INV.rsvpBy}</p>
+            </div>
+        </div>
+    </article>;
+}
+
 export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
     long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
-    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress,
 };
 
 export type { Tick };
