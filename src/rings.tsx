@@ -65,11 +65,10 @@ function Art({ id }: { id: StyleId }) {
     const src = id === 'story' ? burgundyHero : theme ? theme.hero : id === 'andalus' ? andalusHero : farhaHero;
     return <span className="rg-art">
         <img src={src} alt="" loading="lazy" decoding="async" width="400" height="520" />
-        {id === 'story' && <span className="rg-story-dots" aria-hidden="true"><i /><i /><i /></span>}
     </span>;
 }
 
-export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) => void; onStudio: () => void }) {
+export function RingsLanding({ onStudio }: { onStudio: () => void }) {
     const demoLink = '?d=' + encodeGuest({ ...DEMO, style: 'gold', phone: '201000000000', program: '٧:٣٠ استقبال · ٨:٠٠ الزفة · ٩:٠٠ العشاء', sound: 'oud' });
     const host = typeof window !== 'undefined' ? window.location.host : 'rings-site.vercel.app';
     const waLine = shareText(DEMO).split('\n')[0];
@@ -147,10 +146,10 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
                     <h2 className="rg-h2">اختار اللي يشبهك</h2>
                 </header>
                 <div className="rg-mosaic">
-                    {STYLES.map((style, index) => <button type="button" key={style.id} data-in className={'rg-tile' + (index === 0 ? ' is-lead' : '')} style={{ transitionDelay: (index % 3) * 70 + 'ms' }} onClick={() => onOpen(style.id)} aria-label={'افتح تصميم ' + style.name}>
+                    {STYLES.map((style, index) => <div key={style.id} data-in className="rg-tile" style={{ transitionDelay: (index % 3) * 70 + 'ms' }}>
                         <Art id={style.id} />
                         <span className="rg-tile-name"><i>{String(index + 1).padStart(2, '0')}</i>{style.name}</span>
-                    </button>)}
+                    </div>)}
                 </div>
             </section>
 

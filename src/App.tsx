@@ -21,11 +21,6 @@ import {
 import { InvitationCard } from './invitation';
 import { GuestInvitation, decodeGuest, encodeGuest } from './guest';
 import { RingsLanding } from './rings';
-import { FarhaGuest } from './farha';
-import { InvitationSite } from './site';
-import { DirectionInvite, isDirection } from './directions';
-import { ModelInvite, isModel } from './models';
-import { SITE_THEMES } from './themes';
 import zaffaSrc from './sounds/zaffa.mp3';
 import oudSrc from './sounds/oud.mp3';
 import musicboxSrc from './sounds/musicbox.mp3';
@@ -81,11 +76,6 @@ export function App() {
     const [mounted, setMounted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [gen, setGen] = useState(0);
-    const [previewStyle, setPreviewStyle] = useState<StyleId | null>(() => {
-        if (typeof window === 'undefined') return null;
-        const match = window.location.hash.match(/^#preview\/([a-z]+)/);
-        return match && STYLES.some((item) => item.id === match[1]) ? (match[1] as StyleId) : null;
-    });
     const [view, setView] = useState<'landing' | 'studio'>(() => {
         if (typeof window === 'undefined') return 'landing';
         const hash = window.location.hash.replace(/^#/, '');
@@ -166,23 +156,7 @@ export function App() {
     const guest = useMemo(() => guestPayloadFromUrl(), []);
     if (guest) return <GuestInvitation data={guest} />;
 
-    if (previewStyle) {
-        const demo = {
-            ...DEFAULT_INVITATION,
-            style: previewStyle,
-            phone: '201000000000',
-            program: '٧:٣٠ استقبال الضيوف · ٨:٠٠ الزفة · ٩:٠٠ العشاء',
-            sound: 'zaffa' as SoundId,
-        };
-        const customize = () => { setStyle(previewStyle); setPreviewStyle(null); setView('studio'); window.location.hash = 'studio'; window.scrollTo({ top: 0 }); };
-        if (isModel(previewStyle)) return <ModelInvite id={previewStyle} data={demo} soundSrc={SOUND_SRC.zaffa} />;
-        if (isDirection(previewStyle)) return <DirectionInvite id={previewStyle} data={demo} soundSrc={SOUND_SRC.zaffa} />;
-        if (previewStyle === 'farha') return <><FarhaGuest data={demo} soundSrc={SOUND_SRC.zaffa} /><button type="button" className="site-customize" onClick={customize}>عدّل التفاصيل على مزاجك</button></>;
-        return <InvitationSite data={demo} soundSrc={SOUND_SRC.zaffa} theme={SITE_THEMES[previewStyle]} onCustomize={customize} />;
-    }
-
     if (view === 'landing') return <RingsLanding
-        onOpen={(picked) => { setPreviewStyle(picked); window.location.hash = 'preview/' + picked; window.scrollTo({ top: 0 }); }}
         onStudio={() => { setView('studio'); window.location.hash = 'studio'; window.scrollTo({ top: 0 }); }}
     />;
 
