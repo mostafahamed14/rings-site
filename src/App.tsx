@@ -160,15 +160,18 @@ export function App() {
     if (guest) return <GuestInvitation data={guest} />;
 
     if (view === 'invite') {
-        // The flagship template, opened the way a guest opens it.
+        // The flagship template, opened the way a guest opens it. ?t=<style>
+        // opens any of the other themes through the same envelope cover.
+        const wanted = new URLSearchParams(window.location.search).get('t') || 'gold';
+        const theme = SITE_THEMES[wanted] || SITE_THEMES.gold;
         const demo = {
             ...DEFAULT_INVITATION,
-            style: 'gold' as StyleId,
+            style: theme.id as StyleId,
             phone: '',
             program: '٧:٣٠ استقبال الضيوف · ٨:٠٠ الزفة · ٩:٠٠ العشاء',
             sound: 'oud' as SoundId,
         };
-        return <InvitationSite data={demo} soundSrc={SOUND_SRC.oud} theme={SITE_THEMES.gold} gate="envelope" />;
+        return <InvitationSite data={demo} soundSrc={SOUND_SRC.oud} theme={theme} gate="envelope" />;
     }
 
     if (view === 'landing') return <RingsLanding />;
