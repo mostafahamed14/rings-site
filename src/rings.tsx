@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import { STYLES, type StyleId } from './data';
 import { SITE_THEMES } from './themes';
 import markSrc from './brand/mark.png';
-import lockupLight from './brand/lockup-light.png';
 import lockupDark from './brand/lockup-dark.png';
 import farhaHero from './photos/farha-hero.jpg';
 import burgundyHero from './photos/burgundy-hero.jpg';
@@ -119,7 +118,7 @@ export function RingsLanding({ onOpen, onStudio }: { onOpen: (style: StyleId) =>
         </main>
 
         <footer className="rg-foot">
-            <img src={lockupLight} alt="" />
+            <img src={lockupDark} alt="شوبك انفيتيشن" />
             <p>دعوات إلكترونية على لينك واحد</p>
         </footer>
     </div>;

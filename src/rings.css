@@ -87,7 +87,7 @@
 .rg-close h2 { font-family: "Aref Ruqaa", serif; font-weight: 400; font-size: 30px; line-height: 1.55; max-width: 300px; }
 .rg-close-link { color: var(--gold-2); font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(217, 179, 106, 0.5); padding-bottom: 2px; }
 .rg-foot { background: var(--dark); padding: 6px 20px 30px; text-align: center; display: grid; justify-items: center; gap: 6px; }
-.rg-foot img { width: 150px; height: auto; opacity: 0.85; }
+.rg-foot img { width: 132px; height: auto; opacity: 0.9; }
 .rg-foot p { font-size: 11px; color: rgba(246, 231, 206, 0.55); }
 
 @media (min-width: 760px) {
