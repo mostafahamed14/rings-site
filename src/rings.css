@@ -388,9 +388,12 @@ a.rg-tile:active { transform: scale(0.985); }
 }
 .hs-photo { position: relative; height: 176px; overflow: hidden; }
 .hs-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hs-photo-names { position: absolute; inset: auto 0 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-family: "Aref Ruqaa", serif; font-size: 19px; color: #fffdf8; text-shadow: 0 1px 10px rgba(40, 25, 10, 0.55); }
-.hs-photo-names i { font-style: normal; font-size: 11px; color: #f4e2bd; }
+.hs-photo-names { position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center; gap: 7px; padding: 5px 15px; border-radius: 999px;
+    background: rgba(255, 253, 247, 0.88); border: 1px solid color-mix(in srgb, var(--hs-accent) 34%, transparent);
+    box-shadow: 0 8px 20px rgba(60, 42, 26, 0.16);
+    font-family: "Aref Ruqaa", serif; font-size: 17px; color: var(--hs-ink); white-space: nowrap; }
+.hs-photo-names i { font-style: normal; font-size: 11px; color: var(--hs-accent); }
 .hs-block { padding: 12px 14px; border-bottom: 1px solid color-mix(in srgb, var(--hs-accent) 22%, transparent); }
 .hs-head { text-align: center; }
 .hs-kicker { font-size: 8.5px; color: var(--hs-accent); }
