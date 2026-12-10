@@ -216,7 +216,7 @@
 .rg-open-wa i { font-style: normal; font-size: 9.5px; color: #8A7358; }
 .rg-open-wa i em { font-style: normal; color: #2E6B4F; letter-spacing: 1.5px; }
 
-.rg-open-env { position: relative; z-index: 1; width: 100%; margin-top: 84px; aspect-ratio: 250 / 160; perspective: 780px;
+.rg-open-env { position: relative; z-index: 1; width: 100%; margin-top: 100px; aspect-ratio: 250 / 160; perspective: 780px;
     border-radius: 9px; background: linear-gradient(160deg, #F8EBD2, #E7D2A9);
     box-shadow: 0 22px 32px -22px rgba(43, 31, 20, 0.62), inset 0 0 0 1px rgba(190, 139, 69, 0.38); }
 
