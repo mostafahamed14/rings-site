@@ -18,6 +18,7 @@ import {
 import { SITE_THEMES } from './themes';
 import { encodeGuest, type GuestData } from './guest';
 import { ChoiceRow, CopyButton, TextField } from './ui';
+import { ATELIER_BY_ID } from './atelier';
 
 /** Every design built on the shared page. Blush is retired from the gallery. */
 const DESIGNS = STYLES.filter((item) => SITE_THEMES[item.id]);
@@ -137,7 +138,7 @@ export function Studio() {
                                 onClick={() => setStyle(item.id)}
                             >
                                 <span className="st-thumb">
-                                    {theme.hero ? <img src={theme.hero} alt="" loading="lazy" decoding="async" /> : <i>{invitation.groom.split(' ')[0]}</i>}
+                                    {ATELIER_BY_ID[item.id]?.art || theme.hero ? <img src={ATELIER_BY_ID[item.id]?.art || theme.hero} alt="" loading="lazy" decoding="async" /> : <i>{invitation.groom.split(' ')[0]}</i>}
                                     {item.id === 'envelope' ? <span className="site-env-stack" aria-hidden="true">
                                         <span className="site-env-note" />
                                         <span className="site-env-pocket" />

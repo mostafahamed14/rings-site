@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
+import { ATELIER_BY_ID } from './atelier';
 
 import { InvitationCard } from './invitation';
 import { SITE_THEMES } from './themes';
@@ -61,6 +62,13 @@ function RingsMark({ size = 118 }: { size?: number }) {
 }
 
 function Art({ id }: { id: StyleId }) {
+    // His own artwork for every design in the catalogue.
+    const atelier = ATELIER_BY_ID[id];
+    if (atelier) return <span className="rg-art rg-art-his">
+        <img src={atelier.art} alt="" loading="lazy" decoding="async" width="400" height="520" />
+        {atelier.video ? <span className="rg-tile-flag">فيديو مخصص</span> : null}
+        {atelier.photos ? <span className="rg-tile-flag">بصوركم</span> : null}
+    </span>;
     if (id === 'envelope') return <span className="rg-art rg-art-stone">
         <img src={farhaStone} alt="" loading="lazy" decoding="async" width="400" height="520" />
         <span className="site-env-stack" aria-hidden="true">
@@ -163,7 +171,7 @@ const GALLERY = STYLES.filter((style) => !RETIRED.includes(style.id));
 
 /** The seven families, in the order the set is built and shown. */
 const FAMILIES = ['ورد', 'أنيق', 'كلاسيك', 'حديث', 'طبيعة', 'بصوركم', 'فيديو'];
-const countOf = (family: string) => GALLERY.filter((style) => style.family === family).length;
+const countOf = (family: string) => GALLERY.filter((style) => style.families.includes(family)).length;
 
 
 export function RingsLanding() {
@@ -246,6 +254,7 @@ export function RingsLanding() {
                     <p className="rg-kicker">التصاميم</p>
                     <h2 className="rg-h2">اختار اللي يشبهك</h2>
                 </header>
+                <p className="rg-price">من <b>٥٩$</b> للدعوة الواحدة · دفعة واحدة من غير اشتراك</p>
                 <div className="rg-filters" role="group" aria-label="فلترة التصاميم بالعائلة">
                     <button type="button" className="rg-chip" data-active={family === 'all' ? 'true' : 'false'}
                         aria-pressed={family === 'all'} onClick={() => setFamily('all')}>
@@ -258,7 +267,7 @@ export function RingsLanding() {
                     </button>)}
                 </div>
                 <div className="rg-mosaic">
-                    {GALLERY.filter((style) => family === 'all' || style.family === family).map((style) => <a key={style.id} data-in className="rg-tile"
+                    {GALLERY.filter((style) => family === 'all' || style.families.includes(family)).map((style) => <a key={style.id} data-in className="rg-tile"
                         href={'#preview/' + style.id}
                         aria-label={'شوف تمبلت ' + style.name}
                         style={{ transitionDelay: (GALLERY.indexOf(style) % 3) * 70 + 'ms' }}>

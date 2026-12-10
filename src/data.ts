@@ -1,3 +1,5 @@
+import { ATELIER } from './atelier';
+
 export type StyleId = 'farha' | 'andalus' | 'gold' | 'emerald' | 'blush' | 'lettering' | 'cinema' | 'manuscript' | 'light' | 'story' | 'film' | 'envelope' | 'floral'
     | 'jasmine' | 'garden' | 'bouquet' | 'court' | 'ivory' | 'velvet' | 'sea' | 'mountain' | 'desert' | 'album' | 'clip';
 export type OccasionId = 'katb' | 'farah' | 'henna' | 'khutba';
@@ -22,31 +24,15 @@ export type Invitation = {
     questions?: GuestQuestion[];
 };
 
-export const STYLES: { id: StyleId; name: string; note: string; family: string }[] = [
-    { id: 'floral', name: 'ورد', family: 'ورد', note: 'قوس ورد، ورق وردي هادي، وحكاية بخطوات' },
-    { id: 'jasmine', name: 'ياسمين', family: 'ورد', note: 'ياسمين على حيطة عاج، وخطوط رفيعة' },
-    { id: 'garden', name: 'حديقة', family: 'ورد', note: 'جنينة بلون الطحلب وفوانيس بين الشجر' },
-    { id: 'bouquet', name: 'باقة', family: 'ورد', note: 'صورة باقة مدوّرة وورق وردي' },
-    { id: 'court', name: 'زهور الحوش', family: 'ورد', note: 'حيطة حوش بيضة وجيرانيوم في القلل' },
-    { id: 'gold', name: 'ذهبي كلاسيك', family: 'أنيق', note: 'ورق كريمي وإطار ذهبي وأركان مزخرفة' },
-    { id: 'emerald', name: 'عنّابي مخملي', family: 'أنيق', note: 'نبيتي غامق وذهبي، صفحة كاملة' },
-    { id: 'manuscript', name: 'مخطوطة مذهّبة', family: 'أنيق', note: 'ورق مذهّب وإطارات مزدوجة رفيعة' },
-    { id: 'ivory', name: 'عاج', family: 'أنيق', note: 'عاج ولؤلؤ، ومن غير أي زخرفة زيادة' },
-    { id: 'velvet', name: 'مخمل أخضر', family: 'أنيق', note: 'مخمل أخضر غامق وذهبي على الحيطة' },
-    { id: 'andalus', name: 'باب أندلسي', family: 'كلاسيك', note: 'أقواس أندلسية، ماء وزيتون، زمردي وذهب' },
-    { id: 'farha', name: 'ليلة الفرح', family: 'كلاسيك', note: 'صورة بقوس، ورق كريمي، وأحمر الشمع' },
-    { id: 'envelope', name: 'ظرف على الترابيزة', family: 'كلاسيك', note: 'ورق كرافت على ترابيزة حجر، وختم شمع أحمر' },
-    { id: 'lettering', name: 'الأسماء بس', family: 'حديث', note: 'أسماء كبيرة من غير زخرفة' },
-    { id: 'film', name: 'فيلم', family: 'حديث', note: 'أسود سينما، خطوط ذهب رفيعة وأسماء كبيرة من غير كروت' },
-    { id: 'blush', name: 'وردي حديث', family: 'حديث', note: 'وردي هادي وخطوط رفيعة ومساحة فاضية' },
-    { id: 'sea', name: 'بحر', family: 'طبيعة', note: 'بحر بلون السما، وحد الصورة موجة' },
-    { id: 'mountain', name: 'جبل', family: 'طبيعة', note: 'جبال بلون الحجر، وركن مقطوع' },
-    { id: 'desert', name: 'صحراء', family: 'طبيعة', note: 'رمل الغروب وقوس الرملة' },
-    { id: 'story', name: 'ستوري', family: 'بصوركم', note: 'بطاقات مرقّمة على ورق دافي، وصورة طويلة فوق' },
-    { id: 'album', name: 'ألبوم', family: 'بصوركم', note: 'صورة مطبوعة على الترابيزة، بإطار أبيض' },
-    { id: 'cinema', name: 'سينما', family: 'فيديو', note: 'شاشة عريضة، ستارة نبيتي وحرف ذهب' },
-    { id: 'clip', name: 'لقطة', family: 'فيديو', note: 'لقطة فيلم بلون الفحم، وشريط نحاسي' },
-];
+export const STYLES: { id: StyleId; name: string; note: string; family: string; families: string[]; price: number }[] = ATELIER.map((item) => ({
+    id: item.id as StyleId,
+    name: item.name,
+    note: item.note,
+    family: item.families[0] || '',
+    families: item.families,
+    price: item.price,
+}));
+
 
 export const OCCASIONS: { id: OccasionId; name: string; lead: string; line: string }[] = [
     { id: 'katb', name: 'كتب كتاب', lead: 'بدعوة سيادتكم لحضور حفل كتب كتاب', line: 'فرحتنا مش بتكتمل غير بوجودكم' },

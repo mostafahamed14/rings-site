@@ -356,3 +356,15 @@
 /* every design tile now opens its own template in a new tab */
 a.rg-tile { display: block; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
 a.rg-tile:active { transform: scale(0.985); }
+
+/* His own artwork is a tall phone preview, so it drifts inside the frame
+   instead of zooming: the whole design stays readable. */
+.rg-art-his { aspect-ratio: 0.58; }
+.rg-art-his img { object-position: center 42%; scale: 1; animation: none !important;
+    transition: object-position 5.5s ease; }
+.rg-tile:hover .rg-art-his img, .rg-tile:focus-visible .rg-art-his img { object-position: center 62%; }
+.rg-tile-flag { position: absolute; z-index: 4; top: 10px; inset-inline-start: 10px;
+    background: rgba(255, 252, 246, 0.92); color: var(--brown); font-size: 9px;
+    padding: 3px 7px; border-radius: 999px; }
+.rg-price { margin: -6px 0 16px; font-size: 12.5px; color: var(--brown-2, #7a6a55); }
+.rg-price b { font-family: "Aref Ruqaa", serif; font-weight: 400; font-size: 15px; color: var(--brown); }
