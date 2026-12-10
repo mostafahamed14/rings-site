@@ -104,6 +104,44 @@ function shouldIntro() {
     return true;
 }
 
+
+function Envelope() {
+    const ref = React.useRef<HTMLDivElement>(null);
+    const [open, setOpen] = React.useState(false);
+    React.useEffect(() => {
+        const el = ref.current;
+        if (!el || typeof IntersectionObserver === 'undefined') { setOpen(true); return; }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) { setOpen(true); io.disconnect(); }
+            });
+        }, { threshold: 0.4 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+    return <div className="rg-env-scene" data-in>
+        <span className="rg-env-glow" aria-hidden="true" />
+        <span className="rg-env-spark is-a" aria-hidden="true" />
+        <span className="rg-env-spark is-b" aria-hidden="true" />
+        <span className="rg-env-spark is-c" aria-hidden="true" />
+        <div className="rg-env-wa">
+            <img src={markSrc} alt="" />
+            <span><b>شوبك انفيتيشن</b><i>بعتها على واتساب · ٩:٤١ <em>✓✓</em></i></span>
+        </div>
+        <div className={'rg-env' + (open ? ' is-open' : '')} ref={ref}>
+            <div className="rg-env-card">
+                <img src={markSrc} alt="" />
+                <b>أحمد <em>و</em> سارة</b>
+                <i>١٢ فبراير ٢٠٢٧ · قاعة الماسة</i>
+                <span className="rg-env-cta">افتح الدعوة</span>
+            </div>
+            <div className="rg-env-pocket" aria-hidden="true" />
+            <div className="rg-env-flap" aria-hidden="true" />
+            <div className="rg-env-seal" aria-hidden="true"><img src={markSrc} alt="" /></div>
+        </div>
+    </div>;
+}
+
 const toWork = () => {
     const node = document.getElementById('work');
     if (node) window.scrollTo({ top: node.offsetTop - 20, behavior: 'smooth' });
@@ -245,50 +283,12 @@ export function RingsLanding() {
             <section className="rg-sec" id="share">
                 <header className="rg-head" data-in>
                     <p className="rg-kicker">المشاركة</p>
-                    <h2 className="rg-h2">الدعوة بتبعت زي أي رسالة</h2>
+                    <h2 className="rg-h2">بتوصل على واتساب</h2>
                 </header>
-                <div className="rg-share" data-in>
-                    <span className="rg-share-glow" aria-hidden="true" />
-                    <div className="rg-stage">
-                    <div className="rg-wa2">
-                        <div className="rg-wa2-bar">
-                            <img src={markSrc} alt="" />
-                            <span>شوبك انفيتيشن</span>
-                            <i aria-hidden="true" />
-                        </div>
-                        <div className="rg-wa2-pick">
-                            <span className="rg-wa2-pick-lbl">بعت لـ</span>
-                            <span className="rg-wa2-contact">
-                                <b>م</b>
-                                <span className="rg-wa2-who"><strong>منى عبد الرحمن</strong><i>+20 100 ··· ··</i></span>
-                                <svg className="rg-wa2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                            </span>
-                        </div>
-                        <div className="rg-wa2-body">
-                            <span className="rg-wa2-day">النهاردة</span>
-                            <div className="rg-wa2-msg is-me">
-                                <div className="rg-wa2-card">
-                                    <img src={markSrc} alt="" />
-                                    <span className="rg-wa2-names">أحمد <em>و</em> سارة</span>
-                                    <span className="rg-wa2-date">١٢ فبراير ٢٠٢٧ · قاعة الماسة</span>
-                                    <span className="rg-wa2-open">افتح الدعوة</span>
-                                </div>
-                                <p className="rg-wa2-cap">دعوة فرحنا 🤍</p>
-                                <span className="rg-wa2-time">٩:٤١ ✓✓</span>
-                            </div>
-                            <div className="rg-wa2-msg is-them">وصلت، جايين بإذن الله 🤍<span className="rg-wa2-time">٩:٤٣</span></div>
-                        </div>
-                    </div>
-                    <div className="rg-ticket" aria-hidden="true">
-                        <span className="rg-ticket-lbl">اللينك اللي وصل</span>
-                        <span className="rg-ticket-link">shopk.inv/ahmed-sara</span>
-                        <span className="rg-ticket-meta"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 7 6 7z" fill="currentColor" /></svg>اتفتح من غير تحميل</span>
-                    </div>
-                    </div>
-                </div>
+                <Envelope />
                 <div className="rg-share-note">
                     <span className="rg-orn" aria-hidden="true"><i /><b>◆</b><i /></span>
-                    <p>لينك واحد بس على واتساب، والضيف يفتحه على طول ويرد عليك في نفس المحادثة.</p>
+                    <p>لينك واحد على واتساب، والضيف يفتحه على طول ويرد عليك في نفس المحادثة.</p>
                 </div>
             </section>
 
