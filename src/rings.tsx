@@ -118,8 +118,8 @@ export function RingsLanding() {
     return <div className="rg" dir="rtl" lang="ar" ref={root}>
         <header className="rg-bar">
             <a className="rg-brand" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                <img src={markSrc} alt="" width="30" height="30" />
-                <span>شوبك <em>انفيتيشن</em></span>
+                <img src={markSrc} alt="" width="34" height="34" />
+                <span className="rg-brand-txt"><b>شوبك</b><em>انفيتيشن</em></span>
             </a>
             <button type="button" className="rg-btn is-sm" onClick={toWork}>اعمل دعوتك</button>
         </header>
@@ -127,9 +127,10 @@ export function RingsLanding() {
         <main id="top">
             <section className="rg-hero">
                 <div className="rg-lockup">
-                    <Rings size={124} />
+                    <Rings size={118} />
                     <p className="rg-word"><b>شوبك</b><em>انفيتيشن</em></p>
                 </div>
+                <span className="rg-orn" aria-hidden="true"><i /><s /><i /></span>
                 <h1 className="rg-h1">دعوة تفضل في الذاكرة</h1>
                 <p className="rg-sub">دعوات إلكترونية لكل مناسبة، على لينك واحد توصله على واتساب.</p>
                 <div className="rg-cta">
@@ -231,8 +232,13 @@ export function RingsLanding() {
         </main>
 
         <footer className="rg-foot">
-            <img src={lockupDark} alt="شوبك انفيتيشن" />
-            <p>دعوات إلكترونية على لينك واحد</p>
+            <img src={lockupDark} alt="شوبك انفيتيشن" className="rg-foot-mark" />
+            <p className="rg-foot-line">دعوات إلكترونية لكل مناسبة، بتوصل على لينك واحد على واتساب.</p>
+            <a className="rg-foot-wa" href={'https://wa.me/' + WA} target="_blank" rel="noreferrer">
+                <span aria-hidden="true">·</span> كلّمنا على واتساب
+            </a>
+            <span className="rg-foot-rule" aria-hidden="true" />
+            <p className="rg-foot-copy">© ٢٠٢٦ شوبك انفيتيشن <i>·</i> كل الحقوق محفوظة</p>
         </footer>
     </div>;
 }
