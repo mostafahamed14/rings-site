@@ -206,7 +206,7 @@ export function App() {
                 { label: 'في حد عنده حساسية من الأكل؟', placeholder: 'اختياري' },
             ],
         };
-        return <InvitationSite data={demo} soundSrc={SOUND_SRC.oud} theme={theme} gate="envelope" />;
+        return <InvitationSite data={demo} soundSrc={SOUND_SRC.oud} theme={theme} />;
     }
 
     if (view === 'landing') return <RingsLanding />;

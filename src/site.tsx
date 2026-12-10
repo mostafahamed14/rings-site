@@ -3,6 +3,7 @@ import { ButtonLink, Caption, FileCard } from './ui';
 import { asDate, daysLeft, formatTime, mapUrl, occasionOf } from './data';
 import type { GuestData } from './guest';
 import { EnvelopeGate } from './envelope';
+import { SiteCover } from './covers';
 
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const ar = (value: number | string) => String(value).replace(/[0-9]/g, (d) => AR[Number(d)]);
@@ -14,7 +15,7 @@ export type SiteTheme = {
     /** Picks the layout family in site.css, so designs differ in structure. */
     variant: string;
     /** Which cover the guest meets first. Shared envelope unless a design says otherwise. */
-    cover?: 'plain' | 'envelope';
+    cover?: 'plain' | 'envelope' | 'seal' | 'curtain' | 'photo';
     hero: string;
     hall: string;
     closing?: string;
@@ -46,7 +47,7 @@ function previewMode() {
 export function InvitationSite({ data, soundSrc, theme, onCustomize, gate }: { data: GuestData; soundSrc?: string; theme: SiteTheme; onCustomize?: () => void; gate?: 'plain' | 'envelope' }) {
     // One shared cover for every design unless the theme names its own, so a
     // design can grow a different opening later without touching this page.
-    const cover: 'plain' | 'envelope' = gate || theme.cover || 'envelope';
+    const cover = gate || theme.cover || 'envelope';
     const [tick, setTick] = useState(() => partsLeft(data.date, data.time));
     const [playing, setPlaying] = useState(false);
     const [entered, setEntered] = useState(() => previewMode());
@@ -179,14 +180,16 @@ export function InvitationSite({ data, soundSrc, theme, onCustomize, gate }: { d
             </button> : null}
             {!coverGone ? (cover === 'envelope'
                 ? <EnvelopeGate data={data} music={Boolean(soundSrc)} onStart={startCover} onDone={() => setCoverGone(true)} />
-                : <div className="site-gate">
+                : cover === 'plain' ? <div className="site-gate">
                     <span className="site-gate-ring" aria-hidden="true">{monogram}</span>
                     <p className="site-gate-bism">بسم الله الرحمن الرحيم</p>
                     <p className="site-gate-names"><span>{data.groom}</span><em aria-hidden="true">❦</em><span>{data.bride}</span></p>
                     <p className="site-gate-hint">{occasion.name} · {dayName} {day}</p>
                     <button type="button" className="site-gate-btn" onClick={enter}>افتح الدعوة</button>
                     <p className="site-gate-note">{soundSrc && !muted ? 'الموسيقى هتبدأ مع الدعوة' : 'الدعوة من غير موسيقى'}</p>
-                </div>) : null}
+                </div>
+                : <SiteCover kind={cover} data={data} hero={theme.hero} music={Boolean(soundSrc) && !muted}
+                    onStart={startCover} onDone={() => setCoverGone(true)} />) : null}
 
             <section className="site-hero">
                 <img className="site-hero-img" src={theme.hero} alt="" loading="eager" decoding="async" />
