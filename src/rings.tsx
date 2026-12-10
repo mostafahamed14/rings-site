@@ -76,12 +76,41 @@ function Art({ id }: { id: StyleId }) {
     </span>;
 }
 
+
+function Intro() {
+    const [gone, setGone] = React.useState(false);
+    React.useEffect(() => {
+        const timer = window.setTimeout(() => setGone(true), 2350);
+        return () => window.clearTimeout(timer);
+    }, []);
+    if (gone) return null;
+    return <div className="rg-intro" aria-hidden="true">
+        <div className="rg-intro-inner">
+            <RingsMark size={132} />
+            <p className="rg-intro-word"><b>شوبك</b><em>انفيتيشن</em></p>
+        </div>
+    </div>;
+}
+
+function shouldIntro() {
+    if (typeof window === 'undefined') return false;
+    try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+        if (window.sessionStorage.getItem('rg-intro') === '1') return false;
+        window.sessionStorage.setItem('rg-intro', '1');
+    } catch {
+        return true;
+    }
+    return true;
+}
+
 const toWork = () => {
     const node = document.getElementById('work');
     if (node) window.scrollTo({ top: node.offsetTop - 20, behavior: 'smooth' });
 };
 
 export function RingsLanding() {
+    const [intro] = React.useState(shouldIntro);
     const host = typeof window !== 'undefined' ? window.location.host : 'rings-site.vercel.app';
     const waLine = shareText(DEMO).split('\n')[0];
     const root = useRef<HTMLDivElement | null>(null);
@@ -125,6 +154,7 @@ export function RingsLanding() {
     }, []);
 
     return <div className="rg" dir="rtl" lang="ar" ref={root}>
+        {intro ? <Intro /> : null}
         <header className="rg-bar">
             <a className="rg-brand" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                 <img src={markSrc} alt="" width="34" height="34" />
