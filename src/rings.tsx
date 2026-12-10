@@ -131,10 +131,6 @@ function Envelope() {
         <span className="rg-open-spark is-a" aria-hidden="true" />
         <span className="rg-open-spark is-b" aria-hidden="true" />
         <span className="rg-open-spark is-c" aria-hidden="true" />
-        <div className="rg-open-wa">
-            <img src={markSrc} alt="" />
-            <span><b>شوبك انفيتيشن</b><i>بعتها على واتساب · ٩:٤١ <em>✓✓</em></i></span>
-        </div>
         <div className="rg-open-env" ref={ref}>
             <div className="rg-open-mouth" aria-hidden="true" />
             <div className="rg-open-card">
