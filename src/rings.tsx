@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
+import { encodeGuest } from './guest';
 import { InvitationCard } from './invitation';
 import { SITE_THEMES } from './themes';
 import markSrc from './brand/mark.png';
@@ -151,6 +152,21 @@ const toWork = () => {
     if (node) window.scrollTo({ top: node.offsetTop - 20, behavior: 'smooth' });
 };
 
+/** Every tile opens its own template in a new tab. The rebuilt families open
+ * through the envelope cover; the older styles open their own guest page. */
+const SITE_STYLES = ['gold', 'floral', 'emerald', 'andalus', 'blush', 'lettering', 'cinema', 'manuscript', 'light'];
+
+function tileHref(id: StyleId): string {
+    if (SITE_STYLES.includes(id)) return '?t=' + id + '#invite';
+    return '?d=' + encodeGuest({
+        ...DEFAULT_INVITATION,
+        style: id,
+        phone: '',
+        program: '٧:٣٠ استقبال الضيوف · ٨:٠٠ الزفة · ٩:٠٠ العشاء',
+        sound: 'oud',
+    });
+}
+
 export function RingsLanding() {
     const [intro] = React.useState(shouldIntro);
     const host = typeof window !== 'undefined' ? window.location.host : 'rings-site.vercel.app';
@@ -231,10 +247,13 @@ export function RingsLanding() {
                     <h2 className="rg-h2">اختار اللي يشبهك</h2>
                 </header>
                 <div className="rg-mosaic">
-                    {STYLES.map((style, index) => <div key={style.id} data-in className="rg-tile" style={{ transitionDelay: (index % 3) * 70 + 'ms' }}>
+                    {STYLES.map((style, index) => <a key={style.id} data-in className="rg-tile"
+                        href={'#preview/' + style.id}
+                        aria-label={'شوف تمبلت ' + style.name}
+                        style={{ transitionDelay: (index % 3) * 70 + 'ms' }}>
                         <Art id={style.id} />
                         <span className="rg-tile-name"><i>{String(index + 1).padStart(2, '0')}</i>{style.name}</span>
-                    </div>)}
+                    </a>)}
                 </div>
             </section>
 

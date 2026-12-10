@@ -333,3 +333,7 @@
     .rg-env-flap { transform: rotateX(-168deg); }
     .rg-type-line { transform: none; }
 }
+
+/* every design tile now opens its own template in a new tab */
+a.rg-tile { display: block; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+a.rg-tile:active { transform: scale(0.985); }

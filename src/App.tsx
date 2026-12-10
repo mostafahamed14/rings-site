@@ -22,6 +22,7 @@ import { InvitationCard } from './invitation';
 import { GuestInvitation, decodeGuest, encodeGuest } from './guest';
 import { RingsLanding } from './rings';
 import { InvitationSite } from './site';
+import { Preview } from './preview';
 import { SITE_THEMES } from './themes';
 import zaffaSrc from './sounds/zaffa.mp3';
 import oudSrc from './sounds/oud.mp3';
@@ -70,6 +71,22 @@ function Ornament() {
     </div>;
 }
 
+function readView(): 'landing' | 'studio' | 'invite' | 'preview' {
+    if (typeof window === 'undefined') return 'landing';
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash.startsWith('preview')) return 'preview';
+    if (hash === 'invite') return 'invite';
+    return hash === 'studio' || /\/studio\/?$/.test(window.location.pathname) ? 'studio' : 'landing';
+}
+
+function readDesign(): string {
+    if (typeof window === 'undefined') return 'gold';
+    const hash = window.location.hash.replace(/^#/, '');
+    const match = hash.match(/^preview\/?([a-z-]*)/i);
+    if (match && match[1]) return match[1];
+    return new URLSearchParams(window.location.search).get('t') || 'gold';
+}
+
 export function App() {
     const [invitation, setInvitation] = useState<Invitation>(DEFAULT_INVITATION);
     const [style, setStyle] = useState<StyleId>('farha');
@@ -78,12 +95,13 @@ export function App() {
     const [mounted, setMounted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [gen, setGen] = useState(0);
-    const [view, setView] = useState<'landing' | 'studio' | 'invite'>(() => {
-        if (typeof window === 'undefined') return 'landing';
-        const hash = window.location.hash.replace(/^#/, '');
-        if (hash === 'invite') return 'invite';
-        return hash === 'studio' || /\/studio\/?$/.test(window.location.pathname) ? 'studio' : 'landing';
-    });
+    const [view, setView] = useState<'landing' | 'studio' | 'invite' | 'preview'>(readView);
+    const [design, setDesign] = useState<string>(readDesign);
+    useEffect(() => {
+        const onHash = () => { setView(readView()); setDesign(readDesign()); };
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, []);
     const [opened, setOpened] = useState(false);
     const [phone, setPhone] = useState('');
     const [program, setProgram] = useState('٧:٣٠ استقبال الضيوف · ٨:٠٠ الزفة · ٩:٠٠ العشاء');
@@ -157,12 +175,14 @@ export function App() {
     );
 
     const guest = useMemo(() => guestPayloadFromUrl(), []);
+    if (view === 'preview') return <Preview design={design} />;
+
     if (guest) return <GuestInvitation data={guest} />;
 
     if (view === 'invite') {
         // The flagship template, opened the way a guest opens it. ?t=<style>
         // opens any of the other themes through the same envelope cover.
-        const wanted = new URLSearchParams(window.location.search).get('t') || 'gold';
+        const wanted = design;
         const theme = SITE_THEMES[wanted] || SITE_THEMES.gold;
         const demo = {
             ...DEFAULT_INVITATION,

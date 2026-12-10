@@ -35,11 +35,16 @@ function whenParts(date: string, time: string) {
     return { dayName, day };
 }
 
+/** The design preview plays the invitation itself, so it skips the cover. */
+function previewMode() {
+    try { return new URLSearchParams(window.location.search).get('pv') === '1'; } catch { return false; }
+}
+
 export function InvitationSite({ data, soundSrc, theme, onCustomize, gate = 'plain' }: { data: GuestData; soundSrc?: string; theme: SiteTheme; onCustomize?: () => void; gate?: 'plain' | 'envelope' }) {
     const [tick, setTick] = useState(() => partsLeft(data.date, data.time));
     const [playing, setPlaying] = useState(false);
-    const [entered, setEntered] = useState(false);
-    const [coverGone, setCoverGone] = useState(false);
+    const [entered, setEntered] = useState(() => previewMode());
+    const [coverGone, setCoverGone] = useState(() => previewMode());
     const [muted, setMuted] = useState(() => {
         try { return window.localStorage.getItem('shobk.muted') === '1'; } catch { return false; }
     });
