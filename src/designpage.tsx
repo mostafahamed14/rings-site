@@ -2,8 +2,7 @@ import React from 'react';
 import './layouts.css';
 import { DESIGNS } from './designs';
 import { LAYOUTS } from './layouts';
-import { OPENINGS, OpenLong, OpSeal } from './openings';
-import { MOTION } from './motion';
+import { Motion } from './motion';
 
 /** Arabic script sets heavier than the Latin it replaces, so it is trimmed a
 little to sit in the same space. */
@@ -51,10 +50,8 @@ function useArrive(slug: string) {
 export function DesignPage({ slug, onBack }: { slug: string; onBack?: () => void }) {
     const spec = DESIGNS[slug] ?? DESIGNS.white_garden;
     const Layout = LAYOUTS[spec.variant] ?? LAYOUTS.long;
-    const Opening = OPENINGS[spec.variant] ?? OpenLong;
-    const Motion = MOTION[spec.variant];
     useArrive(slug);
-    return <div className={'dsg dsg-' + spec.slug} dir="rtl" lang="ar"
+    return <div className={'dsg dsg-' + spec.slug} dir="rtl" lang="ar" data-mv={spec.variant}
         style={{
             ['--paper' as string]: spec.paper,
             ['--ink' as string]: spec.ink,
@@ -64,7 +61,7 @@ export function DesignPage({ slug, onBack }: { slug: string; onBack?: () => void
             ['--dsg-body' as string]: spec.font === 'ruqaa' ? '"Amiri", serif' : '"Almarai", sans-serif',
             ['--nm' as string]: ((spec.nameSize ?? 16) * NAME_TRIM).toFixed(2) + 'cqw',
         }}>
-        {Motion ? <Motion spec={spec} /> : <><OpSeal spec={spec} /><Opening spec={spec} /></>}
+        <Motion spec={spec} />
         <Layout spec={spec} onRsvp={onBack} />
     </div>;
 }
