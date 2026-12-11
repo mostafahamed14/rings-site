@@ -198,11 +198,14 @@
 /* 12 · حبر حديث — the artwork holds still and the specification is written
    down the page, line by line. ------------------------------------------- */
 /* the index opens on its own rule: a dark line draws across the head, right to
-   left, while the paper slides up and the specification is written below it. */
+   left, while the paper slides up and the specification is written below it.
+   The head is on screen from the first beat - on this page the scroll reveal
+   would otherwise hold the whole first screen back until it fires. */
+.dsg[data-mv="index"] .L [data-rv] { opacity: 1; transform: none; }
 .dsg[data-mv="index"] .L .lix-head { position: relative; }
 .dsg[data-mv="index"] .L .lix-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
     height: 3px; background: var(--ink); transform-origin: 100% 50%;
-    animation: mvInkRule 1.5s cubic-bezier(.3, .1, .25, 1) .1s both; }
+    animation: mvInkRule 1.35s cubic-bezier(.3, .1, .25, 1) .05s both; }
 @keyframes mvInkRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .dsg[data-mv="index"] .L .lix { animation: mvIndexPan 2.4s var(--out) both; }
 @keyframes mvIndexPan { from { background-position: 0 44px; } to { background-position: 0 0; } }

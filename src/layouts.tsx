@@ -680,8 +680,8 @@ export function IndexSheet({ spec, onRsvp }: P) {
     return <article className="L lix" style={{ backgroundImage: `url(${spec.art})` }}>
         <div className="lix-in">
             <header className="lix-head">
-                <h1 className="lix-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
-                <p className="lix-sub sq d145">{INV.kicker[0]} {INV.kicker[1]}</p>
+                <h1 className="lix-names"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+                <p className="lix-sub">{INV.kicker[0]} {INV.kicker[1]}</p>
             </header>
             <dl className="lix-list">
                 <div><dt>الموعد</dt><dd>{INV.weekday} {INV.day} {INV.month} {INV.year} · {INV.time}</dd></div>
