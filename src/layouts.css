@@ -27,6 +27,10 @@
 
 /* the opening: paper curtains part over the artwork, the congratulation line
    arrives on its own beat, then the names and date settle into place */
+/* the reply button and the guest's word travel together, without a box of
+   their own: the wrapper keeps each layout's own alignment untouched */
+.rsvp-wrap { display: contents; }
+
 /* shared furniture */
 .map { display: inline-flex; align-items: center; gap: 4px; font-family: var(--dsg-body);
     font-size: 12.5px; text-decoration: none; color: var(--accent);

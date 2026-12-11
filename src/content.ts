@@ -41,6 +41,9 @@ export const INV = {
     ] as [string, string][],
     rsvp: 'ابعت الرد على واتساب',
     rsvpBy: 'نرجو الرد قبل ١ فبراير',
+    // Set the couple's WhatsApp number here (international format, digits only)
+    // and every reply and guest message opens straight into their chat.
+    coupleWhatsapp: '',
     target: '2027-02-12T20:00:00+02:00',
 };
 

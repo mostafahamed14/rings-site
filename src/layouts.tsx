@@ -1,6 +1,7 @@
 import React from 'react';
 import type { DesignSpec } from './designs';
 import { INV, ar, useCountdown, type Tick } from './content';
+import { Wishes } from './wishes';
 
 const Map = ({ cls = '' }: { cls?: string }) => <a className={'map ' + cls} href={INV.mapUrl}
     target="_blank" rel="noreferrer">افتح الخريطة<span aria-hidden="true"> ↗</span></a>;
@@ -20,7 +21,10 @@ const Art = ({ spec, cls = '' }: { spec: DesignSpec; cls?: string }) =>
     <img className={'art ' + cls} src={spec.art} alt="" loading="eager" decoding="async" />;
 
 const RSVP = ({ cls, onRsvp }: { cls: string; onRsvp?: () => void }) =>
-    <a className={'rsvp ' + cls} href="#d/" onClick={(e) => { e.preventDefault(); onRsvp?.(); }}>{INV.rsvp}</a>;
+    <div className="rsvp-wrap">
+        <a className={'rsvp ' + cls} href="#d/" onClick={(e) => { e.preventDefault(); onRsvp?.(); }}>{INV.rsvp}</a>
+        <Wishes />
+    </div>;
 
 type P = { spec: DesignSpec; onRsvp?: () => void };
 
