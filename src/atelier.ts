@@ -19,7 +19,7 @@ export type AtelierDesign = {
 };
 
 /** One price for every design, set here and nowhere else. */
-export const INVITE_PRICE = 69;
+export const INVITE_PRICE = 59;
 
 export const ATELIER: AtelierDesign[] = [
     { slug: 'clouds', id: 'light', name: 'سُحُب', latin: 'Clouds', note: 'أسماء مكتوبة بين السحاب، وعربية عروسين ماشية في طريق بين الشجر.', families: ['طبيعة'], art: '/media/clouds.webp', price: INVITE_PRICE },
