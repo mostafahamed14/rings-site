@@ -853,20 +853,29 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
    invitation follows the road: the countdown as an odometer, then numbered
    stops strung down a dashed line.
    ========================================================================= */
-.lrd-hero { position: relative; margin: 0; height: 52svh; overflow: hidden; }
-.lrd-hero .lrd-art { object-position: 50% 30%; }
-.lrd-wash { position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, var(--paper) 0%,
-        color-mix(in srgb, var(--paper) 97%, #fff) 52%,
-        color-mix(in srgb, var(--paper) 78%, transparent) 76%,
-        color-mix(in srgb, var(--paper) 22%, transparent) 100%); }
-.lrd-head { position: absolute; inset: 0 0 auto 0; padding: 24px 22px 0; text-align: center; }
-.lrd-kicker { font-family: var(--dsg-body); font-size: 12px; line-height: 1.85; opacity: 0.76; }
+.lrd { padding-top: 4px; }
+.lrd-head { padding: 26px 22px 14px; text-align: center; }
+.lrd-head::after { content: ""; display: block; width: 58px; margin: 13px auto 0; height: 0;
+    border-top: 1.5px dashed color-mix(in srgb, var(--ink) 34%, transparent); }
+.lrd-kicker { font-family: var(--dsg-body); font-size: 12px; line-height: 1.85;
+    color: color-mix(in srgb, var(--ink) 82%, transparent); }
 .lrd-names { display: flex; align-items: baseline; justify-content: center; gap: 0.24em;
-    font-family: var(--dsg-name-face); font-size: calc(var(--nm) * 1.0); line-height: 1.4; max-width: 100%; padding: 0 4px; }
-.lrd-names i { font-family: var(--dsg-body); font-size: 0.3em; font-style: normal; opacity: 0.66; }
-.lrd-date { font-family: var(--dsg-body); font-size: 13px; line-height: 1.8; opacity: 0.84; margin-top: 2px; }
-.lrd-odo { position: relative; z-index: 2; margin: -26px 18px 0; padding: 11px 14px 9px;
+    font-family: var(--dsg-name-face); font-size: calc(var(--nm) * 1.02); line-height: 1.4; padding: 0 4px; }
+.lrd-names i { font-family: var(--dsg-body); font-size: 0.3em; font-style: normal; opacity: 0.7; }
+.lrd-date { font-family: var(--dsg-body); font-size: 13px; line-height: 1.8; margin-top: 2px;
+    color: color-mix(in srgb, var(--ink) 88%, transparent); }
+/* the printed type runs right through the painting, so the page opens on the
+   road itself: a dark band with a dashed centre line carrying the date */
+.lrd-band { position: relative; height: 78px; margin-top: 16px; display: grid; place-items: center;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #000),
+        color-mix(in srgb, var(--accent) 58%, #000)); }
+.lrd-band::before { content: ""; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(90deg,
+        color-mix(in srgb, var(--paper) 74%, transparent) 0 17px, transparent 17px 42px);
+    background-size: 100% 2px; background-position: 0 50%; background-repeat: no-repeat; }
+.lrd-band span { position: relative; font-family: var(--dsg-body); font-size: 13px; line-height: 1.5;
+    padding: 6px 15px; border-radius: 999px; background: var(--paper); color: var(--ink); }
+.lrd-odo { position: relative; z-index: 2; margin: -18px 18px 0; padding: 11px 14px 9px;
     border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); border-radius: 15px;
     background: color-mix(in srgb, var(--paper) 86%, #fff);
     box-shadow: 0 12px 26px rgba(40, 40, 26, 0.11); }
@@ -887,14 +896,28 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 .lrd-stop p { font-family: var(--dsg-body); font-size: 13.5px; line-height: 1.9; margin-bottom: 5px; }
 .lrd-line { display: flex; gap: 10px; }
 .lrd-line b { min-width: 54px; font-weight: 600; }
-.lrd-note { font-size: 12px !important; opacity: 0.66; }
-.lrd-map { margin-top: 6px; color: var(--ink); }
-.lrd-q { padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
-.lrd-q:first-of-type { border-top: 0; }
-.lrd-q summary { font-size: 13px; }
-.lov-q { padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 11%, transparent); text-align: start; }
-.lov-q:first-of-type { border-top: 0; }
-.lov-q summary { font-size: 13px; }
+.lrd-note { font-size: 12px !important; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.lrd-map { margin-top: 6px; }
+.lrd .lrd-map { color: var(--ink); padding-bottom: 2px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 32%, transparent); }
+.lrd-q, .lov-q { border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.lrd-q:first-of-type, .lov-q:first-of-type { border-top: 0; }
+.lrd-q summary, .lov-q summary { flex-direction: row; justify-content: flex-start; gap: 11px;
+    padding: 11px 0; font-size: 13.5px; color: var(--ink); }
+.lrd-q summary i, .lov-q summary i { order: -1; }
+.lrd-q summary i, .lov-q summary i { width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+    background: color-mix(in srgb, var(--paper) 60%, #fff);
+    transition: transform 0.25s ease, background 0.25s ease; }
+.lrd-q summary i::before, .lrd-q summary i::after,
+.lov-q summary i::before, .lov-q summary i::after { inset: auto; left: 50%; top: 50%;
+    width: 9px; height: 1.5px; margin: -0.75px 0 0 -4.5px;
+    background: color-mix(in srgb, var(--ink) 76%, transparent); }
+.lrd-q[open] summary i, .lov-q[open] summary i { transform: rotate(45deg);
+    background: color-mix(in srgb, var(--accent) 26%, #fff); }
+details[open].lrd-q summary i::after, details[open].lov-q summary i::after { display: block; }
+.lrd-q p, .lov-q p { padding-inline-start: 33px; font-size: 12.8px;
+    color: color-mix(in srgb, var(--ink) 90%, transparent); }
 .lrd-end { margin: 6px 20px 0; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
 .lrd-rsvp { width: 100%; text-align: center; }
 .lrd-end .lrd-note { margin-top: 8px; text-align: center; }
@@ -912,27 +935,30 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
     background: color-mix(in srgb, var(--paper) 92%, #fff);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent),
         inset 0 6px 16px rgba(58, 50, 36, 0.09); }
-.lov-slot span { font-family: var(--dsg-body); font-size: 12px; opacity: 0.55; }
+.lov-slot span { font-family: var(--dsg-body); font-size: 12px; color: color-mix(in srgb, var(--ink) 66%, transparent); }
 .lov-head { text-align: center; padding: 20px 24px 0; }
-.lov-kicker { font-family: var(--dsg-body); font-size: 12px; line-height: 1.85; opacity: 0.72; }
+.lov-kicker { font-family: var(--dsg-body); font-size: 12px; line-height: 1.85; color: color-mix(in srgb, var(--ink) 84%, transparent); }
 .lov-names { display: flex; align-items: baseline; justify-content: center; gap: 0.26em;
     font-family: var(--dsg-name-face); font-size: calc(var(--nm) * 1.12); line-height: 1.45; max-width: 100%; }
 .lov-names i { font-family: var(--dsg-body); font-size: 0.32em; font-style: normal; opacity: 0.6; }
-.lov-date { font-family: var(--dsg-body); font-size: 13px; line-height: 1.8; opacity: 0.8; margin-top: 4px; }
+.lov-date { font-family: var(--dsg-body); font-size: 13px; line-height: 1.8; margin-top: 4px;
+    color: color-mix(in srgb, var(--ink) 90%, transparent); }
 .lov-count { display: flex; justify-content: center; gap: 18px; margin: 16px 24px 0;
-    padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 13%, transparent); }
+    padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent); }
 .lov-count span { display: flex; flex-direction: column; align-items: center;
-    font-family: var(--dsg-body); font-size: 10.5px; opacity: 0.76; }
+    font-family: var(--dsg-body); font-size: 11px; color: color-mix(in srgb, var(--ink) 88%, transparent); }
 .lov-count b { font-family: var(--dsg-display); font-size: 17px; font-weight: 400; line-height: 1.4; opacity: 1; }
 .lov-sec { margin: 22px 30px 0; text-align: center; }
 .lov-sec h2 { font-family: var(--dsg-display); font-size: 15px; margin-bottom: 8px;
-    color: color-mix(in srgb, var(--accent) 40%, var(--ink)); }
+    color: color-mix(in srgb, var(--accent) 26%, var(--ink)); }
 .lov-sec p { font-family: var(--dsg-body); font-size: 13.5px; line-height: 1.95; margin-bottom: 5px; }
 .lov-line { display: flex; justify-content: center; gap: 12px; }
 .lov-line b { font-weight: 600; }
-.lov-note { font-size: 12px !important; opacity: 0.66; }
-.lov-map { margin-top: 4px; color: var(--ink); }
+.lov-note { font-size: 12px !important; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.lov-map { margin-top: 4px; }
+.lov .lov-map { color: var(--ink); padding-bottom: 2px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 32%, transparent); }
 .lov-end { margin: 24px 30px 0; text-align: center; }
 .lov-rsvp { width: 100%; text-align: center; }
 .lov-end .lov-note { margin-top: 8px; }

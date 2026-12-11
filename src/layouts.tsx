@@ -1010,15 +1010,14 @@ export function RoadTrip({ spec, onRsvp }: P) {
         ['أسئلة', <QA key="q" cls="lrd-q" />],
     ];
     return <article className="L lrd">
-        <figure className="lrd-hero">
-            <Art spec={spec} cls="lrd-art" />
-            <div className="lrd-wash" aria-hidden="true" />
-            <header className="lrd-head">
-                <p className="lrd-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
-                <h1 className="lrd-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
-                <p className="lrd-date sq d145">{INV.dateLine} · {INV.time}</p>
-            </header>
-        </figure>
+        <header className="lrd-head">
+            <p className="lrd-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lrd-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lrd-date sq d145">{INV.dateLine} · {INV.time}</p>
+        </header>
+        <div className="lrd-band" aria-hidden="true">
+            <span>{INV.dateLine}</span>
+        </div>
         <div className="lrd-odo">
             <p className="lrd-odo-lab">فاضل على المشوار</p>
             <div className="lrd-odo-row">
