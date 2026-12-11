@@ -84,7 +84,7 @@ function Layers({ spec }: { spec: DesignSpec }) {
 /** the pages that animate the artwork itself, rather than only the type */
 const ON_ART = new Set(['long', 'split', 'cards', 'ceremonial', 'bands', 'collage', 'letterpress',
     'medallion', 'spine', 'sheet', 'balcony', 'ledger', 'pullquote', 'contact', 'road', 'oval',
-    'poster', 'menu', 'mosaic', 'typefirst', 'index']);
+    'poster', 'menu', 'mosaic', 'typefirst']);
 
 export function Motion({ spec }: { spec: DesignSpec }) {
     const box = useArtBox(spec.slug);

@@ -197,6 +197,15 @@
 
 /* 12 · حبر حديث — the artwork holds still and the specification is written
    down the page, line by line. ------------------------------------------- */
+/* the index opens on its own rule: a dark line draws across the head, right to
+   left, while the paper slides up and the specification is written below it. */
+.dsg[data-mv="index"] .L .lix-head { position: relative; }
+.dsg[data-mv="index"] .L .lix-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 3px; background: var(--ink); transform-origin: 100% 50%;
+    animation: mvInkRule 1.5s cubic-bezier(.3, .1, .25, 1) .1s both; }
+@keyframes mvInkRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.dsg[data-mv="index"] .L .lix { animation: mvIndexPan 2.4s var(--out) both; }
+@keyframes mvIndexPan { from { background-position: 0 44px; } to { background-position: 0 0; } }
 .dsg[data-mv="index"] .L .lix-in { animation: mvIndexIn 2.2s var(--out) both; }
 @keyframes mvIndexIn { from { transform: translate3d(0, 26px, 0); } to { transform: none; } }
 .dsg[data-mv="index"] .L .lix-list > div { animation: mvWritten2 .8s cubic-bezier(.26, .8, .3, 1) both; }
@@ -388,7 +397,6 @@
 .dsg[data-mv="ceremonial"] .mvx-art,
 .dsg[data-mv="collage"] .mvx-art,
 .dsg[data-mv="typefirst"] .mvx-art,
-.dsg[data-mv="index"] .mvx-art,
 .dsg[data-mv="sheet"] .mvx-art,
 .dsg[data-mv="pullquote"] .mvx-art,
 .dsg[data-mv="contact"] .mvx-art,
