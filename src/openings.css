@@ -5,8 +5,8 @@
    then the page's own names and date settle), different gesture.
    ========================================================================= */
 .op { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden;
-    animation: opGone 0.01s linear 2s both; }
-@keyframes opGone { to { visibility: hidden; } }
+    animation: opGone 0.2s linear 1.9s both; }
+@keyframes opGone { to { opacity: 0; visibility: hidden; } }
 
 .op-line { position: absolute; left: 0; right: 0; margin: 0; text-align: center;
     font-family: var(--dsg-name-face); font-size: clamp(21px, 6.6vw, 30px); line-height: 1.5;
@@ -172,6 +172,23 @@
 }
 @keyframes opPosterLift { to { opacity: 0; transform: translate(-50%, -60%) rotate(0deg) scale(0.97); } }
 .op-line-poster { top: 40%; animation-delay: 0.66s; animation-duration: 0.8s; }
+
+/* 10 · فوتو بوث — three prints develop, one after another */
+.op-develop { background: var(--paper); }
+.op-develop i { position: absolute; left: 50%; top: 50%; width: 56vw; max-width: 235px; aspect-ratio: 4 / 3;
+    display: block; transform: translate(-50%, -50%) rotate(var(--r));
+    background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--paper)), var(--paper));
+    border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34); opacity: 0;
+    animation: opDevelop 0.6s ease-out var(--d1) both, opFadeOut 0.4s linear 1.34s both; }
+.op-develop i:nth-child(1) { --r: -5deg; --d1: 0.08s; margin-top: -9vh; }
+.op-develop i:nth-child(2) { --r: 3deg; --d1: 0.24s; }
+.op-develop i:nth-child(3) { --r: -2deg; --d1: 0.4s; margin-top: 9vh; }
+@keyframes opDevelop {
+    from { opacity: 0; filter: brightness(1.7); transform: translate(-50%, -50%) rotate(var(--r)) scale(0.94); }
+    to { opacity: 1; filter: none; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+}
+.op-line-develop { top: 44%; color: var(--ink); animation-delay: 0.52s; animation-duration: 0.85s; }
 
 @media (prefers-reduced-motion: reduce) {
     .op { display: none; }

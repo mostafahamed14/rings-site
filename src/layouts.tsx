@@ -954,9 +954,52 @@ export function PullQuote({ spec, onRsvp }: P) {
     </article>;
 }
 
+/* 21 · فوتو بوث — a contact sheet. The strip is the hero, the countdown sits in
+   four little frames, and every section is a line on the dark card. */
+export function Contact({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lcs">
+        <div className="ph lcs-band"><Art spec={spec} /></div>
+        <header className="lcs-head">
+            <p className="lcs-kicker sq d95">{INV.kicker[0]} {INV.kicker[1]}</p>
+            <h1 className="lcs-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lcs-date sq d145">{INV.dateLine} · {INV.time}</p>
+        </header>
+        <div className="lcs-rule" />
+        <div className="lcs-frames">
+            {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                .map(([v, u]) => <div key={u}><b>{v}</b><span>{u}</span></div>)}
+        </div>
+        <section className="lcs-sec">
+            <h2>المكان</h2>
+            <p>{INV.venue}<br />{INV.area}</p>
+            <p className="lcs-note">{INV.mapNote}</p>
+            <Map cls="lcs-map" />
+        </section>
+        <section className="lcs-sec">
+            <h2>البرنامج</h2>
+            <div className="lcs-prog">
+                {INV.program.map(([h, w]) => <p key={h}><span>{h}</span><b>{w}</b></p>)}
+            </div>
+        </section>
+        <section className="lcs-sec">
+            <h2>حكايتنا</h2>
+            {INV.story.map((x) => <p className="lcs-story" key={x}>{x}</p>)}
+        </section>
+        <section className="lcs-sec">
+            <h2>أسئلة</h2>
+            <QA cls="lcs-q" />
+        </section>
+        <div className="lcs-end">
+            <RSVP cls="lcs-rsvp" onRsvp={onRsvp} />
+            <p className="lcs-note">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
 export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
     long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
-    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine, sheet: Sheet, balcony: Balcony, ledger: Ledger, pullquote: PullQuote,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine, sheet: Sheet, balcony: Balcony, ledger: Ledger, pullquote: PullQuote, contact: Contact,
 };
 
 export type { Tick };

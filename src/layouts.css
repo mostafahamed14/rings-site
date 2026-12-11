@@ -780,6 +780,39 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 .lpq-note { font-size: 10.5px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
 .lpq-rsvp { border-radius: 999px; padding: 12px 30px; }
 
+/* ===========================================================================
+   21 · فوتو بوث — a contact sheet on the dark card
+   ========================================================================= */
+.lcs { background: var(--paper); color: var(--ink); }
+.lcs-band { aspect-ratio: 1.1 / 1; }
+.lcs-band .art { object-position: 50% 42%; }
+.lcs-head { padding: 18px 22px 0; text-align: center; }
+.lcs-kicker { font-family: var(--dsg-body); font-size: 10.5px; line-height: 1.9;
+    color: color-mix(in srgb, var(--accent) 88%, transparent); }
+.lcs-names { margin-top: 6px; display: flex; justify-content: center; align-items: baseline; gap: 8px;
+    font-family: var(--dsg-name-face); font-size: var(--nm); line-height: 1.42; color: var(--ink); }
+.lcs-names i { font-style: normal; font-size: calc(var(--nm) * 0.4); color: var(--accent); }
+.lcs-date { margin-top: 4px; font-family: var(--dsg-body); font-size: 11.5px;
+    color: color-mix(in srgb, var(--ink) 74%, transparent); }
+.lcs-rule { height: 1px; margin: 16px 22px 0; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.lcs-frames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 15px 22px 0; }
+.lcs-frames div { border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    padding: 8px 2px 6px; display: grid; justify-items: center; gap: 2px;
+    background: color-mix(in srgb, #fff 5%, transparent); }
+.lcs-frames b { font-family: var(--dsg-display); font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.1; }
+.lcs-frames span { font-size: 9px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.lcs-sec { padding: 20px 22px 0; }
+.lcs-sec h2 { font-family: var(--dsg-display); font-size: 11.5px; color: var(--accent); margin-bottom: 7px; }
+.lcs-sec p { font-size: 12.5px; line-height: 1.95; color: color-mix(in srgb, var(--ink) 88%, transparent); }
+.lcs-note { font-size: 10.5px; line-height: 1.8; color: color-mix(in srgb, var(--ink) 52%, transparent); margin-top: 4px; }
+.lcs-prog p { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0;
+    border-bottom: 1px dotted color-mix(in srgb, var(--accent) 28%, transparent); }
+.lcs-prog span { font-family: var(--dsg-display); color: var(--accent); }
+.lcs-story { margin-top: 6px !important; }
+.lcs-q { border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); padding: 8px 0; color: var(--ink); }
+.lcs-end { padding: 22px 22px 0; text-align: center; display: grid; gap: 7px; justify-items: center; }
+.lcs-rsvp { background: var(--ink); color: var(--paper); border-radius: 2px; padding: 13px 34px; }
+
 @media (prefers-reduced-motion: reduce) {
     .art, .sq { animation: none !important; }
 }

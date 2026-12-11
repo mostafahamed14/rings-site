@@ -86,6 +86,14 @@ export function OpenPoster({ }: O) {
     </div>;
 }
 
+/** فوتو بوث — three prints develop onto the dark card one after another. */
+export function OpenContact({ }: O) {
+    return <div className="op op-develop" aria-hidden="true">
+        <i /><i /><i />
+        <Line cls="op-line-develop" />
+    </div>;
+}
+
 export const OPENINGS: Record<string, React.FC<O>> = {
     long: OpenLong,
     split: OpenSplit,
@@ -96,4 +104,5 @@ export const OPENINGS: Record<string, React.FC<O>> = {
     bands: OpenBands,
     collage: OpenCollage,
     poster: OpenPoster,
+    contact: OpenContact,
 };
