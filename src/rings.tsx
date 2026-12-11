@@ -241,10 +241,6 @@ export function RingsLanding() {
 
         <main id="top">
             <section className="rg-hero">
-                <div className="rg-lockup">
-                    <RingsMark size={118} />
-                    <p className="rg-word"><b>شوبك</b><em>انفيتيشن</em></p>
-                </div>
                 <span className="rg-orn" aria-hidden="true"><i /><s /><i /></span>
                 <h1 className="rg-h1">دعوة تفضل في الذاكرة</h1>
                 <p className="rg-sub">دعوات إلكترونية لكل مناسبة، على لينك واحد توصله على واتساب.</p>
@@ -252,12 +248,12 @@ export function RingsLanding() {
                     <button type="button" className="rg-btn" onClick={toWork}>اختار تصميمك</button>
                     <a className="rg-quiet" href="#work">شوف الشغل</a>
                 </div>
-                <HeroShow />
                 <ul className="rg-proof">
                     <li>٢٣ تصميم</li>
                     <li>لينك واحد</li>
                     <li>رد بلمسة</li>
                 </ul>
+                <HeroShow />
             </section>
 
             <section className="rg-sec" id="work">
@@ -324,7 +320,7 @@ export function RingsLanding() {
                                     <b>٩:٤١</b>
                                 </div>
                                 <div className="rg-phone-page">
-                                    <InvitationCard invitation={DEMO} style="gold" />
+                                    <iframe src="/#d/white_garden" title="دعوة حقيقية" loading="lazy" />
                                 </div>
                                 <span className="rg-phone-home" aria-hidden="true" />
                             </div>
