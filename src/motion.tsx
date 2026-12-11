@@ -27,7 +27,7 @@ function useArtBox(slug: string) {
         const root = document.querySelector('.dsg') as HTMLElement | null;
         if (!root) return;
         const measure = () => {
-            const art = root.querySelector('.art') as HTMLElement | null;
+            const art = (root.querySelector('.art') || root.querySelector('.L')) as HTMLElement | null;
             if (!art) { setBox(null); return; }
             const r = art.getBoundingClientRect();
             const parent = art.parentElement;
@@ -84,7 +84,7 @@ function Layers({ spec }: { spec: DesignSpec }) {
 /** the pages that animate the artwork itself, rather than only the type */
 const ON_ART = new Set(['long', 'split', 'cards', 'ceremonial', 'bands', 'collage', 'letterpress',
     'medallion', 'spine', 'sheet', 'balcony', 'ledger', 'pullquote', 'contact', 'road', 'oval',
-    'poster', 'menu', 'mosaic']);
+    'poster', 'menu', 'mosaic', 'typefirst', 'index']);
 
 export function Motion({ spec }: { spec: DesignSpec }) {
     const box = useArtBox(spec.slug);

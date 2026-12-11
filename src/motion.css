@@ -72,10 +72,10 @@
 @keyframes mvPlaceShadow { from { opacity: 1; } to { opacity: 0; } }
 
 /* 3 · نفس الطفل — the print is laid down at a slight angle and straightens. -- */
-.dsg[data-mv="cards"] .mvx { transform-origin: 50% 88%; animation: mvLay2 1.15s var(--sp) both; }
+.dsg[data-mv="cards"] .mvx-art { transform-origin: 50% 88%; animation: mvLay2 1.3s var(--sp) both; }
 @keyframes mvLay2 {
-    from { opacity: 0; transform: translate3d(0, -7%, 0) rotate(-1.9deg) scale(.965); }
-    55% { opacity: 1; }
+    from { opacity: 0; transform: translate3d(0, -9%, 0) rotate(-2.1deg) scale(.96); }
+    45% { opacity: 1; }
     to { opacity: 1; transform: none; }
 }
 
@@ -98,7 +98,7 @@
 
 /* 5 · لؤلؤ — the print band rises into place and gold foil is drawn through the
    names once, settling into ink. ------------------------------------------ */
-.dsg[data-mv="magazine"] .L .lg-strip { animation: mvBandRise 1.25s var(--out) both; }
+.dsg[data-mv="magazine"] .mvx-art { animation: mvBandRise 1.35s var(--out) both; }
 @keyframes mvBandRise {
     from { opacity: 0; transform: translate3d(0, 15%, 0) scale(1.08); }
     22% { opacity: 1; }
@@ -142,16 +142,16 @@
 
 /* 7 · كتان البرّ — the linen unrolls: the sheet comes down from its top edge
    with the roll's shadow travelling ahead of it. --------------------------- */
-.dsg[data-mv="bands"] .mvx { animation: mvUnroll 1.45s cubic-bezier(.42, .06, .28, 1) both; }
+.dsg[data-mv="bands"] .mvx-art { animation: mvUnroll 1.5s cubic-bezier(.42, .06, .28, 1) both; }
 @keyframes mvUnroll {
-    from { clip-path: inset(0 0 100% 0); }
-    to { clip-path: inset(0 0 0 0); }
+    from { transform: translate3d(0, -101%, 0); }
+    to { transform: translate3d(0, 0, 0); }
 }
 .dsg[data-mv="bands"] .mvx-gloss {
     inset: 0 0 auto 0; height: 30%;
     background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .2) 76%, rgba(0, 0, 0, .34));
     transform-origin: 50% 0%;
-    animation: mvRollShadow 1.45s cubic-bezier(.42, .06, .28, 1) both;
+    animation: mvRollShadow 1.5s cubic-bezier(.42, .06, .28, 1) both;
 }
 @keyframes mvRollShadow {
     from { transform: translate3d(0, 0, 0); opacity: .9; }
@@ -197,20 +197,20 @@
 
 /* 12 · حبر حديث — the artwork holds still and the specification is written
    down the page, line by line. ------------------------------------------- */
-.dsg[data-mv="index"] .L .lix-list > div { animation: mvWritten2 .5s cubic-bezier(.26, .8, .3, 1) both; }
-.dsg[data-mv="index"] .L .lix-list > div:nth-child(1) { animation-delay: .55s; }
-.dsg[data-mv="index"] .L .lix-list > div:nth-child(2) { animation-delay: .66s; }
-.dsg[data-mv="index"] .L .lix-list > div:nth-child(3) { animation-delay: .77s; }
-.dsg[data-mv="index"] .L .lix-list > div:nth-child(4) { animation-delay: .88s; }
-.dsg[data-mv="index"] .L .lix-list > div:nth-child(5) { animation-delay: .99s; }
-.dsg[data-mv="index"] .L .lix-list > div:nth-child(6) { animation-delay: 1.1s; }
+.dsg[data-mv="index"] .L .lix-list > div { animation: mvWritten2 .62s cubic-bezier(.26, .8, .3, 1) both; }
+.dsg[data-mv="index"] .L .lix-list > div:nth-child(1) { animation-delay: .5s; }
+.dsg[data-mv="index"] .L .lix-list > div:nth-child(2) { animation-delay: .68s; }
+.dsg[data-mv="index"] .L .lix-list > div:nth-child(3) { animation-delay: .86s; }
+.dsg[data-mv="index"] .L .lix-list > div:nth-child(4) { animation-delay: 1.04s; }
+.dsg[data-mv="index"] .L .lix-list > div:nth-child(5) { animation-delay: 1.22s; }
+.dsg[data-mv="index"] .L .lix-list > div:nth-child(6) { animation-delay: 1.4s; }
 @keyframes mvWritten2 { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
 
 /* 13 · بسيط — the whole cover comes forward off the page in depth, its shadow
    opening under it as it arrives. ---------------------------------------- */
 .dsg[data-mv="spine"] .mvx-art { animation: mvForward 1.3s cubic-bezier(.22, .8, .26, 1) both; }
 @keyframes mvForward {
-    from { transform: rotateY(-9deg) scale(.93); opacity: .15; }
+    from { transform: rotateY(-15deg) scale(.9); opacity: .1; }
     40% { opacity: 1; }
     to { transform: rotateY(0deg) scale(1); opacity: 1; }
 }
@@ -332,7 +332,7 @@
    under it. -------------------------------------------------------------- */
 .dsg[data-mv="poster"] .mvx-art { animation: mvDrop 1.15s cubic-bezier(.34, 1.26, .5, 1) both; }
 @keyframes mvDrop {
-    from { transform: translate3d(0, -13%, 0) scale(1.03); opacity: 0; }
+    from { transform: translate3d(0, -22%, 0) scale(1.06); opacity: 0; }
     28% { opacity: 1; }
     to { transform: none; opacity: 1; }
 }
@@ -377,3 +377,20 @@
 /* the one gesture that is shared, because it belongs to the page and not to the
    opening: every artwork fades up under whatever its own mechanic is. */
 @keyframes mvFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------------------------------------------------------------------------
+   A settle under the light and the type. The pages whose gesture is light or
+   written type still let the artwork breathe out of a slight zoom, so the
+   opening reads as one continuous move rather than a cut.
+--------------------------------------------------------------------------- */
+.dsg[data-mv="ceremonial"] .mvx-art,
+.dsg[data-mv="collage"] .mvx-art,
+.dsg[data-mv="typefirst"] .mvx-art,
+.dsg[data-mv="index"] .mvx-art,
+.dsg[data-mv="sheet"] .mvx-art,
+.dsg[data-mv="pullquote"] .mvx-art,
+.dsg[data-mv="contact"] .mvx-art,
+.dsg[data-mv="oval"] .mvx-art {
+    animation: mvSettleAll 1.6s var(--out) both;
+}
+@keyframes mvSettleAll { from { transform: scale(1.075); } to { transform: scale(1); } }
