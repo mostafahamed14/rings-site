@@ -65,6 +65,7 @@ export function OpenArch({ }: O) {
 /** الأشرطة — five bands unroll across the screen, then pull apart. */
 export function OpenBands({ }: O) {
     return <div className="op op-bands" aria-hidden="true">
+        <span className="op-band-veil" />
         {[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ ['--i' as string]: i }} />)}
         <Line cls="op-line-bands" />
     </div>;
