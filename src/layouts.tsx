@@ -466,8 +466,8 @@ export function Poster({ spec, onRsvp }: P) {
             <section className="li-sec">
                 <h2>فاضل على الفرح</h2>
                 <ul className="li-list">
-                    {([['يوم', t.d], ['ساعة', t.h], ['دقيقة', t.m], ['ثانية', t.s]] as [string, number][])
-                        .map(([u, v]) => <li key={u}><span>{u}</span><b>{ar(v)}</b></li>)}
+                    {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
+                        .map(([v, u]) => <li key={u}><span>{u}</span><b>{v}</b></li>)}
                 </ul>
             </section>
             <section className="li-sec">
