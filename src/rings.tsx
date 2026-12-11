@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { DEFAULT_INVITATION, STYLES, shareText, type Invitation, type StyleId } from './data';
-import { ATELIER_BY_ID } from './atelier';
+import { ATELIER_BY_ID, INVITE_PRICE } from './atelier';
 import { DESIGNS as OWN_PAGE } from './designs';
 
 /** A design with a page of its own opens that page; the rest open the shared renderer. */

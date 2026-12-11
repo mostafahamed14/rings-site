@@ -997,9 +997,95 @@ export function Contact({ spec, onRsvp }: P) {
     </article>;
 }
 
+
+/* 22 · مشوار العروسين — the painting takes the whole top of the page and the
+   invitation follows it down the road: numbered stops strung along a dashed
+   line, the date read as an odometer, the map as the last turn-off. */
+export function RoadTrip({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    const stops: [string, React.ReactNode][] = [
+        ['المكان', <div key="p"><p>{INV.venue}<br />{INV.area}</p><p className="lrd-note">{INV.mapNote}</p><Map cls="lrd-map" /></div>],
+        ['البرنامج', <div key="g">{INV.program.map(([h, w]) => <p className="lrd-line" key={h}><b>{h}</b><span>{w}</span></p>)}</div>],
+        ['حكايتنا', <div key="s">{INV.story.map((x) => <p key={x}>{x}</p>)}</div>],
+        ['أسئلة', <QA key="q" cls="lrd-q" />],
+    ];
+    return <article className="L lrd">
+        <figure className="lrd-hero">
+            <Art spec={spec} cls="lrd-art" />
+            <div className="lrd-wash" aria-hidden="true" />
+            <header className="lrd-head">
+                <p className="lrd-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+                <h1 className="lrd-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+                <p className="lrd-date sq d145">{INV.dateLine} · {INV.time}</p>
+            </header>
+        </figure>
+        <div className="lrd-odo">
+            <p className="lrd-odo-lab">فاضل على المشوار</p>
+            <div className="lrd-odo-row">
+                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                    .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
+            </div>
+        </div>
+        <div className="lrd-road">
+            {stops.map(([title, body], i) => <section className="lrd-stop" key={title}>
+                <h2><em>{ar(i + 1)}</em>{title}</h2>
+                {body}
+            </section>)}
+        </div>
+        <div className="lrd-end">
+            <RSVP cls="lrd-rsvp" onRsvp={onRsvp} />
+            <p className="lrd-note">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
+/* 23 · زهرة بارزة — one embossed frame holds the page. The oval is the couple's
+   own picture slot, the names sit under the frame, and everything below runs
+   centred in a single narrow column. */
+export function OvalFrame({ spec, onRsvp }: P) {
+    const t = useCountdown();
+    return <article className="L lov">
+        <div className="lov-frame">
+            <Art spec={spec} cls="lov-art" />
+            <div className="lov-slot"><span>صورتكم هنا</span></div>
+        </div>
+        <header className="lov-head">
+            <p className="lov-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
+            <h1 className="lov-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
+            <p className="lov-date sq d145">{INV.dateLine} · {INV.time}</p>
+        </header>
+        <div className="lov-count">
+            {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
+        </div>
+        <section className="lov-sec">
+            <h2>المكان</h2>
+            <p>{INV.venue}<br />{INV.area}</p>
+            <p className="lov-note">{INV.mapNote}</p>
+            <Map cls="lov-map" />
+        </section>
+        <section className="lov-sec">
+            <h2>البرنامج</h2>
+            {INV.program.map(([h, w]) => <p className="lov-line" key={h}><b>{h}</b><span>{w}</span></p>)}
+        </section>
+        <section className="lov-sec">
+            <h2>حكايتنا</h2>
+            {INV.story.map((x) => <p key={x}>{x}</p>)}
+        </section>
+        <section className="lov-sec">
+            <h2>أسئلة</h2>
+            <QA cls="lov-q" />
+        </section>
+        <div className="lov-end">
+            <RSVP cls="lov-rsvp" onRsvp={onRsvp} />
+            <p className="lov-note">{INV.rsvpBy}</p>
+        </div>
+    </article>;
+}
+
 export const LAYOUTS: Record<string, (p: P) => React.JSX.Element> = {
     long: LongPanel, split: SplitRail, cards: CardsDeck, ceremonial: Ceremonial,
-    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine, sheet: Sheet, balcony: Balcony, ledger: Ledger, pullquote: PullQuote, contact: Contact,
+    magazine: Magazine, arch: Arch, bands: Bands, collage: Collage, poster: Poster, menu: MenuCard, mosaic: Mosaic, letterpress: Letterpress, typefirst: TypeFirst, index: IndexSheet, medallion: Medallion, spine: Spine, sheet: Sheet, balcony: Balcony, ledger: Ledger, pullquote: PullQuote, contact: Contact, road: RoadTrip, oval: OvalFrame,
 };
 
 export type { Tick };
