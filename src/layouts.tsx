@@ -80,6 +80,7 @@ export function SplitRail({ spec, onRsvp }: P) {
     const t = useCountdown();
     return <article className="L ls">
         <aside className="ph ls-photo">
+            <Art spec={spec} />
             <span className="ls-slot"><i /><b>صورتكم هنا</b><i /></span>
             <span className="ls-rail">{INV.weekday} · {INV.day} · {INV.month}</span>
         </aside>
@@ -1020,6 +1021,7 @@ export function RoadTrip({ spec, onRsvp }: P) {
             <h1 className="lrd-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
             <p className="lrd-date sq d145">{INV.dateLine} · {INV.time}</p>
         </header>
+        <figure className="ph lrd-photo"><Art spec={spec} /></figure>
         <div className="lrd-band" aria-hidden="true">
             <span>{INV.dateLine}</span>
         </div>

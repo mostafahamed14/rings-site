@@ -52,7 +52,7 @@
 .dsg[data-mv="split"] .mvx { animation: mvPlace 1.35s cubic-bezier(.24, .82, .28, 1) both; }
 .dsg[data-mv="split"] .mvx-art { animation: mvPlaceArt 1.35s cubic-bezier(.24, .82, .28, 1) both; }
 @keyframes mvPlace {
-    from { opacity: 0; transform: translate3d(26%, 0, 0); }
+    from { opacity: 0; transform: translate3d(42%, 0, 0); }
     25% { opacity: 1; }
     to { opacity: 1; transform: none; }
 }
@@ -60,7 +60,7 @@
 /* the two columns arrive from opposite edges and meet on the seam */
 .dsg[data-mv="split"] .L .ls-col { animation: mvColIn 1.3s cubic-bezier(.24, .82, .28, 1) both; }
 @keyframes mvColIn {
-    from { opacity: 0; transform: translate3d(-22%, 0, 0); }
+    from { opacity: 0; transform: translate3d(-38%, 0, 0); }
     30% { opacity: 1; }
     to { opacity: 1; transform: none; }
 }
@@ -96,7 +96,14 @@
     to { transform: translate3d(72%, 0, 0) skewX(-9deg); opacity: 0; }
 }
 
-/* 5 · لؤلؤ — gold foil is drawn through the names once and settles into ink. */
+/* 5 · لؤلؤ — the print band rises into place and gold foil is drawn through the
+   names once, settling into ink. ------------------------------------------ */
+.dsg[data-mv="magazine"] .L .lg-strip { animation: mvBandRise 1.25s var(--out) both; }
+@keyframes mvBandRise {
+    from { opacity: 0; transform: translate3d(0, 15%, 0) scale(1.08); }
+    22% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+}
 .dsg[data-mv="magazine"] .L h1 span {
     background-image:
         linear-gradient(100deg, transparent 0 41%, rgba(255, 244, 206, .98) 48%,
@@ -107,7 +114,7 @@
     background-position: 150% 0, 0 0;
     -webkit-background-clip: text; background-clip: text;
     color: transparent; -webkit-text-fill-color: transparent;
-    animation: mvFoil 1.15s cubic-bezier(.36, .22, .24, 1) 1.2s both;
+    animation: mvFoil 1.2s cubic-bezier(.36, .22, .24, 1) .75s both;
 }
 @keyframes mvFoil {
     from { background-position: 150% 0, 0 0; }
@@ -115,7 +122,10 @@
 }
 
 /* 6 · ورد أبيض — the names are written by a mask that follows the letterforms:
-   the ink runs through the glyphs themselves, right to left. --------------- */
+   the ink runs through the glyphs themselves, right to left, while the arch
+   settles out of a slight zoom. ------------------------------------------ */
+.dsg[data-mv="arch"] .L .la-arch { animation: mvArch 1.4s var(--out) both; }
+@keyframes mvArch { from { transform: scale(1.07); } to { transform: scale(1); } }
 .dsg[data-mv="arch"] .L h1 span {
     background-image: linear-gradient(270deg, var(--ink) 0 50%, transparent 50% 100%);
     background-size: 220% 100%;
@@ -123,7 +133,7 @@
     background-position: 120% 0;
     -webkit-background-clip: text; background-clip: text;
     color: transparent; -webkit-text-fill-color: transparent;
-    animation: mvWritten 1.1s cubic-bezier(.42, .12, .3, 1) 1.15s both;
+    animation: mvWritten 1.05s cubic-bezier(.42, .12, .3, 1) .45s both;
 }
 @keyframes mvWritten {
     from { background-position: 120% 0; }

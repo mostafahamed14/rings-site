@@ -101,7 +101,7 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 2px 0 0;
 .ls-photo { position: relative; height: auto; aspect-ratio: 4 / 3.15; display: grid; place-items: center;
     background: color-mix(in srgb, var(--accent) 9%, var(--paper));
     border-radius: 0 0 44% 44% / 0 0 10% 10%; margin-bottom: 6px; }
-.ls-photo .art { object-position: 50% 0%; }
+.ls-photo > .art { position: absolute; inset: 0; object-position: 50% 0%; }
 .ls-rail { position: absolute; right: 16px; left: auto; bottom: 16px; writing-mode: horizontal-tb;
     color: color-mix(in srgb, var(--ink) 52%, transparent); font-family: var(--dsg-body); font-size: 10.5px;
     font-family: var(--dsg-display); font-size: 11.5px; color: var(--paper);
@@ -889,6 +889,10 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 2px 0 0;
     color: color-mix(in srgb, var(--ink) 88%, transparent); }
 /* the printed type runs right through the painting, so the page opens on the
    road itself: a dark band with a dashed centre line carrying the date */
+/* the painting sits under the type as a clean full-width print: no frame, no
+   ornament, just the artwork and a hairline under it */
+.lrd-photo { height: 268px; margin: 16px 0 0; }
+.lrd-photo .art { object-position: 50% 42%; }
 .lrd-band { position: relative; height: 78px; margin-top: 16px; display: grid; place-items: center;
     background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #000),
         color-mix(in srgb, var(--accent) 58%, #000)); }
