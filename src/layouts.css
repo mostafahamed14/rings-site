@@ -93,7 +93,8 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
     background: color-mix(in srgb, var(--accent) 9%, var(--paper));
     border-radius: 0 0 44% 44% / 0 0 10% 10%; margin-bottom: 6px; }
 .ls-photo .art { object-position: 50% 0%; }
-.ls-rail { position: absolute; right: 14px; left: auto; bottom: 14px; writing-mode: horizontal-tb;
+.ls-rail { position: absolute; right: 16px; left: auto; bottom: 16px; writing-mode: horizontal-tb;
+    color: color-mix(in srgb, var(--ink) 52%, transparent); font-family: var(--dsg-body); font-size: 10.5px;
     font-family: var(--dsg-display); font-size: 11.5px; color: var(--paper);
     text-shadow: 0 1px 6px rgba(20, 16, 10, 0.45); }
 .ls-col { padding: 26px 18px 0 14px; }
