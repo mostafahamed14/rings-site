@@ -1,0 +1,12 @@
+.flip { display: inline-flex; direction: ltr; unicode-bidi: isolate; }
+.fl { position: relative; display: inline-block; perspective: 260px;
+    font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; min-width: .6em; text-align: center; }
+.fl b { display: block; font-weight: inherit; }
+.fl-out { position: absolute; inset: 0; display: block; font-style: normal;
+    transform-origin: 50% 100%; backface-visibility: hidden; color: inherit;
+    animation: flTurn .28s cubic-bezier(.45, .05, .55, .95) both; }
+@keyframes flTurn {
+    0% { transform: rotateX(0deg); opacity: 1; }
+    100% { transform: rotateX(-94deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fl-out { display: none; } }

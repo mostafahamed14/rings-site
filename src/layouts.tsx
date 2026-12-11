@@ -1,6 +1,7 @@
 import React from 'react';
 import type { DesignSpec } from './designs';
 import { INV, ar, useCountdown, type Tick } from './content';
+import { Flip } from './flip';
 import { Wishes } from './wishes';
 
 const Map = ({ cls = '' }: { cls?: string }) => <a className={'map ' + cls} href={INV.mapUrl}
@@ -44,7 +45,7 @@ export function LongPanel({ spec, onRsvp }: P) {
             <section className="lw-field">
                 <h2>فاضل على الفرح</h2>
                 <p className="lw-clock">
-                    <b>{ar(t.d)}</b> يوم · <b>{ar(t.h)}</b> ساعة · <b>{ar(t.m)}</b> دقيقة · <b>{ar(t.s)}</b> ثانية
+                    <b>{<Flip n={t.d} />}</b> يوم · <b>{<Flip n={t.h} />}</b> ساعة · <b>{<Flip n={t.m} />}</b> دقيقة · <b>{<Flip n={t.s} />}</b> ثانية
                 </p>
             </section>
             <section className="lw-field">
@@ -90,7 +91,7 @@ export function SplitRail({ spec, onRsvp }: P) {
             <div className="ls-block">
                 <div className="ls-date"><b>{INV.day}</b><span>{INV.month} {INV.year}</span><span>{INV.time}</span></div>
                 <div className="ls-clock">
-                    {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                    {[[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']].map(([v, u]) =>
                         <div key={u}><b>{v}</b><span>{u}</span></div>)}
                 </div>
             </div>
@@ -133,13 +134,13 @@ export function CardsDeck({ spec, onRsvp }: P) {
                 <p className="lc-date">{INV.dateLine}</p>
             </div>
             <div className="lc-card lc-pill">
-                <div><b>{ar(t.d)}</b><span>يوم</span></div>
+                <div><b>{<Flip n={t.d} />}</b><span>يوم</span></div>
                 <em />
-                <div><b>{ar(t.h)}</b><span>ساعة</span></div>
+                <div><b>{<Flip n={t.h} />}</b><span>ساعة</span></div>
                 <em />
-                <div><b>{ar(t.m)}</b><span>دقيقة</span></div>
+                <div><b>{<Flip n={t.m} />}</b><span>دقيقة</span></div>
                 <em />
-                <div><b>{ar(t.s)}</b><span>ثانية</span></div>
+                <div><b>{<Flip n={t.s} />}</b><span>ثانية</span></div>
             </div>
             <div className="lc-card">
                 <h2>المكان</h2>
@@ -192,7 +193,7 @@ export function Ceremonial({ spec, onRsvp }: P) {
             <section className="lm-sec">
                 <h2>فاضل على الفرح</h2>
                 <div className="lm-clock">
-                    {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u], i) =>
+                    {[[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']].map(([v, u], i) =>
                         <React.Fragment key={u}>
                             {i > 0 && <em aria-hidden="true" />}
                             <div><b>{v}</b><span>{u}</span></div>
@@ -236,7 +237,7 @@ export function Magazine({ spec, onRsvp }: P) {
     const t = useCountdown();
     const max = Math.max(1, t.d);
     const bars: [string, string, number][] = [
-        [ar(t.d), 'يوم', 1], [ar(t.h), 'ساعة', t.h / 24], [ar(t.m), 'دقيقة', t.m / 60], [ar(t.s), 'ثانية', t.s / 60],
+        [<Flip n={t.d} />, 'يوم', 1], [<Flip n={t.h} />, 'ساعة', t.h / 24], [<Flip n={t.m} />, 'دقيقة', t.m / 60], [<Flip n={t.s} />, 'ثانية', t.s / 60],
     ];
     return <article className="L lg">
         <header className="lg-head">
@@ -306,7 +307,7 @@ export function Arch({ spec, onRsvp }: P) {
             <section className="la-sec">
                 <h2>فاضل على الفرح</h2>
                 <p className="la-row">
-                    {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                    {[[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']].map(([v, u]) =>
                         <span key={u}><b>{v}</b>{u}</span>)}
                 </p>
             </section>
@@ -351,7 +352,7 @@ export function Bands({ spec, onRsvp }: P) {
         <div className="lb-band lb-band-a">
             <h2>فاضل على الفرح</h2>
             <div className="lb-clock">
-                {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                {[[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']].map(([v, u]) =>
                     <div key={u}><b>{v}</b><span>{u}</span></div>)}
             </div>
         </div>
@@ -412,9 +413,9 @@ export function Collage({ spec, onRsvp }: P) {
                 <circle cx="36" cy="36" r={R} className="lh-track" />
                 <circle cx="36" cy="36" r={R} className="lh-arc" strokeDasharray={`${C * pct} ${C}`} />
             </svg>
-            <div className="lh-ringnum"><b>{ar(t.d)}</b><span>يوم</span></div>
+            <div className="lh-ringnum"><b>{<Flip n={t.d} />}</b><span>يوم</span></div>
             <div className="lh-hms">
-                {[[ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+                {[[<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']].map(([v, u]) =>
                     <span key={u}><b>{v}</b>{u}</span>)}
             </div>
         </div>
@@ -515,7 +516,7 @@ export function MenuCard({ spec, onRsvp }: P) {
             <div className="lme-rule" aria-hidden="true"><i /></div>
             <section className="lme-sec">
                 <h2>فاضل على الفرح</h2>
-                <p className="lme-clock">{ar(t.d)} يوم / {ar(t.h)} ساعة / {ar(t.m)} دقيقة / {ar(t.s)} ثانية</p>
+                <p className="lme-clock">{<Flip n={t.d} />} يوم / {<Flip n={t.h} />} ساعة / {<Flip n={t.m} />} دقيقة / {<Flip n={t.s} />} ثانية</p>
             </section>
             <div className="lme-rule" aria-hidden="true"><i /></div>
             <section className="lme-sec">
@@ -560,7 +561,7 @@ export function Mosaic({ spec, onRsvp }: P) {
             <div className="lbm-cell">
                 <h2>فاضل على الفرح</h2>
                 <div className="lbm-count">
-                    {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                    {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                         .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
                 </div>
             </div>
@@ -603,7 +604,7 @@ export function Letterpress({ spec, onRsvp }: P) {
             <div className="ph lhe-print"><Art spec={spec} /><span className="lhe-slot">صورتكم هنا</span></div>
             <p className="lhe-date">{INV.dateLine} · {INV.time}</p>
             <div className="lhe-stamps">
-                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                     .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
             </div>
             <section className="lhe-sec"><h2><b>١</b> المكان</h2>
@@ -644,7 +645,7 @@ export function TypeFirst({ spec, onRsvp }: P) {
             </div>
             <p className="ltf-when">{INV.weekday} · {INV.time}</p>
             <div className="ltf-rule" aria-hidden="true" />
-            <p className="ltf-clock">{ar(t.d)} يوم · {ar(t.h)} ساعة · {ar(t.m)} دقيقة · {ar(t.s)} ثانية</p>
+            <p className="ltf-clock">{<Flip n={t.d} />} يوم · {<Flip n={t.h} />} ساعة · {<Flip n={t.m} />} دقيقة · {<Flip n={t.s} />} ثانية</p>
             <div className="ltf-rule" aria-hidden="true" />
             <section className="ltf-row">
                 <h2>المكان</h2>
@@ -683,7 +684,7 @@ export function IndexSheet({ spec, onRsvp }: P) {
             </header>
             <dl className="lix-list">
                 <div><dt>الموعد</dt><dd>{INV.weekday} {INV.day} {INV.month} {INV.year} · {INV.time}</dd></div>
-                <div><dt>فاضل</dt><dd>{ar(t.d)} يوم · {ar(t.h)} ساعة · {ar(t.m)} دقيقة · {ar(t.s)} ثانية</dd></div>
+                <div><dt>فاضل</dt><dd>{<Flip n={t.d} />} يوم · {<Flip n={t.h} />} ساعة · {<Flip n={t.m} />} دقيقة · {<Flip n={t.s} />} ثانية</dd></div>
                 <div><dt>المكان</dt><dd>{INV.venue}، {INV.area}<br /><Map cls="lix-map" /></dd></div>
                 <div><dt>البرنامج</dt><dd>
                     {INV.program.map(([h, w]) => <span className="lix-line" key={h}>{w}<b>{h}</b></span>)}
@@ -712,7 +713,7 @@ export function Medallion({ spec, onRsvp }: P) {
         </header>
         <div className="lmd-medal" aria-label="الوقت الباقي">
             <div className="lmd-ring">
-                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                     .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
             </div>
         </div>
@@ -747,7 +748,7 @@ export function Spine({ spec, onRsvp }: P) {
     const items: [string, React.ReactNode][] = [
         ['الموعد', <p key="d" className="lmr-big">{INV.weekday} {INV.day} {INV.month} {INV.year}<br /><span>{INV.time}</span></p>],
         ['فاضل على الفرح', <p key="c" className="lmr-count">
-            {[[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']].map(([v, u]) =>
+            {[[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']].map(([v, u]) =>
                 <span key={u}><b>{v}</b>{u}</span>)}
         </p>],
         ['المكان', <div key="p"><p>{INV.venue}<br />{INV.area}</p><Map cls="lmr-map" /></div>],
@@ -786,7 +787,7 @@ export function Sheet({ spec, onRsvp }: P) {
             <h1 className="lsh-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
             <p className="lsh-date sq d145">{INV.dateLine} · {INV.time}</p>
             <div className="lsh-clock">
-                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                     .map(([v, u]) => <div key={u}><b>{v}</b><span>{u}</span></div>)}
             </div>
             <section className="lsh-sec">
@@ -825,7 +826,7 @@ export function Balcony({ spec, onRsvp }: P) {
             <h1 className="lbc-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
             <p className="lbc-date sq d145">{INV.dateLine}</p>
             <div className="lbc-rule" aria-hidden="true" />
-            <p className="lbc-clock">{ar(t.d)} يوم · {ar(t.h)} ساعة · {ar(t.m)} دقيقة · {ar(t.s)} ثانية</p>
+            <p className="lbc-clock">{<Flip n={t.d} />} يوم · {<Flip n={t.h} />} ساعة · {<Flip n={t.m} />} دقيقة · {<Flip n={t.s} />} ثانية</p>
             <div className="lbc-rule" aria-hidden="true" />
             <section className="lbc-sec">
                 <h2>المكان</h2>
@@ -902,7 +903,7 @@ export function Ledger({ spec, onRsvp }: P) {
         <div className="llg-strip">
             <span>فاضل على الفرح</span>
             <div>
-                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                     .map(([v, u]) => <p key={u}><b>{v}</b>{u}</p>)}
             </div>
         </div>
@@ -924,7 +925,7 @@ export function PullQuote({ spec, onRsvp }: P) {
             <p className="lpq-date sq d145">{INV.dateLine} · {INV.time}</p>
         </header>
         <div className="lpq-count">
-            {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+            {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                 .map(([v, u]) => <div key={u}><b>{v}</b><span>{u}</span></div>)}
         </div>
         <blockquote className="lpq-quote">
@@ -971,7 +972,7 @@ export function Contact({ spec, onRsvp }: P) {
         </header>
         <div className="lcs-rule" />
         <div className="lcs-frames">
-            {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+            {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                 .map(([v, u]) => <div key={u}><b>{v}</b><span>{u}</span></div>)}
         </div>
         <section className="lcs-sec">
@@ -1025,7 +1026,7 @@ export function RoadTrip({ spec, onRsvp }: P) {
         <div className="lrd-odo">
             <p className="lrd-odo-lab">فاضل على المشوار</p>
             <div className="lrd-odo-row">
-                {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+                {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                     .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
             </div>
         </div>
@@ -1058,7 +1059,7 @@ export function OvalFrame({ spec, onRsvp }: P) {
             <p className="lov-date sq d145">{INV.dateLine} · {INV.time}</p>
         </header>
         <div className="lov-count">
-            {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
+            {([[<Flip n={t.d} />, 'يوم'], [<Flip n={t.h} />, 'ساعة'], [<Flip n={t.m} />, 'دقيقة'], [<Flip n={t.s} />, 'ثانية']] as [React.ReactNode, string][])
                 .map(([v, u]) => <span key={u}><b>{v}</b>{u}</span>)}
         </div>
         <section className="lov-sec">
