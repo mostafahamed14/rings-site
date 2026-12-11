@@ -79,7 +79,7 @@ export function SplitRail({ spec, onRsvp }: P) {
     const t = useCountdown();
     return <article className="L ls">
         <aside className="ph ls-photo">
-            <Art spec={spec} />
+            <span className="ls-slot"><i /><b>صورتكم هنا</b><i /></span>
             <span className="ls-rail">{INV.weekday} · {INV.day} · {INV.month}</span>
         </aside>
         <div className="ls-col">

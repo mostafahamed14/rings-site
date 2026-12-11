@@ -178,6 +178,9 @@ const toWork = () => {
 const RETIRED: StyleId[] = [];
 
 const GALLERY = STYLES.filter((style) => !RETIRED.includes(style.id));
+/** Arabic-Indic digits, so a count rendered anywhere matches the catalogue. */
+const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const arDigits = (v: number) => String(v).replace(/[0-9]/g, (d) => AR[Number(d)]);
 
 /** The seven families, in the order the set is built and shown. */
 const FAMILIES = ['ورد', 'أنيق', 'كلاسيك', 'حديث', 'طبيعة', 'بصوركم', 'فيديو'];
@@ -249,7 +252,7 @@ export function RingsLanding() {
                     <a className="rg-quiet" href="#work">شوف الشغل</a>
                 </div>
                 <ul className="rg-proof">
-                    <li>٢٣ تصميم</li>
+                    <li>{arDigits(GALLERY.length)} تصميم</li>
                     <li>لينك واحد</li>
                     <li>رد بلمسة</li>
                 </ul>
