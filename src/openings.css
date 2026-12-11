@@ -238,3 +238,218 @@
     border-radius: 50%; background: color-mix(in srgb, var(--paper) 82%, #fff); }
 @keyframes sealMk { from { opacity: 0; transform: rotate(45deg) scale(0.7); } to { opacity: 0.92; transform: rotate(45deg) scale(1); } }
 @keyframes sealMkOut { to { opacity: 0; transform: rotate(52deg) scale(1.12); } }
+
+/* ===========================================================================
+   The rest of the set, one cover gesture per design.
+   ========================================================================= */
+@keyframes opDraw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes opDrop { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+
+/* letterpress — printed on the spot */
+.op-stamp { background: var(--paper); }
+.op-stamp-rule { position: absolute; left: 14%; right: 14%; height: 0; display: block;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+    transform-origin: right center; animation: opDraw 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.op-stamp-r1 { top: 26%; animation-delay: 0.06s; }
+.op-stamp-r2 { top: 31%; animation-delay: 0.16s; }
+.op-stamp-r3 { top: 74%; animation-delay: 1.02s; }
+.op-stamp-blot { position: absolute; left: 9%; right: 9%; top: 34%; bottom: 26%; display: grid;
+    place-items: center; opacity: 0;
+    background: radial-gradient(closest-side at 50% 50%,
+        color-mix(in srgb, var(--ink) 20%, transparent) 0%,
+        color-mix(in srgb, var(--ink) 15%, transparent) 38%,
+        color-mix(in srgb, var(--ink) 7%, transparent) 68%,
+        transparent 100%);
+    animation: opPress 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) 0.3s both; }
+@keyframes opPress {
+    0% { opacity: 0; transform: scale(1.1) rotate(-0.8deg); }
+    55% { opacity: 1; transform: scale(0.995) rotate(0.15deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.op-line-stamp { position: static; animation-delay: 0.62s; animation-duration: 0.8s; }
+
+/* typefirst — a rule draws, the words land on it */
+.op-rule { background: var(--paper); display: grid; place-items: center; }
+.op-rule-line { position: absolute; left: 7%; right: 7%; top: 50%; height: 0; display: block;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 44%, transparent);
+    transform-origin: right center; animation: opDraw 0.62s cubic-bezier(0.3, 0.7, 0.3, 1) 0.1s both; }
+.op-line-rule { position: relative; top: 0; background: var(--paper); padding: 0 14px;
+    animation-delay: 0.5s; animation-duration: 0.85s; }
+
+/* medallion — rings close */
+.op-ring { background: var(--paper); }
+.op-ring-c { position: absolute; left: 50%; top: 50%; width: 56vw; max-width: 250px; height: 56vw;
+    max-height: 250px; margin: -28vw 0 0 -28vw; border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--accent) 66%, transparent); opacity: 0;
+    animation: opRing 0.85s cubic-bezier(0.3, 0.7, 0.25, 1) 0.08s both; }
+.op-ring-c2 { width: 40vw; height: 40vw; max-width: 178px; max-height: 178px; margin: -20vw 0 0 -20vw;
+    animation-delay: 0.24s; border-color: color-mix(in srgb, var(--accent) 42%, transparent); }
+@media (min-width: 430px) {
+    .op-ring-c { margin: -125px 0 0 -125px; }
+    .op-ring-c2 { margin: -89px 0 0 -89px; }
+}
+@keyframes opRing {
+    0% { opacity: 0; transform: scale(0.7) rotate(-25deg); }
+    40% { opacity: 1; }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.op-line-ring { animation-delay: 0.6s; animation-duration: 0.9s; }
+
+/* index — ruled lines strike down the page */
+.op-index { background: var(--paper); }
+.op-index-row { position: absolute; left: 12%; right: 12%; height: 0; display: block;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+    transform-origin: right center; animation: opDraw 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.op-index-r0 { top: 24%; animation-delay: 0.05s; }
+.op-index-r1 { top: 34%; animation-delay: 0.12s; }
+.op-index-r2 { top: 44%; animation-delay: 0.19s; }
+.op-index-r3 { top: 54%; animation-delay: 0.26s; }
+.op-index-r4 { top: 64%; animation-delay: 0.33s; }
+.op-line-index { top: 48%; animation-delay: 0.52s; animation-duration: 0.85s; }
+
+/* spine — a rule draws down the middle */
+.op-spine { background: var(--paper); }
+.op-spine-line { position: absolute; left: 50%; top: 7%; bottom: 7%; width: 0; display: block;
+    margin-left: -0.5px; border-left: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    transform-origin: top center; animation: opDrop 0.72s cubic-bezier(0.3, 0.7, 0.3, 1) 0.05s both; }
+.op-spine-dot { position: absolute; left: 50%; width: 5px; height: 5px; margin-left: -2.5px;
+    border-radius: 50%; background: var(--accent); opacity: 0;
+    animation: opFade 0.34s ease both; }
+.op-spine-d0 { top: 26%; animation-delay: 0.4s; }
+.op-spine-d1 { top: 40%; animation-delay: 0.52s; }
+.op-spine-d2 { top: 54%; animation-delay: 0.64s; }
+.op-spine-d3 { top: 68%; animation-delay: 0.76s; }
+@keyframes opFade { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+.op-line-spine { animation-delay: 0.66s; animation-duration: 0.85s; }
+
+/* sheet — a sheet rises over the water */
+.op-sheet { background: color-mix(in srgb, var(--paper) 82%, #fff); }
+.op-sheet-body { position: absolute; inset: 0; background: var(--paper);
+    border-radius: 26px 26px 0 0; box-shadow: 0 -16px 30px rgba(30, 26, 18, 0.16);
+    transform-origin: bottom center;
+    animation: opRise 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; }
+@keyframes opRise { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.op-line-sheet { animation-delay: 0.72s; animation-duration: 0.85s; }
+
+/* balcony — shutters open outward */
+.op-shutter { background: transparent; }
+.op-shut { position: absolute; top: 0; bottom: 0; width: 50.4%; display: block;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 92%, #000),
+        var(--paper) 40%, color-mix(in srgb, var(--paper) 88%, #000));
+    animation: opShut 0.82s cubic-bezier(0.5, 0, 0.25, 1) 0.12s both; }
+.op-shut-l { left: 0; transform-origin: left center; }
+.op-shut-r { right: 0; transform-origin: right center; }
+@keyframes opShut {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0.02); }
+}
+.op-line-shutter { animation-delay: 0.66s; animation-duration: 0.85s; }
+
+/* ledger — rows fill in, the stamp lands */
+.op-ledger { background: var(--paper); }
+.op-led-row { position: absolute; left: 14%; right: 14%; height: 0; display: block;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    transform-origin: right center; animation: opDraw 0.3s ease both; }
+.op-led-r0 { top: 20%; animation-delay: 0.04s; }
+.op-led-r1 { top: 29%; animation-delay: 0.1s; }
+.op-led-r2 { top: 38%; animation-delay: 0.16s; }
+.op-led-r3 { top: 47%; animation-delay: 0.22s; }
+.op-led-r4 { top: 56%; animation-delay: 0.28s; }
+.op-led-r5 { top: 65%; animation-delay: 0.34s; }
+.op-led-stamp { position: absolute; left: 24%; right: 24%; top: 40%; height: 84px; display: grid;
+    place-items: center; border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    border-radius: 3px; opacity: 0; animation: opStampLand 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) 0.5s both; }
+@keyframes opStampLand {
+    0% { opacity: 0; transform: scale(1.35) rotate(-6deg); }
+    60% { opacity: 1; transform: scale(0.98) rotate(-3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+.op-line-ledger { position: static; animation-delay: 0.66s; animation-duration: 0.8s; }
+
+/* pullquote — the page parts along a hairline, a quote mark opens it */
+.op-quote { background: transparent; }
+.op-quote-half { position: absolute; top: 0; bottom: 0; width: 50.2%; display: block;
+    background: var(--paper); animation: opPart 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.35s both; }
+.op-quote-l { left: 0; } .op-quote-r { right: 0; }
+@keyframes opPart { from { transform: translateX(0); } to { transform: translateX(var(--px, -8%)); } }
+.op-quote-l { --px: -14%; } .op-quote-r { --px: 14%; }
+.op-quote-mark { position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+    font-family: var(--dsg-display); font-size: 128px; line-height: 1; color: var(--accent);
+    opacity: 0; animation: opMark 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 0.05s both; }
+@keyframes opMark {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    50% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
+}
+.op-line-quote { animation-delay: 0.6s; animation-duration: 0.9s; }
+
+/* menu — a folded card opens down its crease */
+.op-menu { background: transparent; }
+.op-menu-top, .op-menu-bot { position: absolute; left: 0; right: 0; height: 50.4%; display: block;
+    background: var(--paper); animation: opUnfold 0.62s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.op-menu-top { top: 0; transform-origin: bottom center; animation-delay: 0.08s;
+    box-shadow: 0 6px 14px rgba(30, 26, 18, 0.12); }
+.op-menu-bot { bottom: 0; transform-origin: top center; animation-delay: 0.02s; }
+@keyframes opUnfold { from { transform: scaleY(0.02); } to { transform: scaleY(1); } }
+.op-line-menu { animation-delay: 0.62s; animation-duration: 0.85s; }
+
+/* mosaic — the page assembles out of tiles */
+.op-mosaic { background: transparent; }
+.op-mos-tile { position: absolute; width: 50.4%; height: 33.5%; display: block;
+    background: var(--paper); animation: opTile 0.6s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.op-mos-t0 { left: 0; top: 0; --tx: -100%; --ty: -100%; animation-delay: 0.02s; }
+.op-mos-t1 { right: 0; top: 0; --tx: 100%; --ty: -100%; animation-delay: 0.1s; }
+.op-mos-t2 { left: 0; top: 33.3%; --tx: -100%; --ty: 0%; animation-delay: 0.16s; }
+.op-mos-t3 { right: 0; top: 33.3%; --tx: 100%; --ty: 0%; animation-delay: 0.22s; }
+.op-mos-t4 { left: 0; top: 66.6%; --tx: -100%; --ty: 100%; animation-delay: 0.28s; }
+.op-mos-t5 { right: 0; top: 66.6%; --tx: 100%; --ty: 100%; animation-delay: 0.34s; }
+@keyframes opTile {
+    from { opacity: 0; transform: translate(var(--tx), var(--ty)); }
+    to { opacity: 1; transform: translate(0, 0); }
+}
+.op-line-mosaic { animation-delay: 0.62s; animation-duration: 0.85s; }
+
+/* road — the road draws down and the car runs it */
+.op-road { background: var(--paper); }
+.op-road-line { position: absolute; left: 50%; top: 6%; bottom: 6%; width: 0; display: block;
+    margin-left: -1px; border-left: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+    clip-path: inset(0 0 100% 0); animation: opRoad 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) 0.06s both; }
+@keyframes opRoad { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.op-road-dot { position: absolute; left: 50%; top: 6%; width: 10px; height: 10px; margin-left: -5px;
+    border-radius: 50%; background: var(--accent);
+    animation: opRun 0.92s cubic-bezier(0.4, 0, 0.3, 1) 0.1s both; }
+@keyframes opRun {
+    from { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    90% { opacity: 1; }
+    to { transform: translateY(78vh); opacity: 0; }
+}
+.op-line-road { animation-delay: 0.66s; animation-duration: 0.85s; }
+
+/* oval — the frame draws itself */
+.op-oval { background: var(--paper); }
+.op-oval-ring { position: absolute; left: 50%; top: 50%; width: 62vw; height: 78vw;
+    max-width: 280px; max-height: 350px; margin: -39vw 0 0 -31vw; border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); opacity: 0;
+    animation: opOval 0.85s cubic-bezier(0.3, 0.7, 0.25, 1) 0.06s both; }
+.op-oval-ring2 { width: 52vw; height: 68vw; max-width: 236px; max-height: 300px;
+    margin: -34vw 0 0 -26vw; animation-delay: 0.2s;
+    border-color: color-mix(in srgb, var(--accent) 38%, transparent); }
+@media (min-width: 430px) {
+    .op-oval-ring { margin: -175px 0 0 -140px; }
+    .op-oval-ring2 { margin: -150px 0 0 -118px; }
+}
+@keyframes opOval {
+    0% { opacity: 0; transform: scale(0.78); }
+    45% { opacity: 1; }
+    100% { opacity: 1; transform: scale(1); }
+}
+.op-line-oval { animation-delay: 0.6s; animation-duration: 0.9s; }
+
+/* the congratulation line sits in the middle of every cover, not at its top */
+.op-line-ring, .op-line-spine, .op-line-shutter, .op-line-quote,
+.op-line-menu, .op-line-mosaic, .op-line-road, .op-line-oval { top: 45%; }
+
+/* rules and rails pass behind the words, never through them */
+.op-line-index, .op-line-spine, .op-line-road {
+    background: var(--paper); padding-top: 2px; padding-bottom: 2px; }

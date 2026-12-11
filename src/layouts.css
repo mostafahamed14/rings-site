@@ -38,16 +38,25 @@
 .rsvp { display: inline-block; font-family: var(--dsg-body); font-size: 14px; text-decoration: none;
     background: var(--ink); color: var(--paper); border-radius: 999px; padding: 13px 30px; }
 details { font-family: var(--dsg-body); }
-details summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between;
-    align-items: center; gap: 10px; font-size: 13.5px; }
+/* the question marker is a real control at the start of the line (right in RTL),
+   not a bare square parked at the far edge of the page */
+details summary { list-style: none; cursor: pointer; display: flex; flex-direction: row;
+    justify-content: flex-start; align-items: center; gap: 11px; font-size: 13.5px;
+    padding: 10px 0; }
 details summary::-webkit-details-marker { display: none; }
-details summary i { width: 9px; height: 9px; flex: none; position: relative; }
-details summary i::before, details summary i::after { content: ""; position: absolute; inset: 0;
-    background: color-mix(in srgb, var(--accent) 80%, transparent); }
+details summary i { order: -1; width: 22px; height: 22px; flex: none; position: relative;
+    border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
+    background: color-mix(in srgb, var(--paper) 55%, #fff);
+    transition: transform 0.25s ease, background 0.25s ease; }
+details summary i::before, details summary i::after { content: ""; position: absolute;
+    inset: auto; left: 50%; top: 50%; width: 9px; height: 1.5px; margin: -0.75px 0 0 -4.5px;
+    background: color-mix(in srgb, var(--accent) 82%, var(--ink)); }
 details summary i::after { transform: rotate(90deg); }
-details[open] summary i::after { display: none; }
-details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
-    color: color-mix(in srgb, var(--ink) 74%, transparent); }
+details[open] summary i { transform: rotate(45deg);
+    background: color-mix(in srgb, var(--accent) 24%, #fff); }
+details p { font-size: 12.5px; line-height: 1.9; margin: 2px 0 0;
+    padding-inline-start: 33px;
+    color: color-mix(in srgb, var(--ink) 78%, transparent); }
 
 /* ===========================================================================
    1 · جنينة بيضا — one long paper panel, open fields, hairline rules
@@ -796,6 +805,18 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 .lcs { background: var(--paper); color: var(--ink); }
 .lcs-band { aspect-ratio: 1.1 / 1; }
 .lcs-band .art { object-position: 50% 42%; }
+/* the booth strip is live paper, not a photograph: four empty frames for the
+   couple's own pictures, torn off at the bottom the way a real strip is */
+.lcs-strip { position: absolute; left: 29.8%; width: 42.6%; top: 6.2%; height: 91%;
+    background: #f7f4ec; padding: 5.5% 6.5% 9%; display: flex; flex-direction: column; gap: 4.6%;
+    box-shadow: 0 12px 24px rgba(18, 3, 9, 0.34);
+    clip-path: polygon(0 0, 100% 0, 100% 95.4%, 95% 100%, 90% 95.4%, 85% 100%, 80% 95.4%,
+        75% 100%, 70% 95.4%, 65% 100%, 60% 95.4%, 55% 100%, 50% 95.4%, 45% 100%, 40% 95.4%,
+        35% 100%, 30% 95.4%, 25% 100%, 20% 95.4%, 15% 100%, 10% 95.4%, 5% 100%, 0 95.4%); }
+.lcs-frame { flex: 1; display: grid; place-items: center; background: #e6e1d6;
+    box-shadow: inset 0 0 0 1px rgba(24, 10, 16, 0.07), inset 0 2px 6px rgba(24, 10, 16, 0.07); }
+.lcs-frame b { font-family: var(--dsg-body); font-size: 10px; font-weight: 400; line-height: 1.4;
+    color: #8d8577; }
 .lcs-head { padding: 18px 22px 0; text-align: center; }
 .lcs-kicker { font-family: var(--dsg-body); font-size: 10.5px; line-height: 1.9;
     color: color-mix(in srgb, var(--accent) 88%, transparent); }

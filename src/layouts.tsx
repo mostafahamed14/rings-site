@@ -959,7 +959,11 @@ export function PullQuote({ spec, onRsvp }: P) {
 export function Contact({ spec, onRsvp }: P) {
     const t = useCountdown();
     return <article className="L lcs">
-        <div className="ph lcs-band"><Art spec={spec} /></div>
+        <div className="ph lcs-band"><Art spec={spec} />
+            <div className="lcs-strip" aria-hidden="true">
+                {[0, 1, 2, 3].map((i) => <span className="lcs-frame" key={i}><b>صورتكم هنا</b></span>)}
+            </div>
+        </div>
         <header className="lcs-head">
             <p className="lcs-kicker sq d95">{INV.kicker[0]} {INV.kicker[1]}</p>
             <h1 className="lcs-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
