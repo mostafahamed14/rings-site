@@ -11,7 +11,7 @@
 .op-line { position: absolute; left: 0; right: 0; margin: 0; text-align: center;
     font-family: var(--dsg-name-face); font-size: clamp(21px, 6.6vw, 30px); line-height: 1.5;
     color: var(--ink); opacity: 0;
-    animation: opLine 1.05s cubic-bezier(0.2, 0.7, 0.25, 1) 0.55s both; }
+    animation: opLine 1.05s cubic-bezier(0.2, 0.7, 0.25, 1) 0.94s both; }
 @keyframes opLine {
     0% { opacity: 0; transform: translateY(8px); filter: blur(3px); }
     22% { opacity: 1; transform: none; filter: blur(0); }
@@ -31,7 +31,7 @@
         opLift 0.55s cubic-bezier(0.6, 0, 0.35, 1) 1.28s both; }
 @keyframes opUnroll { from { transform: scaleY(0.035); } to { transform: scaleY(1); } }
 @keyframes opLift { from { transform: translateY(0); } to { transform: translateY(-103%); } }
-.op-line-sheet { top: 45%; animation-delay: 0.5s; animation-duration: 0.95s; }
+.op-line-sheet { top: 45%; animation-delay: 0.90s; animation-duration: 0.95s; }
 
 /* 2 · نقش الورد — the page parts along its rose seam */
 .op-split i { position: absolute; top: 0; bottom: 0; width: 50.4%; display: block;
@@ -51,7 +51,7 @@
     transform-origin: top center;
     animation: opSeam 0.78s cubic-bezier(0.4, 0, 0.2, 1) 0.08s both; }
 @keyframes opSeam { from { transform: scaleY(0); } 62% { transform: scaleY(1); } to { transform: scaleY(1); } }
-.op-line-split { top: 46%; animation-delay: 0.44s; animation-duration: 0.9s; }
+.op-line-split { top: 46%; animation-delay: 0.84s; animation-duration: 0.9s; }
 
 /* 3 · نَفَس البيبي — three cards dealt onto the table, then swept away */
 .op-cards b { position: absolute; left: 50%; top: 50%; width: 64vw; max-width: 300px;
@@ -69,7 +69,7 @@
     to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)); }
 }
 @keyframes opCardsAway { to { opacity: 0; transform: translate(-50%, -50%) translate(0, -14vh) scale(0.94) rotate(var(--r)); } }
-.op-line-card { top: 40%; animation-delay: 0.62s; animation-duration: 0.8s; }
+.op-line-card { top: 40%; animation-delay: 1.02s; animation-duration: 0.8s; }
 
 /* 4 · الكالا — two gold drapes lift, a lily stem draws down the middle */
 .op-ceremony i { position: absolute; top: 0; width: 52%; height: 100%; display: block;
@@ -100,7 +100,7 @@
     box-shadow: inset 14px 0 24px -14px rgba(0, 0, 0, 0.3);
     animation: opTurn 1.05s cubic-bezier(0.45, 0.05, 0.25, 1) 0.12s both; }
 @keyframes opTurn { from { transform: rotateY(0deg); } to { transform: rotateY(-176deg); } }
-.op-line-mag { top: 46%; animation-delay: 0.66s; animation-duration: 0.9s; }
+.op-line-mag { top: 46%; animation-delay: 1.06s; animation-duration: 0.9s; }
 
 /* 6 · الورد الأبيض — an arch grows from a slot into a doorway */
 .op-arch .op-veil { position: absolute; inset: 0; background: var(--paper);
@@ -119,7 +119,7 @@
     to { clip-path: inset(0 0 0 0); opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 @keyframes opArchLift { to { opacity: 0; transform: translate(-50%, -142%); } }
-.op-line-arch { top: 44%; animation-delay: 0.6s; animation-duration: 0.85s; }
+.op-line-arch { top: 44%; animation-delay: 1.00s; animation-duration: 0.85s; }
 
 /* 7 · الأشرطة — five bands unroll down over a paper veil, then roll back up */
 .op-band-veil { position: absolute; inset: 0; display: block; background: var(--paper);
@@ -133,7 +133,7 @@
         opBandOut 0.46s cubic-bezier(0.6, 0, 0.4, 1) calc(1.12s + var(--i) * 0.05s) both; }
 @keyframes opBandIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes opBandOut { to { transform: scaleY(0); } }
-.op-line-bands { top: 41%; animation-delay: 0.62s; animation-duration: 0.85s; }
+.op-line-bands { top: 41%; animation-delay: 1.02s; animation-duration: 0.85s; }
 
 /* 8 · الورد المتمايل — six prints fly in and assemble into a collage */
 .op-collage b { position: absolute; display: block; width: 38%; aspect-ratio: 4 / 5;
@@ -153,7 +153,7 @@
     to { opacity: 1; transform: translate(0, 0) rotate(var(--r)) scale(1); }
 }
 @keyframes opPrintOut { to { opacity: 0; transform: translate(0, -6vh) rotate(var(--r)) scale(0.95); } }
-.op-line-collage { top: 46%; animation-delay: 0.62s; animation-duration: 0.85s;
+.op-line-collage { top: 46%; animation-delay: 1.02s; animation-duration: 0.85s;
     text-shadow: 0 0 10px var(--paper), 0 0 20px var(--paper), 0 0 30px var(--paper); }
 
 /* 9 · الأنثوريوم — a poster drops onto the wall and settles */
@@ -171,7 +171,7 @@
     to { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
 }
 @keyframes opPosterLift { to { opacity: 0; transform: translate(-50%, -60%) rotate(0deg) scale(0.97); } }
-.op-line-poster { top: 40%; animation-delay: 0.66s; animation-duration: 0.8s; }
+.op-line-poster { top: 40%; animation-delay: 1.06s; animation-duration: 0.8s; }
 
 /* 10 · فوتو بوث — three prints develop, one after another */
 .op-develop { background: var(--paper); }
@@ -188,8 +188,53 @@
     from { opacity: 0; filter: brightness(1.7); transform: translate(-50%, -50%) rotate(var(--r)) scale(0.94); }
     to { opacity: 1; filter: none; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
 }
-.op-line-develop { top: 44%; color: var(--ink); animation-delay: 0.52s; animation-duration: 0.85s; }
+.op-line-develop { top: 44%; color: var(--ink); animation-delay: 0.92s; animation-duration: 0.85s; }
 
 @media (prefers-reduced-motion: reduce) {
     .op { display: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   The seal. Every reference opens on a closed cover with a wax seal that
+   cracks before the cover moves. Wax takes the design's own accent.
+   --------------------------------------------------------------------------- */
+.opseal { position: fixed; inset: 0; z-index: 61; pointer-events: none;
+    animation: opGone 0.16s linear 1.06s both; }
+.opseal-h { position: absolute; top: 50%; left: 50%; width: 128px; height: 128px;
+    margin: -64px 0 0 -64px;
+    border-radius: 46% 54% 52% 48% / 53% 47% 53% 47%;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16) 0 30%, rgba(0, 0, 0, 0) 31%),
+        radial-gradient(circle at 34% 24%,
+            color-mix(in srgb, var(--accent) 78%, #fff) 0%,
+            var(--accent) 44%,
+            color-mix(in srgb, var(--accent) 58%, #1b0f04) 100%);
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.22),
+        inset 0 0 0 11px rgba(0, 0, 0, 0.12),
+        inset 0 0 0 12px rgba(255, 255, 255, 0.1),
+        inset 0 -9px 14px rgba(0, 0, 0, 0.34),
+        inset 0 8px 12px rgba(255, 255, 255, 0.32);
+    filter: drop-shadow(0 9px 12px rgba(38, 26, 14, 0.34)); }
+.opseal-l { clip-path: inset(0 50% 0 0);
+    animation: sealPress 0.36s cubic-bezier(0.2, 0.8, 0.3, 1) both,
+        sealCrackL 0.52s cubic-bezier(0.4, 0, 0.6, 1) 0.42s both; }
+.opseal-r { clip-path: inset(0 0 0 50%);
+    animation: sealPress 0.36s cubic-bezier(0.2, 0.8, 0.3, 1) both,
+        sealCrackR 0.52s cubic-bezier(0.4, 0, 0.6, 1) 0.42s both; }
+@keyframes sealPress {
+    0% { opacity: 0; transform: scale(1.55) rotate(-7deg); filter: blur(5px); }
+    60% { opacity: 1; }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+}
+@keyframes sealCrackL { to { transform: translate(-27px, 19px) rotate(-17deg); opacity: 0; } }
+@keyframes sealCrackR { to { transform: translate(25px, 27px) rotate(14deg); opacity: 0; } }
+.opseal-mk { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px;
+    margin: -13px 0 0 -13px; transform: rotate(45deg);
+    border: 1.5px solid color-mix(in srgb, var(--paper) 78%, #fff);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--paper) 34%, transparent);
+    animation: sealMk 0.3s ease 0.1s both, sealMkOut 0.28s ease 0.4s both; }
+.opseal-mk::before { content: ''; position: absolute; inset: 6px; display: block;
+    border-radius: 50%; background: color-mix(in srgb, var(--paper) 82%, #fff); }
+@keyframes sealMk { from { opacity: 0; transform: rotate(45deg) scale(0.7); } to { opacity: 0.92; transform: rotate(45deg) scale(1); } }
+@keyframes sealMkOut { to { opacity: 0; transform: rotate(52deg) scale(1.12); } }

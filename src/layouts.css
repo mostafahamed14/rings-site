@@ -824,3 +824,26 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 @media (prefers-reduced-motion: reduce) {
     .art, .sq { animation: none !important; }
 }
+
+/* ===========================================================================
+   Arrival. Every reference page brings its sections up one at a time as you
+   scroll; the names are written onto the paper rather than faded in. Both are
+   switched off for reduced motion, and neither changes any composition.
+   ========================================================================= */
+@media (prefers-reduced-motion: no-preference) {
+    .dsg .L [data-rv] { opacity: 0; transform: translate3d(0, 24px, 0);
+        transition: opacity 0.62s cubic-bezier(0.2, 0.7, 0.25, 1),
+            transform 0.74s cubic-bezier(0.2, 0.7, 0.25, 1);
+        transition-delay: calc(var(--rv-i, 0) * 70ms); }
+    .dsg .L [data-rv].is-in { opacity: 1; transform: none; }
+
+    .L h1.sq { animation-name: rise, writeIn;
+        animation-duration: 1.05s, 1.15s;
+        animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1), cubic-bezier(0.5, 0.02, 0.3, 1);
+        animation-fill-mode: both, both;
+        animation-delay: 1.12s, 1.6s; }
+}
+@keyframes writeIn {
+    from { clip-path: inset(0 0 0 100%); }
+    to { clip-path: inset(0 0 0 0); }
+}

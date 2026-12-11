@@ -13,6 +13,18 @@ const LINE = 'ألف مبروك على الدعوة';
 const Line = ({ cls = '' }: { cls?: string }) => <p className={'op-line ' + cls}>{LINE}</p>;
 type O = { spec: DesignSpec };
 
+/**
+ * The one beat every reference opens on: a wax seal pressed onto the closed
+ * cover, which cracks and drops away as the cover opens. The wax takes the
+ * design's own accent, so the seal belongs to that design.
+ */
+export function OpSeal({ }: O) {
+    return <div className="opseal" aria-hidden="true">
+        <i className="opseal-h opseal-l" /><i className="opseal-h opseal-r" />
+        <b className="opseal-mk">{'\u2766'}</b>
+    </div>;
+}
+
 /** جنينة بيضا — one long sheet of paper unrolls down the screen. */
 export function OpenLong({ }: O) {
     return <div className="op op-unroll" aria-hidden="true">
