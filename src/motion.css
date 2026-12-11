@@ -197,14 +197,16 @@
 
 /* 12 · حبر حديث — the artwork holds still and the specification is written
    down the page, line by line. ------------------------------------------- */
-.dsg[data-mv="index"] .L .lix-list > div { animation: mvWritten2 .62s cubic-bezier(.26, .8, .3, 1) both; }
+.dsg[data-mv="index"] .L .lix-in { animation: mvIndexIn 2.2s var(--out) both; }
+@keyframes mvIndexIn { from { transform: translate3d(0, 26px, 0); } to { transform: none; } }
+.dsg[data-mv="index"] .L .lix-list > div { animation: mvWritten2 .8s cubic-bezier(.26, .8, .3, 1) both; }
 .dsg[data-mv="index"] .L .lix-list > div:nth-child(1) { animation-delay: .5s; }
 .dsg[data-mv="index"] .L .lix-list > div:nth-child(2) { animation-delay: .68s; }
 .dsg[data-mv="index"] .L .lix-list > div:nth-child(3) { animation-delay: .86s; }
 .dsg[data-mv="index"] .L .lix-list > div:nth-child(4) { animation-delay: 1.04s; }
 .dsg[data-mv="index"] .L .lix-list > div:nth-child(5) { animation-delay: 1.22s; }
 .dsg[data-mv="index"] .L .lix-list > div:nth-child(6) { animation-delay: 1.4s; }
-@keyframes mvWritten2 { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes mvWritten2 { from { opacity: 0; transform: translate3d(26px, 0, 0); } to { opacity: 1; transform: none; } }
 
 /* 13 · بسيط — the whole cover comes forward off the page in depth, its shadow
    opening under it as it arrives. ---------------------------------------- */
