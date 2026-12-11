@@ -489,6 +489,8 @@ details p { font-size: 12.5px; line-height: 1.9; margin: 8px 0 0;
 .lhe-print { margin: 14px auto 0; width: 66%; aspect-ratio: 1 / 1; border-radius: 50%;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), 0 0 0 6px var(--paper), 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent); }
 .lhe-print .art { object-position: 50% 50%; }
+.lhe-slot { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+    font-family: var(--dsg-body); font-size: 12px; color: color-mix(in srgb, var(--ink) 52%, transparent); }
 .lhe-date { margin-top: 14px; font-family: var(--dsg-body); font-size: 11.5px;
     color: color-mix(in srgb, var(--ink) 72%, transparent); }
 .lhe-stamps { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }

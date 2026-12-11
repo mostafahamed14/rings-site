@@ -600,7 +600,7 @@ export function Letterpress({ spec, onRsvp }: P) {
         <div className="lhe-frame">
             <p className="lhe-kicker sq d95">{INV.kicker[0]}<br />{INV.kicker[1]}</p>
             <h1 className="lhe-names sq d115"><span>{INV.groom}</span><i>و</i><span>{INV.bride}</span></h1>
-            <div className="ph lhe-print"><Art spec={spec} /></div>
+            <div className="ph lhe-print"><Art spec={spec} /><span className="lhe-slot">صورتكم هنا</span></div>
             <p className="lhe-date">{INV.dateLine} · {INV.time}</p>
             <div className="lhe-stamps">
                 {([[ar(t.d), 'يوم'], [ar(t.h), 'ساعة'], [ar(t.m), 'دقيقة'], [ar(t.s), 'ثانية']] as [string, string][])
