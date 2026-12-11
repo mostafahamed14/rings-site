@@ -49,18 +49,18 @@
 
 /* 2 · ورد محفور — the artwork sits on its own layer, further away and moving at
    its own speed, so the page reads as sheets of paper with depth. ---------- */
-.dsg[data-mv="split"] .mvx { animation: mvPlace 1.35s cubic-bezier(.24, .82, .28, 1) both; }
-.dsg[data-mv="split"] .mvx-art { animation: mvPlaceArt 1.35s cubic-bezier(.24, .82, .28, 1) both; }
+.dsg[data-mv="split"] .mvx { animation: mvPlace 2.4s cubic-bezier(.24, .82, .28, 1) both; }
+.dsg[data-mv="split"] .mvx-art { animation: mvPlaceArt 2.4s cubic-bezier(.24, .82, .28, 1) both; }
 @keyframes mvPlace {
-    from { opacity: 0; transform: translate3d(42%, 0, 0); }
+    from { opacity: 0; transform: translate3d(70%, 0, 0); }
     25% { opacity: 1; }
     to { opacity: 1; transform: none; }
 }
 @keyframes mvPlaceArt { from { transform: scale(1.1); } to { transform: scale(1); } }
 /* the two columns arrive from opposite edges and meet on the seam */
-.dsg[data-mv="split"] .L .ls-col { animation: mvColIn 1.3s cubic-bezier(.24, .82, .28, 1) both; }
+.dsg[data-mv="split"] .L .ls-col { animation: mvColIn 2.4s cubic-bezier(.24, .82, .28, 1) both; }
 @keyframes mvColIn {
-    from { opacity: 0; transform: translate3d(-38%, 0, 0); }
+    from { opacity: 0; transform: translate3d(-60%, 0, 0); }
     30% { opacity: 1; }
     to { opacity: 1; transform: none; }
 }
@@ -190,10 +190,10 @@
 
 /* 11 · سُحُب — the frame clears from the middle outward: the two halves of the
    artwork drift apart into their places. ---------------------------------- */
-.dsg[data-mv="medallion"] .mvx-half-t { clip-path: inset(0 0 50% 0); animation: mvHalfT 1.5s var(--out) both; }
-.dsg[data-mv="medallion"] .mvx-half-b { clip-path: inset(50% 0 0 0); animation: mvHalfB 1.5s var(--out) both; }
-@keyframes mvHalfT { from { transform: translate3d(0, 22%, 0); } to { transform: none; } }
-@keyframes mvHalfB { from { transform: translate3d(0, -22%, 0); } to { transform: none; } }
+.dsg[data-mv="medallion"] .mvx-half-t { clip-path: inset(0 0 50% 0); animation: mvHalfT 2.5s var(--out) both; }
+.dsg[data-mv="medallion"] .mvx-half-b { clip-path: inset(50% 0 0 0); animation: mvHalfB 2.5s var(--out) both; }
+@keyframes mvHalfT { from { transform: translate3d(0, 46%, 0); } to { transform: none; } }
+@keyframes mvHalfB { from { transform: translate3d(0, -46%, 0); } to { transform: none; } }
 
 /* 12 · حبر حديث — the artwork holds still and the specification is written
    down the page, line by line. ------------------------------------------- */
@@ -391,6 +391,6 @@
 .dsg[data-mv="pullquote"] .mvx-art,
 .dsg[data-mv="contact"] .mvx-art,
 .dsg[data-mv="oval"] .mvx-art {
-    animation: mvSettleAll 1.6s var(--out) both;
+    animation: mvSettleAll 2.6s var(--out) both;
 }
-@keyframes mvSettleAll { from { transform: scale(1.075); } to { transform: scale(1); } }
+@keyframes mvSettleAll { from { transform: translate3d(0, 12%, 0) scale(1.1); } to { transform: none; } }
