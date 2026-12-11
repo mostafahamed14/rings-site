@@ -264,7 +264,7 @@ export function RingsLanding() {
                     <p className="rg-kicker">التصاميم</p>
                     <h2 className="rg-h2">اختار اللي يشبهك</h2>
                 </header>
-                <p className="rg-price">من <b>٥٩$</b> للدعوة الواحدة · دفعة واحدة من غير اشتراك</p>
+                <p className="rg-price">من <b>{arDigits(INVITE_PRICE)}$</b> للدعوة الواحدة · دفعة واحدة من غير اشتراك</p>
                 <div className="rg-filters" role="group" aria-label="فلترة التصاميم بالعائلة">
                     <button type="button" className="rg-chip" data-active={family === 'all' ? 'true' : 'false'}
                         aria-pressed={family === 'all'} onClick={() => setFamily('all')}>
