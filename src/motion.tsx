@@ -198,7 +198,9 @@ export function MvRings({ }: O) {
 /* 17 · جاردن فايبز — light through leaves drifts over the page, the words settle under it. */
 export function MvShade({ }: O) {
     return <div className="mv mv-shade" aria-hidden="true">
-        {[0, 1, 2, 3, 4].map((i) => <span key={i} className={'mv-dapple mv-d' + i} />)}
+        <span className="mv-beam" />
+        <span className="mv-leafshade mv-ls-a" /><span className="mv-leafshade mv-ls-b" />
+        <span className="mv-leafshade mv-ls-c" />
         <Line cls="mv-shade-line" />
     </div>;
 }

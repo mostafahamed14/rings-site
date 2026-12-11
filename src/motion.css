@@ -221,12 +221,12 @@
 .mv-cloud { position: absolute; border-radius: 50%; filter: blur(26px); opacity: 0;
     background: radial-gradient(circle at 50% 44%, color-mix(in srgb, #fff 80%, var(--accent)) 0 38%,
         color-mix(in srgb, var(--accent) 20%, var(--paper)) 68%, transparent 80%); }
-.mv-c0 { left: -16%; top: 2%; width: 70%; height: 32%; --dx: -34%; animation: mvDriftL 1.7s var(--ease) .05s both; }
-.mv-c1 { left: -6%; top: 20%; width: 52%; height: 24%; --dx: -52%; animation: mvDriftL 1.6s var(--ease) .18s both; }
-.mv-c2 { left: 46%; top: 4%; width: 66%; height: 30%; --dx: 38%; animation: mvDriftR 1.7s var(--ease) .1s both; }
-.mv-c3 { left: 56%; top: 24%; width: 50%; height: 22%; --dx: 50%; animation: mvDriftR 1.55s var(--ease) .24s both; }
-.mv-c4 { left: 18%; top: 62%; width: 64%; height: 30%; --dx: -30%; animation: mvDriftL 1.9s var(--ease) .32s both; }
-.mv-c5 { left: 40%; top: 72%; width: 60%; height: 26%; --dx: 32%; animation: mvDriftR 1.9s var(--ease) .4s both; }
+.mv-c0 { left: -16%; top: 2%; width: 70%; height: 32%; --dx: -78%; animation: mvDriftL 1.7s var(--ease) .05s both; }
+.mv-c1 { left: -6%; top: 20%; width: 52%; height: 24%; --dx: -96%; animation: mvDriftL 1.6s var(--ease) .18s both; }
+.mv-c2 { left: 46%; top: 4%; width: 66%; height: 30%; --dx: 82%; animation: mvDriftR 1.7s var(--ease) .1s both; }
+.mv-c3 { left: 56%; top: 24%; width: 50%; height: 22%; --dx: 94%; animation: mvDriftR 1.55s var(--ease) .24s both; }
+.mv-c4 { left: 18%; top: 66%; width: 64%; height: 28%; --dx: -60%; animation: mvDriftL 1.9s var(--ease) .32s both; }
+.mv-c5 { left: 40%; top: 74%; width: 60%; height: 24%; --dx: 64%; animation: mvDriftR 1.9s var(--ease) .4s both; }
 @keyframes mvDriftL { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(1.12); }
     18% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--dx), -4%, 0) scale(1); } }
 @keyframes mvDriftR { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(1.12); }
@@ -302,12 +302,28 @@
 .mv-rings-line { animation: mvBloom .8s var(--sp) 1.3s both; }
 
 /* 17 · جاردن فايبز — light through leaves drifts over the page -------------- */
-.mv-dapple { position: absolute; filter: blur(13px); opacity: 0;
-    border-radius: 62% 38% 58% 42% / 46% 60% 40% 54%;
-    background: radial-gradient(circle at 46% 44%,
-        color-mix(in srgb, var(--accent) 26%, transparent) 0 34%,
-        color-mix(in srgb, var(--ink) 12%, transparent) 66%, transparent 82%);
-    animation: mvDapple 2.1s cubic-bezier(.35, .1, .3, 1) calc(var(--i, 0) * .08s) both; }
+.mv-beam { position: absolute; left: -70%; top: -25%; width: 44%; height: 150%; opacity: 0;
+    background: linear-gradient(90deg, transparent 0, rgba(255, 251, 233, .95) 16%,
+        rgba(255, 251, 233, .95) 84%, transparent 100%);
+    transform: skewX(-13deg);
+    animation: mvBeam 1.65s cubic-bezier(.35, .12, .2, 1) .12s both; }
+@keyframes mvBeam { 0% { opacity: 0; transform: skewX(-13deg) translateX(0); }
+    14% { opacity: 1; } 86% { opacity: .95; }
+    100% { opacity: 0; transform: skewX(-13deg) translateX(340%); } }
+.mv-leafshade { position: absolute; opacity: 0;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 26%, transparent) 0 58%,
+        color-mix(in srgb, var(--ink) 12%, transparent) 78%, transparent 100%);
+    border-radius: 56% 44% 50% 50% / 60% 56% 44% 40%;
+    transform-origin: 50% 50%; }
+.mv-ls-a { left: 0; top: 16%; width: 30%; height: 13%; animation: mvShadeSweep 1.7s cubic-bezier(.4, .1, .25, 1) .05s both; }
+.mv-ls-b { left: 0; top: 40%; width: 22%; height: 9%; animation: mvShadeSweep 1.6s cubic-bezier(.4, .1, .25, 1) .22s both; }
+.mv-ls-c { left: 0; top: 62%; width: 26%; height: 11%; animation: mvShadeSweep 1.7s cubic-bezier(.4, .1, .25, 1) .38s both; }
+@keyframes mvShadeSweep {
+    0% { opacity: 0; transform: translate3d(-40%, -14%, 0) rotate(-12deg) scale(.92); }
+    22% { opacity: .85; }
+    70% { opacity: .7; }
+    100% { opacity: 0; transform: translate3d(150%, 22%, 0) rotate(14deg) scale(1.05); }
+}
 .mv-d0 { left: 4%; top: 8%; width: 40%; height: 26%; }
 .mv-d1 { left: 52%; top: 14%; width: 44%; height: 30%; }
 .mv-d2 { left: 22%; top: 56%; width: 50%; height: 28%; }
@@ -402,8 +418,8 @@
 /* 23 · بالروم — the page assembles out of tiles that lock ------------------- */
 .mv-tile { position: absolute; width: 34.2%; height: 24.2%; background: var(--paper); }
 .mv-tile::after { content: ""; position: absolute; inset: 0;
-    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-    animation: mvTileEdge .9s ease .55s both; }
+    border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+    animation: mvTileEdge 1.5s ease 1.05s both; }
 @keyframes mvTileEdge { to { opacity: 0; } }
 .mv-tile:nth-child(1) { left: 0; top: 0; animation: mvTileA 1s var(--sp) .04s both; }
 .mv-tile:nth-child(2) { left: 33%; top: 0; animation: mvTileB 1s var(--sp) .1s both; }
